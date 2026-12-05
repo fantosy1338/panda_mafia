@@ -9772,7 +9772,6 @@ var blackMenu;
           return Jv(Jj);
         },
         ESMrY: "stop",
-        HYtrA: "reload",
         XOkqE: "Ничего не делать",
         OATuL: function (Jv, Jj) {
           return dP.ElhmP(Jv, Jj);
@@ -9983,62 +9982,6 @@ var blackMenu;
             break;
           case JB.ESMrY:
             $("#room_type").val("Ничего не делать");
-            break;
-          case JB.HYtrA:
-            if (JB.XOkqE != JB.OATuL($, JB.ixyBs).val()) {
-              JB.maZuQ($, "#room_type").val("Ничего не делать");
-            }
-            JB.laBRm(setTimeout, () => {
-              if (JY.YqAFn === "OeSaN") {
-                JG = false;
-              } else {
-                sG();
-              }
-            }, 500);
-            break;
-          case "reload_all":
-            (function () {
-              const JE = {
-                DQngP: function (f0, f1) {
-                  return f0 === f1;
-                },
-                KdjlT: JY.TVVeE,
-                UnFRk: function (f0, f1) {
-                  return JY.RUcxj(f0, f1);
-                },
-                JrIBF: JY.QKqbm,
-                riZad: function (f0) {
-                  return f0();
-                }
-              };
-              clearTimeout(mC);
-              const JT = () => {
-                if (JE.DQngP(JE.KdjlT, "vmlPU")) {
-                  return new dQ(f3 => {
-                    const f5 = {
-                      method: iZ.evt_methods.evScene,
-                      id: ib
-                    };
-                    Jj({
-                      type: "POST",
-                      url: iA.ajax_url + ij.random(),
-                      data: f5,
-                      dataType: "json",
-                      success: function (f6) {
-                        f3(f6);
-                        f3 = true;
-                        iV(() => {
-                          f6 = false;
-                        }, 3000 + dT(1000));
-                      }
-                    });
-                  });
-                } else if (!JE.UnFRk(JE.JrIBF, gam_state) || gam_state == "fin" || !(console.debug("safe reload"), JE.riZad(sG), 1)) {
-                  mC = setTimeout(JT, 1000);
-                }
-              };
-              JT();
-            })();
             break;
           case "send_text":
             DN(JP.text, 2);
