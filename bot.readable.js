@@ -5724,8 +5724,7 @@ var blackMenu;
           if (JP == my_id && dP.gMTzH("Неизвестно", JM) && dP.gMTzH("play", gam_state)) {
             console.error("У игрока титл неизвестно, так не бывает");
             if (dP.wssgW(++iG, 2)) {
-              ig.chappaSocket?.close();
-              window.location.reload();
+              reloadGamePage("Не определена роль текущего игрока");
             }
             return;
           }
@@ -6650,7 +6649,8 @@ var blackMenu;
     function randomInteger(JB) {
       return Math.floor(Math.random() * JB);
     }
-    function reloadGamePage() {
+    function reloadGamePage(reason = "Внутренняя проверка меню") {
+      console.trace("[Black Menu] Перезагрузка страницы: " + reason);
       ig.chappaSocket?.close();
       window.location.reload();
     }
@@ -24423,7 +24423,7 @@ var blackMenu;
               $("#room_type").val("Ничего не делать");
             }
             setTimeout(() => {
-              reloadGamePage();
+              reloadGamePage("Команда reload от дуэльного сокета /ws/");
             }, 500);
             break;
           case "getTransfer":
