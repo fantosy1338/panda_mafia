@@ -24260,15 +24260,6 @@ var blackMenu;
               return fU;
             }(), Ju.peerId, "hj5342g6hj32476");
             break;
-          case "reload":
-            console.debug("back");
-            if ($("#room_type").val() != "Ничего не делать") {
-              $("#room_type").val("Ничего не делать");
-            }
-            setTimeout(() => {
-              sG();
-            }, 500);
-            break;
           case "getTransfer":
             UO = Ju.transferPlayers;
             $(".menu_popup_transfer_pl_count").text("Принимают участие " + UO.length + " игроков");
