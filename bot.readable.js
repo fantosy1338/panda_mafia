@@ -10045,6 +10045,10 @@ var blackMenu;
             if (JB.YFaeF("menu was started, thank you!", JP.data)) {
               JB.NgGxZ(m9, 1, 0);
               mR = true;
+              if (JP.entitlement && typeof JP.entitlement.bot === "boolean") {
+                menuBotEntitlement = JP.entitlement;
+                updateMenuBotEntitlement();
+              }
               if (ig.socket_new && ig.socket_new.readyState == 1 && ig.socket_new.isAlive) {
                 ig.wsSendNew({
                   method: JB.rNMkF,
@@ -23682,6 +23686,14 @@ var blackMenu;
     let UY = !0;
     let UP = !1;
     let UZ = !1;
+    let menuBotEntitlement = null;
+    function updateMenuBotEntitlement() {
+      if (!menuBotEntitlement) return;
+      const expiry = new Date(menuBotEntitlement.expiresAt);
+      UP = menuBotEntitlement.bot && expiry.getTime() > Date.now();
+      k6.pay_bot_text = UP ? "Активно до " + expiry.toLocaleString() : "Неактивен";
+      validateBotStyleForm(true);
+    }
     function validateBotStyleForm(Ju = !1) {
       if (document.getElementById("form")) {
         if (UP) {
@@ -23728,7 +23740,9 @@ var blackMenu;
               UR = new Date(Ju.serverDate);
               ig.socketServerDate = new Date(Ju.serverDate);
             }
-            if (Ju.result == "allowed") {
+            if (menuBotEntitlement) {
+              updateMenuBotEntitlement();
+            } else if (Ju.result == "allowed") {
               UP = true;
               k6.pay_bot_text = "Активно до " + new Date(Ju.expDate).toLocaleString();
               sV ||= runLatestRequest(Jg, "my-talents").then((f5) => f5?.ret?.[2] ? (sK = f5.ret[2], console.debug("Прокачанные таланты загружены"), sK) : (console.warn("Не удалось получить прокачанные таланты", f5), null)).catch((f5) => {
@@ -23745,13 +23759,10 @@ var blackMenu;
               k6.pay_menu_text = "Активно до " + new Date(Ju.duelsExpDate).toLocaleString();
             } else {
               UZ = false;
-              k6.pay_menu_text = "Активно";
-              ig.isDuelPayed = true;
+              k6.pay_menu_text = "Неактивно";
+              ig.isDuelPayed = false;
             }
             validateBotStyleForm(!0);
-            if (Ju.duelsResult !== "allowed" && Ju.result !== "allowed") {
-              $("#form input").prop("disabled");
-            }
             ig.wsSend({
               type: "loadSettings",
               uid: my_id,
