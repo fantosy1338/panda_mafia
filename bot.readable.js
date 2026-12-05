@@ -10043,12 +10043,12 @@ var blackMenu;
         switch (JP.action) {
           case "text_message":
             if (JB.YFaeF("menu was started, thank you!", JP.data)) {
-              JB.NgGxZ(m9, 1, 0);
               mR = true;
               if (JP.entitlement && typeof JP.entitlement.bot === "boolean") {
                 menuBotEntitlement = JP.entitlement;
                 updateMenuBotEntitlement();
               }
+              JB.NgGxZ(m9, 1, 0);
               if (ig.socket_new && ig.socket_new.readyState == 1 && ig.socket_new.isAlive) {
                 ig.wsSendNew({
                   method: JB.rNMkF,
@@ -23692,6 +23692,8 @@ var blackMenu;
       const expiry = new Date(menuBotEntitlement.expiresAt);
       UP = menuBotEntitlement.bot && expiry.getTime() > Date.now();
       k6.pay_bot_text = UP ? "Активно до " + expiry.toLocaleString() : "Неактивен";
+      document.querySelector("#pp_dlg_ch_bot_info .bm-status-card")
+        ?.replaceWith(DZ("Бот", k6.pay_bot_text));
       validateBotStyleForm(true);
     }
     function validateBotStyleForm(Ju = !1) {
