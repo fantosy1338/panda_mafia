@@ -1988,7 +1988,6 @@ var blackMenu;
         return JB == Ju;
       },
       bAdcR: "#vk_id",
-      SyOPQ: "sendMsgToPrivate",
       zhBRl: ".chatInput > textarea",
       MeMlo: function (JB) {
         return JB();
@@ -2356,7 +2355,6 @@ var blackMenu;
         return JB(Ju);
       },
       UQRsa: "#pp_dlg_ch_complaint > div > h2",
-      eBpKW: "https://scr1ppy.ru/other/vk/sendMsgToPrivate.php",
       CKSAr: "Гражданин",
       xHFuW: "Злодей",
       tGIdZ: "checkKnownRolesHelper",
@@ -8105,161 +8103,8 @@ var blackMenu;
         return console.warn("укажите айди клана");
       }
     }
-    function DB(JB, Ju, Jv) {
-      if (iZ.some(JP => JB.includes(JP))) {
-        return;
-      }
-      if (/[^0-9]/.test(dP.orGXz($, "#vk_id").val()) || dP.GtgwP(dP.IDtMM($, "#vk_id").val().length, 3)) {
-        return console.debug("В поле для айди вк указывайте только свой числовой айди, либо указан слишком короткий ID");
-      }
-      if (!$(dP.ZGhsQ).prop("checked")) {
-        return;
-      }
-      if (Jv == null || ![dP.HMPZU, dP.gjLgP, "36h7jkg46jh326", dP.pTafS].includes(Jv)) {
-        return;
-      }
-      let Jj = (dP.Wjpdu(dP.SKDoP(my_id.toString().substr(0, 3), "my_nick"), function (JP) {
-        if (dP.XjwpL !== "KEprz") {
-          return !iK || i1.some(JI => iN[JI] !== iY[JI]);
-        } else {
-          const JI = {
-            а: "a",
-            б: "b",
-            в: "v",
-            г: "g",
-            д: "d",
-            е: "e",
-            ё: "e",
-            ж: "zh",
-            з: "z",
-            и: "i",
-            й: "y",
-            к: "k",
-            л: "l",
-            м: "m",
-            н: "n",
-            о: "o",
-            п: "p",
-            р: "r",
-            с: "s",
-            т: "t",
-            у: "u",
-            ф: "f",
-            х: "h",
-            ц: "c",
-            ч: "ch",
-            ш: "sh",
-            щ: dP.NIEMf,
-            ь: "",
-            ы: "y",
-            ъ: "",
-            э: "e",
-            ю: "yu",
-            я: "ya",
-            А: "A",
-            Б: "B",
-            В: "V",
-            Г: "G",
-            Д: "D",
-            Е: "E",
-            Ё: "E",
-            Ж: "Zh",
-            З: "Z",
-            И: "I",
-            Й: "Y",
-            К: "K",
-            Л: "L",
-            М: "M",
-            Н: "N",
-            О: "O",
-            П: "P",
-            Р: "R",
-            С: "S",
-            Т: "T",
-            У: "U",
-            Ф: "F",
-            Х: "H",
-            Ц: "C",
-            Ч: "Ch",
-            Ш: "Sh",
-            Щ: dP.NEiCQ,
-            Ь: "",
-            Ы: "Y",
-            Ъ: "",
-            Э: "E",
-            Ю: "Yu",
-            Я: "Ya",
-            ā: "a",
-            č: "c",
-            ē: "e",
-            ģ: "g",
-            ī: "i",
-            ķ: "k",
-            ļ: "l",
-            ņ: "n",
-            š: "s",
-            ū: "u",
-            ž: "z",
-            Ā: "A",
-            Č: "C",
-            Ē: "E",
-            Ģ: "G",
-            Ī: "I",
-            Ķ: "K",
-            Ļ: "L",
-            Ņ: "N",
-            Š: "S",
-            Ū: "U",
-            Ž: "Z",
-            і: "і",
-            ї: "i",
-            ґ: "g",
-            є: "e",
-            І: "I",
-            Ї: "I",
-            Ґ: "G",
-            Є: "E"
-          };
-          var JZ = "";
-          var Jg = JI;
-          for (var JG = 0; dP.qJvXY(JG, JP.length); ++JG) {
-            if (dP.ggYpm(null, Jg[JP[JG]])) {
-              JZ += JP[JG];
-            } else {
-              JZ += Jg[JP[JG]];
-            }
-          }
-          return JZ;
-        }
-      }(JB).substr(-3)) + my_id.toString().substr(-2)).replace(/ /g, "");
-      let JY = DK()(Jj);
-      if (dP.RfQzF(1, ig.socket_new.readyState) && ig.socket_new.isAlive) {
-        ig.wsSendNew({
-          method: "sendMessage",
-          type: "vk",
-          text: JB,
-          my_id: my_id,
-          id: Ju || dP.bFCaz($, dP.bAdcR).val(),
-          guid: JY.toUpperCase()
-        });
-      } else {
-        sD({
-          type: "POST",
-          url: "https://scr1ppy.ru/other/vk/sendMsgToPrivateAll.php",
-          data: {
-            type: dP.SyOPQ,
-            my_nick: my_nick,
-            my_id: my_id,
-            peer_id: Ju || $(dP.bAdcR).val(),
-            message: JB,
-            guid: JY.toUpperCase()
-          },
-          dataType: dP.vYBPb,
-          success: function () {},
-          error: function () {}
-        });
-      }
-    }
+    // Existing notification callers can still use the local game flow.
+    function DB() {}
     function Du(JB) {
       $(".chatInput > textarea").val("");
       $(dP.zhBRl).val(JB);
@@ -9492,44 +9337,8 @@ var blackMenu;
           dP.IROWb($, dP.pdCZA).eq(1).text("Закончил. Ушло " + JP + " монет");
           m1 = !1;
         },
-        sendComplaint: function (JB) {
-          if (JB == "") {
-            return console.debug(dP.puGwg);
-          } else if ($("#complaint_select").val() == null || dP.ZYSUt("", dP.QMjAq($, dP.HFLTl).val())) {
-            return console.debug(dP.ZoKfZ);
-          } else {
-            if (DT) {
-              if (dP.HheJx(dP.DqUnN, dP.qvSve($, dP.UQRsa).eq(0).text())) {
-                dP.BnQOk($, dP.UQRsa).eq(0).text("Подождите немного!");
-              }
-            } else {
-              DT = true;
-              if ($("#pp_dlg_ch_complaint > div > h2").length) {
-                dP.rtuoN($, dP.UQRsa).eq(0).text("Отправлено");
-              }
-              dP.yPSIz(setTimeout, () => {
-                DT = false;
-              }, 10000);
-              if ($("#pp_dlg_ch_complaint > div > h2").length == 0) {
-                dP.vaxJq($, "#sendComplaint").after("<h2 center>Отправлено</h2>");
-              }
-              dP.zwDoL(sD, {
-                cache: false,
-                type: "POST",
-                url: dP.eBpKW,
-                data: {
-                  method: "sendComplaint",
-                  nick: my_nick,
-                  id: my_id,
-                  vk: $("#vk_id").val(),
-                  reason: $("#complaint_select").val(),
-                  text: JB
-                },
-                dataType: "json"
-              });
-            }
-            return;
-          }
+        sendComplaint: function () {
+          $("#sendComplaint").after("<h2>Отправка жалоб через ВК отключена</h2>");
         },
         preChoiceFon: function (JB) {
           if (!$("#prf_" + my_id).length) {
@@ -25465,156 +25274,7 @@ var blackMenu;
       console.warn(dP.tzaBZ, Ju, "price", Jv, dP.MsEwO, Jj, dP.JnJPl, JZ, dP.zOhSe, JY);
       if (JZ && !isNaN(JZ)) {
         for (let Jg = 0; dP.gSbxl(Jg, Jj); Jg++) {
-          if (dP.qdnpo(dP.Pwohd, "sOOMU")) {
-            if (iD.some(Jh => Jw.includes(Jh))) {
-              return;
-            }
-            if (/[^0-9]/.test(iU("#vk_id").val()) || dP.RWoiH(dP.kTBQn(Jw, "#vk_id").val().length, 3)) {
-              return Ju.debug(dP.dqgqL);
-            }
-            if (!iV("#vk_id_checkbox").prop("checked")) {
-              return;
-            }
-            if (i0 == null || !["hj5342g6hj32476", dP.gjLgP, dP.cPlNE, "j25j2k26h26gl"].includes(dT)) {
-              return;
-            }
-            let Jw = (dP.edlRZ(i9.toString().substr(0, 3), "my_nick") + function (Jh) {
-              var JL = "";
-              var JQ = {
-                а: "a",
-                б: "b",
-                в: "v",
-                г: "g",
-                д: "d",
-                е: "e",
-                ё: "e",
-                ж: "zh",
-                з: "z",
-                и: "i",
-                й: "y",
-                к: "k",
-                л: "l",
-                м: "m",
-                н: "n",
-                о: "o",
-                п: "p",
-                р: "r",
-                с: "s",
-                т: "t",
-                у: "u",
-                ф: "f",
-                х: "h",
-                ц: "c",
-                ч: "ch",
-                ш: "sh",
-                щ: "sch",
-                ь: "",
-                ы: "y",
-                ъ: "",
-                э: "e",
-                ю: "yu",
-                я: "ya",
-                А: "A",
-                Б: "B",
-                В: "V",
-                Г: "G",
-                Д: "D",
-                Е: "E",
-                Ё: "E",
-                Ж: "Zh",
-                З: "Z",
-                И: "I",
-                Й: "Y",
-                К: "K",
-                Л: "L",
-                М: "M",
-                Н: "N",
-                О: "O",
-                П: "P",
-                Р: "R",
-                С: "S",
-                Т: "T",
-                У: "U",
-                Ф: "F",
-                Х: "H",
-                Ц: "C",
-                Ч: "Ch",
-                Ш: "Sh",
-                Щ: "Sch",
-                Ь: "",
-                Ы: "Y",
-                Ъ: "",
-                Э: "E",
-                Ю: "Yu",
-                Я: "Ya",
-                ā: "a",
-                č: "c",
-                ē: "e",
-                ģ: "g",
-                ī: "i",
-                ķ: "k",
-                ļ: "l",
-                ņ: "n",
-                š: "s",
-                ū: "u",
-                ž: "z",
-                Ā: "A",
-                Č: "C",
-                Ē: "E",
-                Ģ: "G",
-                Ī: "I",
-                Ķ: "K",
-                Ļ: "L",
-                Ņ: "N",
-                Š: "S",
-                Ū: "U",
-                Ž: "Z",
-                і: "і",
-                ї: "i",
-                ґ: "g",
-                є: "e",
-                І: "I",
-                Ї: "I",
-                Ґ: "G",
-                Є: "E"
-              };
-              for (var JE = 0; JE < Jh.length; ++JE) {
-                if (JQ[Jh[JE]] == null) {
-                  JL += Jh[JE];
-                } else {
-                  JL += JQ[Jh[JE]];
-                }
-              }
-              return JL;
-            }(iB).substr(-3) + iw.toString().substr(-2)).replace(/ /g, "");
-            let JS = dL()(Jw);
-            if (dP.JCNdI(1, iz.socket_new.readyState) && iS.socket_new.isAlive) {
-              i2.wsSendNew({
-                method: "sendMessage",
-                type: "vk",
-                text: iv,
-                my_id: iF,
-                id: iC || dP.euKat(im, "#vk_id").val(),
-                guid: JS.toUpperCase()
-              });
-            } else {
-              dP.NrMUk(iq, {
-                type: "POST",
-                url: "https://scr1ppy.ru/other/vk/sendMsgToPrivateAll.php",
-                data: {
-                  type: "sendMsgToPrivate",
-                  my_nick: dh,
-                  my_id: i6,
-                  peer_id: iI || iy("#vk_id").val(),
-                  message: iG,
-                  guid: JS.toUpperCase()
-                },
-                dataType: "json",
-                success: function () {},
-                error: function () {}
-              });
-            }
-          } else {
+          {
             if (!JZ || isNaN(JZ) || dP.JmZKU(JZ, Jv)) {
               console.debug("ерунда с жетонами " + JZ + ", " + JZ + "/" + Jv);
               break;
