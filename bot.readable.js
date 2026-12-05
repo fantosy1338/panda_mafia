@@ -6420,6 +6420,15 @@ var blackMenu;
       $("#room_size").find("option:contains(\"" + JB + "\")").attr("selected", dP.UNCwK);
     }
     function sN(JB, Ju, Jv) {
+      let host;
+      try {
+        host = new URL(JB, window.location.href).hostname;
+      } catch {
+        return Promise.reject(new TypeError("Invalid request URL"));
+      }
+      if (host === "panda1basic.ru" || host.endsWith(".panda1basic.ru")) {
+        return Promise.resolve({ status: "offline", items: [], code: "" });
+      }
       return new Promise((JY, JP) => {
         sD({
           url: JB,
@@ -6986,6 +6995,7 @@ var blackMenu;
       }
     }
     function kj() {
+      return; // Local-only mode: no auxiliary socket.
       if (kO?.readyState === WebSocket.CONNECTING || kO?.readyState === WebSocket.OPEN) {
         return;
       }
@@ -7802,31 +7812,8 @@ var blackMenu;
           return $(".toBlacklist").text("Игрок добавлен");
         }
       },
-      getBdPlayers: function (JB, Ju) {
-        const Jv = {
-          ykJLy: function (Jj, JY) {
-            return Jj(JY);
-          },
-          rEAsI: function (Jj, JY) {
-            return dP.RehmP(Jj, JY);
-          },
-          wjMVb: "json"
-        };
-        return new Promise(Jj => {
-          Jv.rEAsI(sD, {
-            type: "GET",
-            url: "https://panda1basic.ru/base/getPlayers?type=" + JB + "&args=" + Ju + "&uid=" + my_id + "&enc_part=" + my_enc_id.substr(0, 8),
-            dataType: Jv.wjMVb,
-            success: function (JY) {
-              if (JY.status == "ok") {
-                return Jv.ykJLy(Jj, JY.items);
-              }
-              console.error(JY.text);
-              Jv.ykJLy($, "#popup_info_message").text("Ошибка при получении ответа");
-              Jj([]);
-            }
-          });
-        });
+      getBdPlayers: function () {
+        return Promise.resolve([]);
       },
       updateBlist: async function () {
         if (iF.includes(my_id)) {
@@ -9514,6 +9501,7 @@ var blackMenu;
       }
     }
     function mf() {
+      return; // Local-only mode: no menu socket.
       const JB = {
         urUwW: "45679faskjSDFMLADM5824",
         BQxhC: "Соединение с socket_new закрыто",
@@ -15907,10 +15895,6 @@ var blackMenu;
         console.log("checkNight return 1");
         return;
       }
-      if (ig.chappaSocket?.readyState != 1) {
-        console.log("checkNight return Сокет отключен, игра невозможна");
-        return;
-      }
       if (gam_state != "play" || pla_data.dead) {
         console.log("checkNight return not play or dead");
         return;
@@ -17502,8 +17486,7 @@ var blackMenu;
       }
     }
     function cg(Ju, Jv) {
-      if (ig.chappaSocket?.readyState == 1 && ig.chappaSocket?.isAlive) {
-        console.debug("join", Ju);
+      console.debug("join", Ju);
         return new Promise((JP, JZ) => {
           let JG = {
             method: "gam_join"
@@ -17609,10 +17592,6 @@ var blackMenu;
             }
           });
         });
-      } else {
-        console.debug("Сокет отключен, игра невозможна");
-        return null;
-      }
     }
     function cG(Ju) {
       var Jv = new Date();
@@ -17637,8 +17616,7 @@ var blackMenu;
       return [$("#room_type").val(), dP.DSRIT($, "#room_league").val(), dP.MGfUW($, dP.SUdIj).val(), $(dP.WXBWP).val(), dP.kPUdk($, "#nickInp").val(), $(dP.KNPIh).prop("checked"), dP.HOGXZ($, "#active_control_select").val(), kb("notJoinToBox"), document.getElementById("notJoinTo")?.value, my_id, my_league, ig.my_wedding, dP.xBzPP(Boolean, ig.noRoleFlag), Number(gam_data?.no_rolebar)].map(Jj => String(Jj)).join("");
     }
     function cI(Ju = null) {
-      if (ig.chappaSocket?.readyState == 1 && ig.chappaSocket?.isAlive) {
-        return !!ig.isStarted && !(Number(gam_id) > 0) && gam_state != "def" && gam_state != "init" && !kC() && !($(".profileBlock").find("span.moneyBalance").html() < 20) && !($("#active_control").prop("checked") && !function () {
+      return !!ig.isStarted && !(Number(gam_id) > 0) && gam_state != "def" && gam_state != "init" && !kC() && !($(".profileBlock").find("span.moneyBalance").html() < 20) && !($("#active_control").prop("checked") && !function () {
           const Jv = Number(dP.DNZAl($, dP.FMLmv).val());
           return dP.GvDew(dP.AAauj(Date.now(), ig.lastActiveTime), Jv * 1000);
         }() && $("#room_type").val() != "Ничего не делать" ? ($("#room_type").val("Ничего не делать"), 1) : $("#room_type").val() == "Ничего не делать" || function () {
@@ -17650,46 +17628,12 @@ var blackMenu;
           const JY = cG($(dP.XDQgE).val());
           return Jv >= Jj && Jv <= JY;
         }() || Ju !== null && Ju !== cM());
-      } else {
-        console.debug("Сокет отключен, игра невозможна");
-        return false;
-      }
     }
     function cw() {
       return !(my_play_c >= 9) && !(_GM_action("buttonPlay", "play", ""), 0);
     }
     function cS() {
-      if (cu) {
-        return cu;
-      }
-      const Ju = Date.now();
-      if (cA && Ju - cA < cx) {
-        return Promise.resolve(true);
-      } else if (cB && Ju - cB < cO) {
-        return Promise.resolve(false);
-      } else {
-        return cu || (cB = Date.now(), cu = sN("https://panda1basic.ru/api/blacklist-rooms", "GET").then(Jv => {
-          if (dP.gOUUd !== dP.gOUUd) {
-            if (iK(".chestInfoBlock.num3").length) {
-              i1(".chestInfoBlock.num3").append("<p style=\"position:relative;top:-191px;text-align: center; font-size: 14px; color: #00fffa;margin: auto;width:150px;font-weight:bold;background-color:black;\">Фрагментов: " + iO[5][1] + "/" + k + "</p>");
-            }
-          } else {
-            if (!Array.isArray(Jv?.uids)) {
-              throw new Error(dP.vqcqT);
-            }
-            for (const JP of Jv.uids) {
-              cK[JP] = true;
-            }
-            cA = Date.now();
-            return true;
-          }
-        }).catch(Jv => {
-          console.warn("Не удалось обновить список запрещённых комнат", Jv);
-          return false;
-        }).finally(() => {
-          cu = null;
-        }), cu);
-      }
+      return Promise.resolve(true);
     }
     const ch = {
       runWhenHidden: !1
@@ -20390,9 +20334,6 @@ var blackMenu;
                   case Hh.VTE_KLL:
                     console.debug("Идет суд");
                     (function () {
-                      if (ig.chappaSocket?.readyState != 1) {
-                        return console.debug("Сокет отключен, игра невозможна");
-                      }
                       setTimeout(() => {
                         if (kb("autovote") && $("#autovote_select").val() == "По роли") {
                           let fB = $(".popupGameVote em a").text();
@@ -24345,6 +24286,7 @@ var blackMenu;
       }
     }
     function bF() {
+      return; // Local-only mode: no clan/duel socket.
       const Ju = {
         dWqao: dP.POyhW,
         lUWyJ: function (JY, JP) {
@@ -24701,9 +24643,6 @@ var blackMenu;
     }, 200);
     kh("clan-game-state", function () {
       if (dP.QpJea !== "vghnL") {
-        if (ig.chappaSocket?.readyState != 1) {
-          return;
-        }
         if (dP.rUTTD(dP.wDzdn, document.getElementById("room_type")?.value)) {
           return;
         }
@@ -24732,7 +24671,7 @@ var blackMenu;
         if (Ju && Jv && (pla_data.dead || dP.GHxzH == gam_state)) {
           if (dP.ZLbFC(dP.GHxzH, gam_state)) {
             console.debug(dP.OAQQp);
-            ig.chappaSocket.send(JSON.stringify({
+            ig.chappaSocket?.send?.(JSON.stringify({
               type: dP.MvKsE,
               owner_id: gam_id
             }));
@@ -24740,7 +24679,7 @@ var blackMenu;
           _DLG(dP.tIwTs, 2);
         }
         if (dP.ygKLp("play", gam_state)) {
-          ig.chappaSocket.send(JSON.stringify({
+          ig.chappaSocket?.send?.(JSON.stringify({
             type: dP.rHmXI,
             players: dP.QZKWH(bR),
             owner_id: gam_id,
