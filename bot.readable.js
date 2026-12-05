@@ -1074,11 +1074,14 @@ var blackMenu;
       ckhlS: function (R, J) {
         return R(J);
       },
-      OzkBC: "https://bestmafiastat.ru/static/img/404.png"
+      OzkBC: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
     };
     const q = ["32x32", "48x48", "72x72", "108x108", "160x160", "240x240", "360x360", "480x480", "540x540", "640x640", "720x720", "1080x1080", "1280x1280", "1440x1440", "1600x1600", "1920x1920", "2048x2048", "2560x2560", "2880x2880"];
     async function F(R) {
       try {
+        if (new URL(R, window.location.href).origin !== window.location.origin) {
+          return !1;
+        }
         return !!(await fetch(R, {
           method: "HEAD"
         })).ok;
@@ -2205,9 +2208,9 @@ var blackMenu;
       oeylo: function (JB, Ju) {
         return JB(Ju);
       },
-      NCCNt: "img[src*='https://scr1ppy.ru/other/images/']",
+      NCCNt: "img[src*='about:blank#external-service-disabled']",
       dFNuZ: "img",
-      sPBfK: "img[src='http://mafiafiles.b-cdn.net/5919-48.gif']",
+      sPBfK: "img[src='data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=']",
       yAUxU: function (JB, Ju) {
         return JB(Ju);
       },
@@ -2291,7 +2294,7 @@ var blackMenu;
       },
       qjlnh: "flex",
       xZWgQ: "baseSettings",
-      mtvfC: "<h1>Дуэльный помощник</h1>\n\n <div class='duel_menu_popup_text'>\n\n <p> -Обновлено на эвентовые заданки</p>\n\n    <p> -Заяц в первую ночь будет ходить к супругу</p>\n    <p> -Бюры больше не должны кидаться на свою команду </p>\n\n    <p> Протестированы еще не все эвентовые функции, если что-то не работает - сообщайте, будут исправлены</p>\n\n <p> Так же, 04.04.2019 года в период с 00:00 и до утра по московскому времени будут проводиться плановые работы по обновлению программного обеспечения сервера, во время которых будет недоступна игра на меню </p>\n\n    <br><br>\n\n    <p><a href='https://vk.com/club179064577' target='_blank'> Наша группа здесь </a></p>\n\n \n\n <p>По всем вопросам и предложениям обращаться <a href='https://vk.com/chaaappa' target='_blank'>сюда</a>. Предлагайте, по возможности, всё будет реализовано</p>\n\n </div>",
+      mtvfC: "<h1>Дуэльный помощник</h1>\n\n <div class='duel_menu_popup_text'>\n\n <p> -Обновлено на эвентовые заданки</p>\n\n    <p> -Заяц в первую ночь будет ходить к супругу</p>\n    <p> -Бюры больше не должны кидаться на свою команду </p>\n\n    <p> Протестированы еще не все эвентовые функции, если что-то не работает - сообщайте, будут исправлены</p>\n\n <p> Так же, 04.04.2019 года в период с 00:00 и до утра по московскому времени будут проводиться плановые работы по обновлению программного обеспечения сервера, во время которых будет недоступна игра на меню </p>\n\n    <br><br>\n\n    <p><a href='' target='_blank'> Наша группа здесь </a></p>\n\n \n\n <p>По всем вопросам и предложениям обращаться <a href='' target='_blank'>сюда</a>. Предлагайте, по возможности, всё будет реализовано</p>\n\n </div>",
       LWhtp: function (JB, Ju) {
         return JB(Ju);
       },
@@ -2492,16 +2495,16 @@ var blackMenu;
       cyuqG: "Свидетель теперь делает ход быстрее: он не ждёт до конца ночи, если остальные злодеи уже сходили",
       cgPmg: "Добавлены использование жетонов на опыт, автоматическое открытие мешков и часы на арене за Убийцу или Маньяка",
       ZipNd: "Nirvana",
-      alQRr: "http://mafiafiles.b-cdn.net/6125-62.gif",
-      mIaGd: "http://mafiafiles.b-cdn.net/7968-40.gif",
+      alQRr: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      mIaGd: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
       rREmA: "Бойцовский Клуб",
       LZMNT: "Синдикат",
-      JYOCE: "http://mafiafiles.b-cdn.net/8429-54.gif",
+      JYOCE: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
       sfiUy: "ИллюZия ОбмаNа",
-      kMBWB: "http://mafiafiles.b-cdn.net/6626-4.gif",
-      VQUyd: "http://mafiafiles.b-cdn.net/8281-58.gif",
+      kMBWB: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      VQUyd: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
       zLeGn: "Black and White",
-      FkqOd: "https://mafiafiles.b-cdn.net/6213-33.gif",
+      FkqOd: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
       vJfuU: "<p>❌</p>",
       zDgca: "oldDuel",
       koceE: "<tr>\n\t\t\t<th style=\"width:26px\">#</th>\n\t\t\t<th style=\"text-align:left\">Клан</th>\n\t\t\t<th style=\"width:15%\">Расформирован</th>\n\t\t\t<th style=\"width:15%\">Чемпионств</th>\n\t\t\t</tr>",
@@ -4614,11 +4617,11 @@ var blackMenu;
       "mafia/styles.css": "assets/mafia/styles.b27214e5a9331ddb.css"
     };
     const dG = {
-      "mafia/form.html": "<!DOCTYPE html>\n\n<head>\n    <meta charset=\"UTF-8\">\n    <link rel=\"stylesheet\" href=\"styles1.23be7cab7cecda7e.css\">\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css\">\n</head>\n<div id='form'>\n    <div id='menubtn'>\n                <!--<p class=\"menu-head-info pro\" onclick=\"toPro()\">Обычный</p>-->\n        <p class=\"menu-head-info pro\" onclick=\"$('#wnd_menu_settings').show()\">Расширенные <i class=\"fas fa-mouse-pointer\" style=\"margin-left: 0px; margin-top: 4px; font-size: 12px;filter:brightness(50);\"></i></p>\n        <div onclick=\"blackMenu.hideMenu()\"> <i class=\"fas fa-times\"></i></div>\n    </div>\n\n    <div id='room' flex>\n        <select class=\"menu_select\" id='room_size'>\n            <option>8</option>\n            <option>12</option>\n            <option>16</option>\n            <option>20</option>\n            <option value=\"any\">Любой размер</option>\n        </select>\n        <select class=\"menu_select\" id='room_money'>\n            <option>20</option>\n            <option>100</option>\n            <option>200</option>\n            <option>300</option>\n            <option>400</option>\n            <option>500</option>\n            <!--<option>10000</option>-->\n        </select>\n        <select class=\"menu_select\" id='room_league'>\n\n            <option value=\"1\">Бронза</option>\n            <option value=\"2\">Серебро</option>\n            <option value=\"3\">Золото</option>\n            <option value=\"any\">Любая лига</option>\n            <option value=\"not_me\">Любая, кроме своей</option>\n        </select>\n        <select class=\"menu_select\" id='room_type'>\n            <option>Входить к чужим</option>\n            <option>Входить ко всем + Создавать</option>\n            <option>Входить в заполненные</option>\n            <option>Хвостик</option>\n            <option>Игра на арене</option>\n            <option>Доиграть арену</option>\n            <option>Создавать комнату</option>\n            <option>Игра с супругом</option>\n            <option>Ничего не делать</option>\n        </select>\n    </div>\n\n    <div class=\"menu-body\">\n        <h4 onclick='blackMenu.hideElem(\"input\", this)'>Вводимые значения <a class='show_button'>-</a></h4>\n        <div id='input'>\n            <div class=\"input-elem\">\n                <label class=\"input-elem-label\">Обычный аук</label>\n                <div class=\"input-elem-text-div\">\n                    <input class='input-elem-text input-elem-text-left' type='text' value='' id='takeAutInp'>\n                    <input class='input-elem-text input-elem-text-right' type='text' value='200' placeholder='Ставка'\n                        id='takeAutInpMax'>\n                    <input class=\"form-checkbox\" type='checkbox' id='getAuk'>\n                </div>\n            </div>\n            <div class=\"input-elem\">\n                <label class=\"input-elem-label\">Ивентовый аук</label>\n                <div class=\"input-elem-text-div\">\n                    <input class='input-elem-text input-elem-text-left' type='text' value='ивент' id='takeAutEventInp'\n                        disabled>\n                    <input class='input-elem-text input-elem-text-right' type='text' value='' placeholder='100'\n                        id='takeAutEventInpMax'>\n                    <input class=\"form-checkbox\" type='checkbox' id='getAukEvent'>\n                </div>\n            </div>\n            <div class=\"input-elem\">\n                <label class=\"input-elem-label\">Досрочный аук</label>\n                <i class=\"fas fa-cog fa-spin fa-3x\" onclick=\"blackMenu.addHintToDisplay('roleWillBuyOnDosrAukList')\" style=\"margin-left: -28px; margin-top: 2px; font-size: 10px;filter:brightness(50);\"></i>\n                <div class=\"input-elem-text-div\">\n                    <input class='input-elem-text input-elem-text-full' type='text' value='' id='takeAutDosrInp'>\n                    <input class=\"form-checkbox\" type='checkbox' id='getAukDosr' onchange='blackMenu.startDosrAuk()'>\n                </div>\n            </div>\n            <div class=\"input-elem\">\n                <label class=\"input-elem-label\">Ник/ID для хвостика</label>\n                <div class=\"input-elem-text-div\">\n                    <input class='input-elem-text input-elem-text-full' type='text' value='ID только цифры'\n                        id='nickInp'>\n                    <input class=\"form-checkbox\" type='checkbox' disabled checked>\n                </div>\n            </div>\n            <div class=\"input-elem\">\n                <label class=\"input-elem-label\">Роли для реника</label>\n                <div class=\"input-elem-text-div\">\n                    <input class='input-elem-text input-elem-text-full' type='text' value='' id='reanimOn'>\n                    <input class=\"form-checkbox\" type='checkbox' id='roles_reanim_checkbox'>\n                </div>\n            </div>\n            <div class=\"input-elem\">\n                <label class=\"input-elem-label\">Приват в ВК\n                    <a class=\"input-elem-label-ico\" onclick=\"blackMenu.showInstruction()\">?</a></label>\n                <div class=\"input-elem-text-div\">\n                    <input class='input-elem-text input-elem-text-full' type='text' value='ID вк (цифры)' id='vk_id'>\n                    <input class=\"form-checkbox\" type='checkbox' id='vk_id_checkbox'>\n                </div>\n            </div>\n            <div class=\"input-elem\">\n                <label class=\"input-elem-label\">Не заходить к<i class=\"fas fa-info\"\n                onclick=\"blackMenu.addHintToDisplay('notJoinTo')\" style=\"margin-left: 6px; font-size: 12px\"></i></label>\n\n                <div class=\"input-elem-text-div\">\n                    <input class='input-elem-text input-elem-text-full' type='text' value='' id='notJoinTo'>\n                    <input class=\"form-checkbox\" type='checkbox' id='notJoinToBox'>\n                </div>\n            </div>\n            <div class=\"input-elem\">\n                <label class=\"input-elem-label\">Скрыть смс от<i class=\"fas fa-info\"\n                onclick=\"blackMenu.addHintToDisplay('antiToxicsInp')\" style=\"margin-left: 6px; font-size: 12px\"></i></label>\n\n                <div class=\"input-elem-text-div\">\n                    <input class='input-elem-text input-elem-text-full' type='text' value='' id='antiToxicsInp'>\n                    <input class=\"form-checkbox\" type='checkbox' id='antiToxicsInpBox'>\n                </div>\n            </div>\n            <div class=\"input-elem\">\n                <label class=\"input-elem-label\">Автоответ<i class=\"fas fa-info\"\n                onclick=\"blackMenu.addHintToDisplay('autoAnswer')\" style=\"margin-left: 6px; font-size: 12px\"></i></label>\n\n                <div class=\"input-elem-text-div\">\n                    <input class='input-elem-text input-elem-text-full' type='text' value='' id='autoAnswerOn'>\n                    <input class=\"form-checkbox\" type='checkbox' id='auto_answer_checkbox'>\n                </div>\n            </div>\n            <!--<div class=\"input-elem\">\n                <label class=\"input-elem-label\">Сбивать босса</label>\n                \n                <div class=\"input-elem-text-div\">\n                    <input class='input-elem-text input-elem-text-full' type='text' value='' placeholder='Текст босса' id='takeGameBossInpText'>\n                    <input class='input-elem-text input-elem-text-full' type='text' value='' placeholder='10000' id='takeGameBossInpVal'>\n                    <input class=\"form-checkbox\" type='checkbox' id='takeGameBossBox'>\n                </div>\n            </div>-->\n        </div>\n\n        <hr>\n\n\n        <h4 onclick='blackMenu.hideElem(\"buttons\", this)' class='show_button misc buttons'>Кнопки <a>+</a> </h4>\n\n\n        <div id=\"buttons\" class='buttons-block' style=\"display: none\">\n            \n            <input class='menu_btn' type='button' onclick='blackMenu.createMenuPopup(\"presents\");'\n                value='Дарить подарки'>\n            <input class='menu_btn' type='button' onclick='blackMenu.perebros()' value='Переброс с вечки'>\n            <input class='menu_btn' type='button' onclick='blackMenu.createMenuPopup(\"prof_from_id\")'\n                value='Игрок по ID'>\n            <input class='menu_btn' type='button' onclick='blackMenu.createMenuPopup(\"offline_player\")'\n                value='Игроки по нику'>\n            <input class='menu_btn' type='button' onclick='blackMenu.chckTalents()' value='Проверять таланты'>\n            <input class='menu_btn' type='button' onclick='blackMenu.createMenuPopup(\"custom_extra_position\")'\n                value='Расположение экстр'>\n            <input class='menu_btn' type='button' onclick='blackMenu.createMenuPopup(\"clan\")' value='Клан в чс'>\n            <input class='menu_btn' type='button' onclick='blackMenu.createMenuPopup(\"clan_list\")' value='Список клана'>\n            <input class='menu_btn' type='button' onclick='blackMenu.createMenuPopup(\"listen\")'\n                value='Прослушка кланчатов'>\n                        <!--<input class='menu_btn' type='button' onclick='createMenuPopup(\"from_vk\")' value='Найти игрока по ссылке вк'>-->\n            <!--<input class='menu_btn' type='button' onclick='createMenuPopup(\"big_eggs\")' value='Царапины в сокланов'>-->\n            <!-- <input class='menu_btn' type='button' onclick='blackMenu.createMenuPopup(\"load_settings\")' value='Загрузка чужих настроек'>\n            <input class='menu_btn' type='button' onclick='blackMenu.createMenuPopup(\"reset\")' value='Сброс настроек'> -->\n            <input class='menu_btn' type='button' onclick='blackMenu.createMenuPopup(\"transfer\")'\n                value='Обмен'>\n            <input class='menu_btn' type='button' onclick='blackMenu.createMenuPopup(\"sendBigEggsPopUp\")'\n                value='Мегаброски'>\n            <input class='menu_btn' type='button' onclick='blackMenu.removeSmilesInChat()' value='Очистка иконок в чате'>\n            <input class='menu_btn' type='button' onclick='blackMenu.createMenuPopup(\"complaint\")' value='Связь с нами'>\n            <input class='menu_btn' type='button' onclick='blackMenu.createMenuPopup(\"preChoiceFon\")'\n                value='Примерить фон'>\n            <input class='menu_btn' type='button' onclick='blackMenu.createMenuPopup(\"delete_personalization\")'\n                value='Персонализация'>\n        </div>\n        <hr>\n        <h4 onclick='blackMenu.hideElem(\"misc\", this)' class='show_button misc'>Разное <a>+</a> </h4>\n        <div id='misc' flex style=\"display: none\">\n\n            <li class='autovote_li'>\n                <input type='checkbox' id='autovote' checked>\n                <label> Голос:</label>\n                <select class=\"menu_select\" id='autovote_select'>\n                    <option disabled>По роли</option>\n                    <option>Отключен</option>\n                </select>\n            </li>\n\n            <li>\n                <input type='checkbox' id='autobugs'>\n                <label>Жуки в:</label>\n                <select class=\"menu_select\" id='autobugs_select'>\n                    <!-- <option>Случайно</option> -->\n                    <option>В Босса</option>\n                    <option>В Маньяка</option>\n                    <option>В активов</option>\n                </select>\n            </li>\n\n            <li>\n                <input type='checkbox' id='active_control'>\n                <label>Остановка меню через:</label>\n                <select class=\"menu_select\" id='active_control_select'>\n                    <option value=\"900\">15 минут</option>\n                    <option value=\"1800\">30 минут</option>\n                    <option value=\"3600\">1 час</option>\n                    <option value=\"7200\">2 часа</option>\n                    <option value=\"14400\">4 часа</option>\n                </select>\n            </li>\n\n            <li>\n                <input type=\"checkbox\" id=\"autoReloadFormBox\">\n                <label>Обновление каждые:</label>\n                <select class=\"menu_select\" id=\"autoReloadFormSelect\">\n                    <option value=\"300\">5 минут</option> \n                    <option value=\"900\">15 минут</option>   \n                    <option value=\"1800\">30 минут</option>\n                    <option value=\"3600\">1 час</option>\n                    <option value=\"7200\">2 часа</option>\n                </select>\n            </li> \n         \n            <li>\n                <input type=\"checkbox\" id=\"menuStopMainBox\">\n                <label> Запрет игр с/по: </label>\n                <input type=\"time\" id=\"menuStop1Time\" style=\"width:60px;\">\n                <input type=\"time\" id=\"menuStop2Time\" style=\"width:60px;\">\n            </li>\n         \n        <li>\n            <input type='checkbox' id='arenaAlertBox'>\n            <label>Аренное оповещение за:<i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('arenaAlert')\" style=\"margin-left: 6px; font-size: 12px\"></i></label>\n            <select class=\"menu_select\" id='arenaAlertSelect'>\n                <option value=\"300\">5 минут</option>\n                <option value=\"600\">10 минут</option>\n                <option value=\"900\">15 минут</option>\n                <option value=\"1200\">20 минут</option>\n            </select> \n        </li>\n\n            <li><input type='checkbox' id='botStyle' disabled> <label for='botStyle'>Режим бота</label></li>\n\n            <li><input type='checkbox' id='task'> <label for='task'>Клановые заданки</label></li>\n            <li><input type='checkbox' id='autostart'> <label for='autostart'>Автостарт при запуске</label></li>\n            <li><input type='checkbox' id='autostartDuel'> <label for='autostartDuel'>Автостарт дуэли при\n                    запуске</label></li>\n            <li><input type='checkbox' id='exitTimeout'> <label for='exitTimeout'>Задержка при выходе</label></li>\n            <li><input type='checkbox' id='fastExit'> <label for='fastExit'>Моментальный выход</label></li>\n            <li><input type='checkbox' id='autoExit' checked> <label for='autoExit'>Автовыход</label></li>\n            <li><input type='checkbox' id='greenAnswer' checked> <label for='greenAnswer'>Откидывать пушки/бочки</label>\n            </li>\n            \n            <li id=\"change_power_block\" style=\"display:none\">\n                <input type=\"checkbox\" id=\"change_power\">\n                <label for=\"change_power\">Менять силу</label>\n                \n                <select class=\"menu_select\" id=\"change_power_select\"></select>\n                \n                <select class=\"menu_select\" id=\"change_power_select_2\" style=\"display:none\"></select>\n            </li>\n\n            \n\n            \n            <li><input type='checkbox' id='allowUseExtrasBox'> <label for='allowUseExtrasBox'>Разрешить боту кидать экстры</label><i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('allowUseExtras')\" style=\"margin-left: 6px; font-size: 12px\"></i></li>\n            \n            <li class=\"taroUnderYou\">\n                <input type=\"checkbox\" id=\"useUnderTaro\">\n                <label for=\"useUnderTaro\">Карты под себя:</label>\n                <input class=\"menu_select\" type=\"number\" value=\"1\" id=\"useUnderTaroCount\" style=\"width: 40px\" min=\"1\" max=\"3\">\n            </li>\n\n            \n            <div id='duels_misc' flex style=\"display: flex\">\n                <!--<br>-->\n                <li><input type='checkbox' id='autoAkPeace'> <label for='autoAkPeace'>Ака за мир</label><i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('duelMiscFunc')\" style=\"margin-left: 6px; font-size: 12px\"></i></li>\n                <!--<li><input type='checkbox' id='smartDuelAk'> <label for='smartDuelAk'>Умное ака</label></li>\n                <li><input type='checkbox' id='smartDuelTabla'> <label for='smartDuelTabla'>Таблы</label></li>\n                <li><input type='checkbox' id='smartDuelTaro'> <label for='smartDuelTaro'>Карты под себя</label></li>\n                <li><input type='checkbox' id='smartDuelVote'> <label for='smartDuelVote'>Голос под себя</label></li>\n                <li><input type='checkbox' id='smartDuelBomb'> <label for='smartDuelBomb'>Бомбы</label></li>-->\n                <!--<br>-->\n            </div>\n            \n        </div>\n\n        <hr>\n        \n        <h4 onclick='blackMenu.hideElem(\"quest_block\", this)' class='show_button misc'>Квесты <a>+</a> </h4>\n        <div id='quest_block' flex style=\"display: none\">\n         <li><input type='checkbox' id='eventTask'> <label for='eventTask'>Автовыполнение ивентовых квестов</label></li>\n          <li><input type='checkbox' id='collectEventQuestBox'> <label for='collectEventQuestBox'>Сбор квестов </label><i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('collectEventQuest')\" style=\"margin-left: 6px; font-size: 12px\"></i></li>\n          <!--<li><input type='checkbox' id='collectEventRubyQuestBox'> <label for='collectEventRubyQuestBox'>Сбор наборов<img src=\"https://www.mafia-rules.net/images/icons/ruby-micro.png\" width=\"16\" height=\"16\" style=\"position:relative;top:3px;\"/> (Опасно -> читайте)</label><i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('collectEventRubyQuest')\" style=\"margin-left: 6px; font-size: 12px\"></i></li>-->\n\t\t  <li><input type='checkbox' id='evTaskChangeByRuby'> <label for='evTaskChangeByRuby'>Отменять за рубины </label>\n         <li><input type='checkbox' id='eventTaskCollect'> <label for='eventTaskCollect'>Уведомление ВК для сбора награды<img src=\"https://img.icons8.com/color/344/vk-circled.png\" width=\"16\" height=\"16\" /></label></li>\n         <a onclick=\"$('#quest_menu').show()\" class=\"show_button quest\" style=\"font-size: 16px;font-family: map symbols;margin: auto\">Ивентовые квесты - Настройка</a>\n        </div>\n      \n      \n        <hr>\n        \n        <h4 onclick='blackMenu.hideElem(\"duels_block\", this)' class=\"show_button misc\">Дуэль <a>+</a></h4>\n        <div id='duels_block' flex style=\"display: none\">\n            <div id=\"current_duel_status\">\n                <a onclick=\"$('#duel_quest_menu_new').show()\">Настройки дуэли</a>\n                \n                <div class=\"duel-status-div\">\n                    <div class=\"duel-status-elem first\">\n                        <div class=\"duel-status-elem-name\"></div>\n                        <div class=\"duel-status-elem-value\"></div>\n                        <div class=\"duel-status-elem-df\"></div>\n                    </div>\n                    \n                    <div class=\"duel-status-elem second\">\n                        <div class=\"duel-status-elem-name\"></div>\n                        <div class=\"duel-status-elem-value\"></div>\n                        <div class=\"duel-status-elem-df\"></div>\n                    </div>\n\n                    <div class=\"duel-status-elem third\">\n                        <div class=\"duel-status-elem-name\"></div>\n                        <div class=\"duel-status-elem-value\"></div>\n                        <div class=\"duel-status-elem-df\"></div>\n                    </div>\n\n                    <div class=\"duel-status-elem fourth\">\n                        <div class=\"duel-status-elem-name\"></div>\n                        <div class=\"duel-status-elem-value\"></div>\n                        <div class=\"duel-status-elem-df\"></div>\n                    </div>\n\n                    <div class=\"duel-status-elem fifth\">\n                        <div class=\"duel-status-elem-name\"></div>\n                        <div class=\"duel-status-elem-value\"></div>\n                        <div class=\"duel-status-elem-df\"></div>\n                    </div>\n                </div>\n                \n                <div id='playbtn' flex>\n                    <input class='playbtn' id=\"startDuelButton\" type='button' onclick='blackMenu.startDuelPressed()'\n                    value='Играть дуэль'>\n                </div>\n                \n                <!--<div id='duels_misc' flex style=\"display: none\">-->\n                    <!--<br>-->\n                    <!--<li><input type='checkbox' id='autoAkPeace'> <label for='autoAkPeace'>Ака за мир</label><i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('duelMiscFunc')\" style=\"margin-left: 6px; font-size: 12px\"></i></li>-->\n                    <!--<li><input type='checkbox' id='smartDuelAk'> <label for='smartDuelAk'>Умное ака</label></li>\n                    <li><input type='checkbox' id='smartDuelTabla'> <label for='smartDuelTabla'>Таблы</label></li>\n                    <li><input type='checkbox' id='smartDuelTaro'> <label for='smartDuelTaro'>Карты под себя</label></li>\n                    <li><input type='checkbox' id='smartDuelVote'> <label for='smartDuelVote'>Голос под себя</label></li>\n                    <li><input type='checkbox' id='smartDuelBomb'> <label for='smartDuelBomb'>Бомбы</label></li>-->\n                    <!--<br>-->\n                <!--</div>-->\n            </div>\n            \n            <br>\n                <!--<li><input type='checkbox' id='smartDuelAk'> <label for='smartDuelAk'>Умное ака</label></li>\n                <li><input type='checkbox' id='smartDuelTabla'> <label for='smartDuelTabla'>Таблы</label></li>\n                <li><input type='checkbox' id='smartDuelTaro'> <label for='smartDuelTaro'>Карты под себя</label></li>\n                <li><input type='checkbox' id='smartDuelVote'> <label for='smartDuelVote'>Голос под себя</label></li>\n                <li><input type='checkbox' id='smartDuelBomb'> <label for='smartDuelBomb'>Бомбы</label></li>-->\n            <br>\n            \n        </div>\n        \n        <hr>\n        \n        <h4 onclick='blackMenu.hideElem(\"optim\", this)' class=\"show_button misc\">Оптимизация <a>+</a></h4>\n        <div id='optim' style=\"display: none\">\n            <div>\n                <div class=\"optim-inputs\">\n                    <div>\n                        <li><input type='checkbox' id='isOptimSound' onchange='blackMenu.optimMaf()'> <label\n                                for='isOptimSound'>Выкл.\n                                звук</label></li>\n                    </div>\n                    <div>\n                        <li><input type='checkbox' id='isOptimGifts' onchange='blackMenu.optimMaf()'> <label\n                                for='isOptimGifts'>Выкл.\n                                подарки</label></li>\n                    </div>\n                    <div>\n                        <li><input type='checkbox' id='isOptimChat' onchange='blackMenu.optimMaf()'> <label\n                                for='isOptimChat'>Выкл.\n                                чат</label> </li>\n                    </div>\n                    <!--<div>\n                        <li><input type='checkbox' id='isOptimSmiles' onchange='blackMenu.optimMaf()'> <label\n                                for='isOptimSmiles'>Выкл.   \n                                смайлы</label> </li>\n                    </div>-->\n                    <div>\n                        <li><input type='checkbox' id='isOptimAnimation' onchange='blackMenu.optimMaf()'> <label\n                                for='isOptimAnimation'>Выкл.\n                                анимацию</label> </li>\n                    </div>\n                    <div>\n                        <li><input type='checkbox' id='hideWinnerBox'> <label for='hideWinnerBox'>Выкл.\n                                лотерейки</label>\n                        </li>\n                    </div>\n                    <div>\n                        <li><input type='checkbox' id='hideTransferBox'> <label for='hideTransferBox'>Выкл. обмен</label>\n                        <i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('antiObmen')\"></i>\n                        </li>\n                    </div>\n                    <!--<div>\n                        <li><input type='checkbox' id='disableSnow' onchange=\"blackMenu.toggleSnow()\" /> <label for='disableSnow'>Отключить\n                                С.</label>\n                        </li>\n                    </div>-->\n                </div>\n\n\n                <li><input type=\"checkbox\" class=\"custom-checkbox\" id=\"changeMafBckgrnd\"\n                        onchange=\"blackMenu.optimMaf()\">\n                    <label for='changeMafBckgrnd'>Минимализация интерфейса в коридоре</label>\n                    <i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('changeMafBckgrnd')\"></i>\n                </li>\n\n                <li><input type='checkbox' id='changeBottomButtonsBox' onchange='blackMenu.changeBottomButtons();'> <label for='changeBottomButtonsBox'>Изменение стилей некоторых элементов</label>\n                    <i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('changeBottomButtons')\"></i>\n                </li>\n\n                <li><input type='checkbox' id='soundNewMsgBox'> <label for='soundNewMsgBox'>Звуковое оповещение при ЛС</label>\n                    <i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('soundNewMsg')\"></i>\n                </li>\n\n                <!--<div class=\"optim-elem\">\n                    <label>Обновление состояния игры</label>\n                    <select class=\"menu_select\" id='updateStateSpeed' onchange=\"blackMenu.changeSpeed('state')\">\n                        <option value=\"400\">0.4 с.</option>\n                        <option value=\"1000\">1 с.</option>\n                        <option value=\"1500\" selected>1.5с</option>\n                        <option value=\"2000\">2 с.</option>\n                        <option value=\"3000\">3 с.</option>\n                        <option value=\"4000\">4 с.</option>\n                    </select>\n                </div>-->\n\n                <div class=\"optim-elem\">\n                    <label>Частота дуэльная</label>\n                    <select class=\"menu_select\" id='updateDuelSpeed' onchange=\"blackMenu.changeSpeed('duel')\">\n                        <!--<option value=\"300\">0.3 с.</option>-->\n                        <option value=\"500\">0.5 с.</option>\n                        <option value=\"1000\">1 с.</option>\n                        <option value=\"1500\" selected>1.5с</option>\n                        <option value=\"2000\">2 с.</option>\n                        <option value=\"3000\">3 с.</option>\n                        <option value=\"5000\">5 с.</option>\n                        <option value=\"7000\">7 с.</option>\n                    </select>\n                </div>\n\n                <div class=\"optim-elem\">\n                    <label>Частота менюшная</label>\n                    <select class=\"menu_select\" id='updateMiscSpeed' onchange=\"blackMenu.changeSpeed('misc')\">\n                        <option value=\"1000\">1 с.</option>\n                        <option value=\"1500\">1.5с</option>\n                        <option value=\"2000\">2 с.</option>\n                        <option value=\"3000\" selected>3 с.</option>\n                        <option value=\"4000\">4 с.</option>\n                        <!--<option value=\"8000\">8 с.</option>-->\n                    </select>\n                </div>\n            </div>\n        </div>\n\n\n        <hr>\n\n\n    </div>\n\n\n\n    <hr>\n    <div id='subbtn' flex>\n        <input class='subbtn' type='button' onclick='_WND_proc(\"clans\")' value='Клан'>\n        <input class='subbtn' type='button' onclick='_Duels();' value='Дуэль'>\n        <input class='subbtn' type='button' onclick='_WND_proc(\"top\");' value='Топ'>\n        <input class='subbtn' type='button' onclick='_EventScene();' value='Ивент'>\n        <input class='subbtn' type='button' onclick='_WND_proc(\"arena\");' value='Арена'>\n        <input class='subbtn' type='button' onclick='blackMenu.createMenuPopup(\"open_statistic\");' value='Статистика'>\n        <input class='subbtn' type='button' onclick='_PRF();' value='Профиль'>\n        <!-- <a class='subbtn subbtn-pay' href=\"https://bestmafiastat.ru/payments?type=2\" target=\"_blank\" rel=\"noopener\">Оплатить</a> -->\n    </div>\n    <hr>\n    <div id='playbtn' flex>\n        <input class='playbtn' id=\"startGameButton\" type='button' onclick='blackMenu.startGamePressed()' value='Старт'>\n    </div>\n</div>"
+      "mafia/form.html": "<!DOCTYPE html>\n\n<head>\n    <meta charset=\"UTF-8\">\n    <link rel=\"stylesheet\" href=\"styles1.23be7cab7cecda7e.css\">\n</head>\n<div id='form'>\n    <div id='menubtn'>\n                <!--<p class=\"menu-head-info pro\" onclick=\"toPro()\">Обычный</p>-->\n        <p class=\"menu-head-info pro\" onclick=\"$('#wnd_menu_settings').show()\">Расширенные <i class=\"fas fa-mouse-pointer\" style=\"margin-left: 0px; margin-top: 4px; font-size: 12px;filter:brightness(50);\"></i></p>\n        <div onclick=\"blackMenu.hideMenu()\"> <i class=\"fas fa-times\"></i></div>\n    </div>\n\n    <div id='room' flex>\n        <select class=\"menu_select\" id='room_size'>\n            <option>8</option>\n            <option>12</option>\n            <option>16</option>\n            <option>20</option>\n            <option value=\"any\">Любой размер</option>\n        </select>\n        <select class=\"menu_select\" id='room_money'>\n            <option>20</option>\n            <option>100</option>\n            <option>200</option>\n            <option>300</option>\n            <option>400</option>\n            <option>500</option>\n            <!--<option>10000</option>-->\n        </select>\n        <select class=\"menu_select\" id='room_league'>\n\n            <option value=\"1\">Бронза</option>\n            <option value=\"2\">Серебро</option>\n            <option value=\"3\">Золото</option>\n            <option value=\"any\">Любая лига</option>\n            <option value=\"not_me\">Любая, кроме своей</option>\n        </select>\n        <select class=\"menu_select\" id='room_type'>\n            <option>Входить к чужим</option>\n            <option>Входить ко всем + Создавать</option>\n            <option>Входить в заполненные</option>\n            <option>Хвостик</option>\n            <option>Игра на арене</option>\n            <option>Доиграть арену</option>\n            <option>Создавать комнату</option>\n            <option>Игра с супругом</option>\n            <option>Ничего не делать</option>\n        </select>\n    </div>\n\n    <div class=\"menu-body\">\n        <h4 onclick='blackMenu.hideElem(\"input\", this)'>Вводимые значения <a class='show_button'>-</a></h4>\n        <div id='input'>\n            <div class=\"input-elem\">\n                <label class=\"input-elem-label\">Обычный аук</label>\n                <div class=\"input-elem-text-div\">\n                    <input class='input-elem-text input-elem-text-left' type='text' value='' id='takeAutInp'>\n                    <input class='input-elem-text input-elem-text-right' type='text' value='200' placeholder='Ставка'\n                        id='takeAutInpMax'>\n                    <input class=\"form-checkbox\" type='checkbox' id='getAuk'>\n                </div>\n            </div>\n            <div class=\"input-elem\">\n                <label class=\"input-elem-label\">Ивентовый аук</label>\n                <div class=\"input-elem-text-div\">\n                    <input class='input-elem-text input-elem-text-left' type='text' value='ивент' id='takeAutEventInp'\n                        disabled>\n                    <input class='input-elem-text input-elem-text-right' type='text' value='' placeholder='100'\n                        id='takeAutEventInpMax'>\n                    <input class=\"form-checkbox\" type='checkbox' id='getAukEvent'>\n                </div>\n            </div>\n            <div class=\"input-elem\">\n                <label class=\"input-elem-label\">Досрочный аук</label>\n                <i class=\"fas fa-cog fa-spin fa-3x\" onclick=\"blackMenu.addHintToDisplay('roleWillBuyOnDosrAukList')\" style=\"margin-left: -28px; margin-top: 2px; font-size: 10px;filter:brightness(50);\"></i>\n                <div class=\"input-elem-text-div\">\n                    <input class='input-elem-text input-elem-text-full' type='text' value='' id='takeAutDosrInp'>\n                    <input class=\"form-checkbox\" type='checkbox' id='getAukDosr' onchange='blackMenu.startDosrAuk()'>\n                </div>\n            </div>\n            <div class=\"input-elem\">\n                <label class=\"input-elem-label\">Ник/ID для хвостика</label>\n                <div class=\"input-elem-text-div\">\n                    <input class='input-elem-text input-elem-text-full' type='text' value='ID только цифры'\n                        id='nickInp'>\n                    <input class=\"form-checkbox\" type='checkbox' disabled checked>\n                </div>\n            </div>\n            <div class=\"input-elem\">\n                <label class=\"input-elem-label\">Роли для реника</label>\n                <div class=\"input-elem-text-div\">\n                    <input class='input-elem-text input-elem-text-full' type='text' value='' id='reanimOn'>\n                    <input class=\"form-checkbox\" type='checkbox' id='roles_reanim_checkbox'>\n                </div>\n            </div>\n            <div class=\"input-elem\">\n                <label class=\"input-elem-label\">Не заходить к<i class=\"fas fa-info\"\n                onclick=\"blackMenu.addHintToDisplay('notJoinTo')\" style=\"margin-left: 6px; font-size: 12px\"></i></label>\n\n                <div class=\"input-elem-text-div\">\n                    <input class='input-elem-text input-elem-text-full' type='text' value='' id='notJoinTo'>\n                    <input class=\"form-checkbox\" type='checkbox' id='notJoinToBox'>\n                </div>\n            </div>\n            <div class=\"input-elem\">\n                <label class=\"input-elem-label\">Скрыть смс от<i class=\"fas fa-info\"\n                onclick=\"blackMenu.addHintToDisplay('antiToxicsInp')\" style=\"margin-left: 6px; font-size: 12px\"></i></label>\n\n                <div class=\"input-elem-text-div\">\n                    <input class='input-elem-text input-elem-text-full' type='text' value='' id='antiToxicsInp'>\n                    <input class=\"form-checkbox\" type='checkbox' id='antiToxicsInpBox'>\n                </div>\n            </div>\n            <div class=\"input-elem\">\n                <label class=\"input-elem-label\">Автоответ<i class=\"fas fa-info\"\n                onclick=\"blackMenu.addHintToDisplay('autoAnswer')\" style=\"margin-left: 6px; font-size: 12px\"></i></label>\n\n                <div class=\"input-elem-text-div\">\n                    <input class='input-elem-text input-elem-text-full' type='text' value='' id='autoAnswerOn'>\n                    <input class=\"form-checkbox\" type='checkbox' id='auto_answer_checkbox'>\n                </div>\n            </div>\n            <!--<div class=\"input-elem\">\n                <label class=\"input-elem-label\">Сбивать босса</label>\n                \n                <div class=\"input-elem-text-div\">\n                    <input class='input-elem-text input-elem-text-full' type='text' value='' placeholder='Текст босса' id='takeGameBossInpText'>\n                    <input class='input-elem-text input-elem-text-full' type='text' value='' placeholder='10000' id='takeGameBossInpVal'>\n                    <input class=\"form-checkbox\" type='checkbox' id='takeGameBossBox'>\n                </div>\n            </div>-->\n        </div>\n\n        <hr>\n\n\n        <h4 onclick='blackMenu.hideElem(\"buttons\", this)' class='show_button misc buttons'>Кнопки <a>+</a> </h4>\n\n\n        <div id=\"buttons\" class='buttons-block' style=\"display: none\">\n            \n            <input class='menu_btn' type='button' onclick='blackMenu.createMenuPopup(\"presents\");'\n                value='Дарить подарки'>\n            <input class='menu_btn' type='button' onclick='blackMenu.perebros()' value='Переброс с вечки'>\n            <input class='menu_btn' type='button' onclick='blackMenu.createMenuPopup(\"prof_from_id\")'\n                value='Игрок по ID'>\n            <input class='menu_btn' type='button' onclick='blackMenu.createMenuPopup(\"offline_player\")'\n                value='Игроки по нику'>\n            <input class='menu_btn' type='button' onclick='blackMenu.chckTalents()' value='Проверять таланты'>\n            <input class='menu_btn' type='button' onclick='blackMenu.createMenuPopup(\"custom_extra_position\")'\n                value='Расположение экстр'>\n            <input class='menu_btn' type='button' onclick='blackMenu.createMenuPopup(\"clan\")' value='Клан в чс'>\n            <input class='menu_btn' type='button' onclick='blackMenu.createMenuPopup(\"clan_list\")' value='Список клана'>\n            <input class='menu_btn' type='button' onclick='blackMenu.createMenuPopup(\"listen\")'\n                value='Прослушка кланчатов'>\n                        <!--<input class='menu_btn' type='button' onclick='createMenuPopup(\"from_vk\")' value='Найти игрока по ссылке вк'>-->\n            <!--<input class='menu_btn' type='button' onclick='createMenuPopup(\"big_eggs\")' value='Царапины в сокланов'>-->\n            <!-- <input class='menu_btn' type='button' onclick='blackMenu.createMenuPopup(\"load_settings\")' value='Загрузка чужих настроек'>\n            <input class='menu_btn' type='button' onclick='blackMenu.createMenuPopup(\"reset\")' value='Сброс настроек'> -->\n            <input class='menu_btn' type='button' onclick='blackMenu.createMenuPopup(\"transfer\")'\n                value='Обмен'>\n            <input class='menu_btn' type='button' onclick='blackMenu.createMenuPopup(\"sendBigEggsPopUp\")'\n                value='Мегаброски'>\n            <input class='menu_btn' type='button' onclick='blackMenu.removeSmilesInChat()' value='Очистка иконок в чате'>\n            <input class='menu_btn' type='button' onclick='blackMenu.createMenuPopup(\"complaint\")' value='Связь с нами'>\n            <input class='menu_btn' type='button' onclick='blackMenu.createMenuPopup(\"preChoiceFon\")'\n                value='Примерить фон'>\n            <input class='menu_btn' type='button' onclick='blackMenu.createMenuPopup(\"delete_personalization\")'\n                value='Персонализация'>\n        </div>\n        <hr>\n        <h4 onclick='blackMenu.hideElem(\"misc\", this)' class='show_button misc'>Разное <a>+</a> </h4>\n        <div id='misc' flex style=\"display: none\">\n\n            <li class='autovote_li'>\n                <input type='checkbox' id='autovote' checked>\n                <label> Голос:</label>\n                <select class=\"menu_select\" id='autovote_select'>\n                    <option disabled>По роли</option>\n                    <option>Отключен</option>\n                </select>\n            </li>\n\n            <li>\n                <input type='checkbox' id='autobugs'>\n                <label>Жуки в:</label>\n                <select class=\"menu_select\" id='autobugs_select'>\n                    <!-- <option>Случайно</option> -->\n                    <option>В Босса</option>\n                    <option>В Маньяка</option>\n                    <option>В активов</option>\n                </select>\n            </li>\n\n            <li>\n                <input type='checkbox' id='active_control'>\n                <label>Остановка меню через:</label>\n                <select class=\"menu_select\" id='active_control_select'>\n                    <option value=\"900\">15 минут</option>\n                    <option value=\"1800\">30 минут</option>\n                    <option value=\"3600\">1 час</option>\n                    <option value=\"7200\">2 часа</option>\n                    <option value=\"14400\">4 часа</option>\n                </select>\n            </li>\n\n            <li>\n                <input type=\"checkbox\" id=\"autoReloadFormBox\">\n                <label>Обновление каждые:</label>\n                <select class=\"menu_select\" id=\"autoReloadFormSelect\">\n                    <option value=\"300\">5 минут</option> \n                    <option value=\"900\">15 минут</option>   \n                    <option value=\"1800\">30 минут</option>\n                    <option value=\"3600\">1 час</option>\n                    <option value=\"7200\">2 часа</option>\n                </select>\n            </li> \n         \n            <li>\n                <input type=\"checkbox\" id=\"menuStopMainBox\">\n                <label> Запрет игр с/по: </label>\n                <input type=\"time\" id=\"menuStop1Time\" style=\"width:60px;\">\n                <input type=\"time\" id=\"menuStop2Time\" style=\"width:60px;\">\n            </li>\n         \n        <li>\n            <input type='checkbox' id='arenaAlertBox'>\n            <label>Аренное оповещение за:<i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('arenaAlert')\" style=\"margin-left: 6px; font-size: 12px\"></i></label>\n            <select class=\"menu_select\" id='arenaAlertSelect'>\n                <option value=\"300\">5 минут</option>\n                <option value=\"600\">10 минут</option>\n                <option value=\"900\">15 минут</option>\n                <option value=\"1200\">20 минут</option>\n            </select> \n        </li>\n\n            <li><input type='checkbox' id='botStyle' disabled> <label for='botStyle'>Режим бота</label></li>\n\n            <li><input type='checkbox' id='task'> <label for='task'>Клановые заданки</label></li>\n            <li><input type='checkbox' id='autostart'> <label for='autostart'>Автостарт при запуске</label></li>\n            <li><input type='checkbox' id='autostartDuel'> <label for='autostartDuel'>Автостарт дуэли при\n                    запуске</label></li>\n            <li><input type='checkbox' id='exitTimeout'> <label for='exitTimeout'>Задержка при выходе</label></li>\n            <li><input type='checkbox' id='fastExit'> <label for='fastExit'>Моментальный выход</label></li>\n            <li><input type='checkbox' id='autoExit' checked> <label for='autoExit'>Автовыход</label></li>\n            <li><input type='checkbox' id='greenAnswer' checked> <label for='greenAnswer'>Откидывать пушки/бочки</label>\n            </li>\n            \n            <li id=\"change_power_block\" style=\"display:none\">\n                <input type=\"checkbox\" id=\"change_power\">\n                <label for=\"change_power\">Менять силу</label>\n                \n                <select class=\"menu_select\" id=\"change_power_select\"></select>\n                \n                <select class=\"menu_select\" id=\"change_power_select_2\" style=\"display:none\"></select>\n            </li>\n\n            \n\n            \n            <li><input type='checkbox' id='allowUseExtrasBox'> <label for='allowUseExtrasBox'>Разрешить боту кидать экстры</label><i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('allowUseExtras')\" style=\"margin-left: 6px; font-size: 12px\"></i></li>\n            \n            <li class=\"taroUnderYou\">\n                <input type=\"checkbox\" id=\"useUnderTaro\">\n                <label for=\"useUnderTaro\">Карты под себя:</label>\n                <input class=\"menu_select\" type=\"number\" value=\"1\" id=\"useUnderTaroCount\" style=\"width: 40px\" min=\"1\" max=\"3\">\n            </li>\n\n            \n            <div id='duels_misc' flex style=\"display: flex\">\n                <!--<br>-->\n                <li><input type='checkbox' id='autoAkPeace'> <label for='autoAkPeace'>Ака за мир</label><i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('duelMiscFunc')\" style=\"margin-left: 6px; font-size: 12px\"></i></li>\n                <!--<li><input type='checkbox' id='smartDuelAk'> <label for='smartDuelAk'>Умное ака</label></li>\n                <li><input type='checkbox' id='smartDuelTabla'> <label for='smartDuelTabla'>Таблы</label></li>\n                <li><input type='checkbox' id='smartDuelTaro'> <label for='smartDuelTaro'>Карты под себя</label></li>\n                <li><input type='checkbox' id='smartDuelVote'> <label for='smartDuelVote'>Голос под себя</label></li>\n                <li><input type='checkbox' id='smartDuelBomb'> <label for='smartDuelBomb'>Бомбы</label></li>-->\n                <!--<br>-->\n            </div>\n            \n        </div>\n\n        <hr>\n        \n        <h4 onclick='blackMenu.hideElem(\"quest_block\", this)' class='show_button misc'>Квесты <a>+</a> </h4>\n        <div id='quest_block' flex style=\"display: none\">\n         <li><input type='checkbox' id='eventTask'> <label for='eventTask'>Автовыполнение ивентовых квестов</label></li>\n          <li><input type='checkbox' id='collectEventQuestBox'> <label for='collectEventQuestBox'>Сбор квестов </label><i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('collectEventQuest')\" style=\"margin-left: 6px; font-size: 12px\"></i></li>\n          <!--<li><input type='checkbox' id='collectEventRubyQuestBox'> <label for='collectEventRubyQuestBox'>Сбор наборов<img src=\"data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=\" width=\"16\" height=\"16\" style=\"position:relative;top:3px;\"/> (Опасно -> читайте)</label><i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('collectEventRubyQuest')\" style=\"margin-left: 6px; font-size: 12px\"></i></li>-->\n\t\t  <li><input type='checkbox' id='evTaskChangeByRuby'> <label for='evTaskChangeByRuby'>Отменять за рубины </label>\n         <li><input type='checkbox' id='eventTaskCollect'> <label for='eventTaskCollect'>Уведомление ВК для сбора награды</label></li>\n         <a onclick=\"$('#quest_menu').show()\" class=\"show_button quest\" style=\"font-size: 16px;font-family: map symbols;margin: auto\">Ивентовые квесты - Настройка</a>\n        </div>\n      \n      \n        <hr>\n        \n        <h4 onclick='blackMenu.hideElem(\"duels_block\", this)' class=\"show_button misc\">Дуэль <a>+</a></h4>\n        <div id='duels_block' flex style=\"display: none\">\n            <div id=\"current_duel_status\">\n                <a onclick=\"$('#duel_quest_menu_new').show()\">Настройки дуэли</a>\n                \n                <div class=\"duel-status-div\">\n                    <div class=\"duel-status-elem first\">\n                        <div class=\"duel-status-elem-name\"></div>\n                        <div class=\"duel-status-elem-value\"></div>\n                        <div class=\"duel-status-elem-df\"></div>\n                    </div>\n                    \n                    <div class=\"duel-status-elem second\">\n                        <div class=\"duel-status-elem-name\"></div>\n                        <div class=\"duel-status-elem-value\"></div>\n                        <div class=\"duel-status-elem-df\"></div>\n                    </div>\n\n                    <div class=\"duel-status-elem third\">\n                        <div class=\"duel-status-elem-name\"></div>\n                        <div class=\"duel-status-elem-value\"></div>\n                        <div class=\"duel-status-elem-df\"></div>\n                    </div>\n\n                    <div class=\"duel-status-elem fourth\">\n                        <div class=\"duel-status-elem-name\"></div>\n                        <div class=\"duel-status-elem-value\"></div>\n                        <div class=\"duel-status-elem-df\"></div>\n                    </div>\n\n                    <div class=\"duel-status-elem fifth\">\n                        <div class=\"duel-status-elem-name\"></div>\n                        <div class=\"duel-status-elem-value\"></div>\n                        <div class=\"duel-status-elem-df\"></div>\n                    </div>\n                </div>\n                \n                <div id='playbtn' flex>\n                    <input class='playbtn' id=\"startDuelButton\" type='button' onclick='blackMenu.startDuelPressed()'\n                    value='Играть дуэль'>\n                </div>\n                \n                <!--<div id='duels_misc' flex style=\"display: none\">-->\n                    <!--<br>-->\n                    <!--<li><input type='checkbox' id='autoAkPeace'> <label for='autoAkPeace'>Ака за мир</label><i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('duelMiscFunc')\" style=\"margin-left: 6px; font-size: 12px\"></i></li>-->\n                    <!--<li><input type='checkbox' id='smartDuelAk'> <label for='smartDuelAk'>Умное ака</label></li>\n                    <li><input type='checkbox' id='smartDuelTabla'> <label for='smartDuelTabla'>Таблы</label></li>\n                    <li><input type='checkbox' id='smartDuelTaro'> <label for='smartDuelTaro'>Карты под себя</label></li>\n                    <li><input type='checkbox' id='smartDuelVote'> <label for='smartDuelVote'>Голос под себя</label></li>\n                    <li><input type='checkbox' id='smartDuelBomb'> <label for='smartDuelBomb'>Бомбы</label></li>-->\n                    <!--<br>-->\n                <!--</div>-->\n            </div>\n            \n            <br>\n                <!--<li><input type='checkbox' id='smartDuelAk'> <label for='smartDuelAk'>Умное ака</label></li>\n                <li><input type='checkbox' id='smartDuelTabla'> <label for='smartDuelTabla'>Таблы</label></li>\n                <li><input type='checkbox' id='smartDuelTaro'> <label for='smartDuelTaro'>Карты под себя</label></li>\n                <li><input type='checkbox' id='smartDuelVote'> <label for='smartDuelVote'>Голос под себя</label></li>\n                <li><input type='checkbox' id='smartDuelBomb'> <label for='smartDuelBomb'>Бомбы</label></li>-->\n            <br>\n            \n        </div>\n        \n        <hr>\n        \n        <h4 onclick='blackMenu.hideElem(\"optim\", this)' class=\"show_button misc\">Оптимизация <a>+</a></h4>\n        <div id='optim' style=\"display: none\">\n            <div>\n                <div class=\"optim-inputs\">\n                    <div>\n                        <li><input type='checkbox' id='isOptimSound' onchange='blackMenu.optimMaf()'> <label\n                                for='isOptimSound'>Выкл.\n                                звук</label></li>\n                    </div>\n                    <div>\n                        <li><input type='checkbox' id='isOptimGifts' onchange='blackMenu.optimMaf()'> <label\n                                for='isOptimGifts'>Выкл.\n                                подарки</label></li>\n                    </div>\n                    <div>\n                        <li><input type='checkbox' id='isOptimChat' onchange='blackMenu.optimMaf()'> <label\n                                for='isOptimChat'>Выкл.\n                                чат</label> </li>\n                    </div>\n                    <!--<div>\n                        <li><input type='checkbox' id='isOptimSmiles' onchange='blackMenu.optimMaf()'> <label\n                                for='isOptimSmiles'>Выкл.   \n                                смайлы</label> </li>\n                    </div>-->\n                    <div>\n                        <li><input type='checkbox' id='isOptimAnimation' onchange='blackMenu.optimMaf()'> <label\n                                for='isOptimAnimation'>Выкл.\n                                анимацию</label> </li>\n                    </div>\n                    <div>\n                        <li><input type='checkbox' id='hideWinnerBox'> <label for='hideWinnerBox'>Выкл.\n                                лотерейки</label>\n                        </li>\n                    </div>\n                    <div>\n                        <li><input type='checkbox' id='hideTransferBox'> <label for='hideTransferBox'>Выкл. обмен</label>\n                        <i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('antiObmen')\"></i>\n                        </li>\n                    </div>\n                    <!--<div>\n                        <li><input type='checkbox' id='disableSnow' onchange=\"blackMenu.toggleSnow()\" /> <label for='disableSnow'>Отключить\n                                С.</label>\n                        </li>\n                    </div>-->\n                </div>\n\n\n                <li><input type=\"checkbox\" class=\"custom-checkbox\" id=\"changeMafBckgrnd\"\n                        onchange=\"blackMenu.optimMaf()\">\n                    <label for='changeMafBckgrnd'>Минимализация интерфейса в коридоре</label>\n                    <i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('changeMafBckgrnd')\"></i>\n                </li>\n\n                <li><input type='checkbox' id='changeBottomButtonsBox' onchange='blackMenu.changeBottomButtons();'> <label for='changeBottomButtonsBox'>Изменение стилей некоторых элементов</label>\n                    <i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('changeBottomButtons')\"></i>\n                </li>\n\n                <li><input type='checkbox' id='soundNewMsgBox'> <label for='soundNewMsgBox'>Звуковое оповещение при ЛС</label>\n                    <i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('soundNewMsg')\"></i>\n                </li>\n\n                <!--<div class=\"optim-elem\">\n                    <label>Обновление состояния игры</label>\n                    <select class=\"menu_select\" id='updateStateSpeed' onchange=\"blackMenu.changeSpeed('state')\">\n                        <option value=\"400\">0.4 с.</option>\n                        <option value=\"1000\">1 с.</option>\n                        <option value=\"1500\" selected>1.5с</option>\n                        <option value=\"2000\">2 с.</option>\n                        <option value=\"3000\">3 с.</option>\n                        <option value=\"4000\">4 с.</option>\n                    </select>\n                </div>-->\n\n                <div class=\"optim-elem\">\n                    <label>Частота дуэльная</label>\n                    <select class=\"menu_select\" id='updateDuelSpeed' onchange=\"blackMenu.changeSpeed('duel')\">\n                        <!--<option value=\"300\">0.3 с.</option>-->\n                        <option value=\"500\">0.5 с.</option>\n                        <option value=\"1000\">1 с.</option>\n                        <option value=\"1500\" selected>1.5с</option>\n                        <option value=\"2000\">2 с.</option>\n                        <option value=\"3000\">3 с.</option>\n                        <option value=\"5000\">5 с.</option>\n                        <option value=\"7000\">7 с.</option>\n                    </select>\n                </div>\n\n                <div class=\"optim-elem\">\n                    <label>Частота менюшная</label>\n                    <select class=\"menu_select\" id='updateMiscSpeed' onchange=\"blackMenu.changeSpeed('misc')\">\n                        <option value=\"1000\">1 с.</option>\n                        <option value=\"1500\">1.5с</option>\n                        <option value=\"2000\">2 с.</option>\n                        <option value=\"3000\" selected>3 с.</option>\n                        <option value=\"4000\">4 с.</option>\n                        <!--<option value=\"8000\">8 с.</option>-->\n                    </select>\n                </div>\n            </div>\n        </div>\n\n\n        <hr>\n\n\n    </div>\n\n\n\n    <hr>\n    <div id='subbtn' flex>\n        <input class='subbtn' type='button' onclick='_WND_proc(\"clans\")' value='Клан'>\n        <input class='subbtn' type='button' onclick='_Duels();' value='Дуэль'>\n        <input class='subbtn' type='button' onclick='_WND_proc(\"top\");' value='Топ'>\n        <input class='subbtn' type='button' onclick='_EventScene();' value='Ивент'>\n        <input class='subbtn' type='button' onclick='_WND_proc(\"arena\");' value='Арена'>\n        <input class='subbtn' type='button' onclick='blackMenu.createMenuPopup(\"open_statistic\");' value='Статистика'>\n        <input class='subbtn' type='button' onclick='_PRF();' value='Профиль'>\n        <!-- <a class='subbtn subbtn-pay' href=\"#\" target=\"_blank\" rel=\"noopener\">Оплатить</a> -->\n    </div>\n    <hr>\n    <div id='playbtn' flex>\n        <input class='playbtn' id=\"startGameButton\" type='button' onclick='blackMenu.startGamePressed()' value='Старт'>\n    </div>\n</div>"
     };
     const dM = dg;
     const dI = dG;
-    const dw = new URL(window.__BESTMAFIA_CLIENT_URL__ || "https://bestmafiastat.ru/bestmafia-client/", window.location.href);
+    const dw = new URL(window.location.origin + "/", window.location.href);
     if (!dw.pathname.endsWith("/")) {
       dw.pathname += "/";
     }
@@ -5970,6 +5973,9 @@ var blackMenu;
     async function sk(JB, Ju = {}) {
       const Jj = String(Ju.method || dP.WrRDG).toUpperCase();
       const JY = new URL(JB, window.location.href);
+      if (JY.origin !== window.location.origin) {
+        throw new TypeError("В локальном режиме разрешены только запросы к Bestmafia");
+      }
       const JP = new Headers(Ju.headers);
       const {
         controller: JZ,
@@ -6420,23 +6426,26 @@ var blackMenu;
       $("#room_size").find("option:contains(\"" + JB + "\")").attr("selected", dP.UNCwK);
     }
     function sN(JB, Ju, Jv) {
-      let host;
+      if (!JB) {
+        return Promise.resolve({ status: "offline", items: [], code: "" });
+      }
+      let requestUrl;
       try {
-        host = new URL(JB, window.location.href).hostname;
+        requestUrl = new URL(JB, window.location.href);
       } catch {
         return Promise.reject(new TypeError("Invalid request URL"));
       }
-      if (host === "panda1basic.ru" || host.endsWith(".panda1basic.ru")) {
+      if (requestUrl.origin !== window.location.origin) {
         return Promise.resolve({ status: "offline", items: [], code: "" });
       }
-      return new Promise((JY, JP) => {
+      return new Promise((resolve, reject) => {
         sD({
-          url: JB,
+          url: requestUrl.href,
           type: Ju,
           dataType: "json",
           data: Jv,
-          success: JG => JY(JG),
-          error: JG => JP(JG)
+          success: resolve,
+          error: reject
         });
       });
     }
@@ -6978,7 +6987,6 @@ var blackMenu;
       }
     })();
     const kN = JB => (typeof JB == "number" || typeof JB == "string" && JB.trim() !== "") && !isNaN(JB);
-    const kx = ["wss://panda1basic.ru/wslave/"];
     let kO = null;
     let kA = null;
     let kB = null;
@@ -6994,123 +7002,7 @@ var blackMenu;
         kA = setTimeout(kv, 10000);
       }
     }
-    function kj() {
-      return; // Local-only mode: no auxiliary socket.
-      if (kO?.readyState === WebSocket.CONNECTING || kO?.readyState === WebSocket.OPEN) {
-        return;
-      }
-      let Jv;
-      try {
-        Jv = new WebSocket(kx);
-      } catch (Jj) {
-        console.warn("Не удалось создать вспомогательный WebSocket", Jj);
-        ku();
-        return;
-      }
-      kO = Jv;
-      Jv.onopen = function () {
-        clearTimeout(kB);
-        kB = null;
-        (function (JZ) {
-          let Jg = [];
-          sD({
-            async: !0,
-            cache: !1,
-            type: "POST",
-            url: ig.ajax_url + Math.random(),
-            data: {
-              method: "cl_ff",
-              f: 1
-            },
-            dataType: "json",
-            success: function (JM) {
-              if (!JM || !JM.arr) {
-                return JZ([]);
-              }
-              for (let Jw of JM.arr[8]) {
-                Jg.push({
-                  uid: Jw[0],
-                  nick: Jw[1]
-                });
-                if (!ig.soclans_ids.includes(Jw[0])) {
-                  ig.soclans_ids.push(Jw[0]);
-                }
-              }
-              return JZ(Jg);
-            },
-            error: function () {
-              return JZ([]);
-            }
-          });
-        })(JZ => {
-          ig.wsSlaveSend({
-            type: "authorization",
-            soclans: JZ,
-            clanId: my_clan,
-            my_nick: my_nick,
-            my_id: my_id,
-            wedding_id: ig.my_wedding,
-            password: "",
-            enc_part: my_enc_id.substr(0, 8)
-          });
-        });
-        kv();
-      };
-      Jv.onclose = function () {
-        clearTimeout(kA);
-        kA = null;
-        if (dP.xLTfc(kO, Jv)) {
-          kO = null;
-        }
-        ku();
-      };
-      Jv.onmessage = JP => {
-        let Jg;
-        try {
-          Jg = JSON.parse(JP.data);
-        } catch (JM) {
-          console.warn("Некорректное сообщение от вспомогательного сокета", JM);
-          return;
-        }
-        switch (Jg.type) {
-          case "cht_load":
-            if (!kb("chatLoad")) {
-              return;
-            }
-            const JI = $("#cco_log").children();
-            $("#cco_log").children().remove();
-            $("#cco_log").append(JI.eq(0));
-            JI.splice(0, 1);
-            for (let Jw of Jg.phrases) {
-              _CHT_add("rstr_" + Jw.cht_type, Jw.arr);
-            }
-            $("#cco_log").append(JI);
-            break;
-          case "request_statistic":
-            sJ.appendStatisticHtml(Jg.statistic);
-            break;
-          case "request_duel_statistic":
-            sJ.duelStatistic[Jg.date] = Jg.statistic;
-        }
-      };
-      Jv.onerror = function (JP) {
-        console.debug("Ошибка " + JP);
-        Jv.close();
-      };
-    }
-    ig.wsSlaveSend = JB => {
-      if (kO && kO.readyState === 1) {
-        kO.send(JSON.stringify(JB));
-      }
-    };
-    const kY = {
-      getSocket: kj,
-      slaveSocket: kO
-    };
-    const kP = kY;
-    const kZ = new Map();
-    let kg = null;
-    let kG = !1;
+    function kj() { return; }
     function kM() {
       return performance?.now?.() ?? Date.now();
     }
@@ -8260,7 +8152,7 @@ var blackMenu;
           $(".menu_popup_bg." + JB).append(dP.NkKqT);
           break;
         case dP.tzjWj:
-          $(".menu_popup_bg." + JB).append("\n\n   <h1 center>Кидать яйца/снежки и т.д.</h1>\n\n   Укажите количество обычных бросков(не мега):\n\n   <input class='menu_popup_input_val' id=\"popup_sendBigEggsPopUp\" placeholder=\"Только числа!\"> \n   <div><input type='checkbox' id='bigEggsCheckbox'>\n   <label>Оповещение в конце <img src=\"https://img.icons8.com/color/344/vk-circled.png\" width=\"16\" height=\"16\" /></label></div>\n   <button id=\"sendBigEggsPopUp\" onclick=\"blackMenu.megaThrows($('#popup_sendBigEggsPopUp').val())\" class=\"footer-buttons\" hidefocus=\"true\">Начать бросать</button>\n\n   ");
+          $(".menu_popup_bg." + JB).append("\n\n   <h1 center>Кидать яйца/снежки и т.д.</h1>\n\n   Укажите количество обычных бросков(не мега):\n\n   <input class='menu_popup_input_val' id=\"popup_sendBigEggsPopUp\" placeholder=\"Только числа!\"> \n   <div><input type='checkbox' id='bigEggsCheckbox'>\n   <label>Оповещение в конце </label></div>\n   <button id=\"sendBigEggsPopUp\" onclick=\"blackMenu.megaThrows($('#popup_sendBigEggsPopUp').val())\" class=\"footer-buttons\" hidefocus=\"true\">Начать бросать</button>\n\n   ");
           break;
         case dP.UmWMm:
           $(".menu_popup_bg." + JB).append("\n\n            <h1 center>Кидать динамиты</h1>\n\n            <p class='big_eggs_popup_info'></p>\n\n            <p class='big_eggs_popup_count'></p>\n\n            <button id=\"send_pres\" onclick=\"blackMenu.startBigEggs()\" class=\"footer-buttons\" hidefocus=\"true\">Кидать</button>\n\n            <button id=\"send_pres\" onclick=\"blackMenu.stopBigEggs()\" class=\"footer-buttons\" hidefocus=\"true\">Остановиться</button>\n\n        ");
@@ -8304,7 +8196,7 @@ var blackMenu;
           }
           break;
         case dP.CHYUk:
-          dP.Pytgb($, ".menu_popup_bg." + JB).append("\n\n   <h1 center>Примерить фон</h1>\n   Откройте свой профиль заранее и укажите ссылкой нужный фон(~850x520px идеальный размер для фона):\n   <input class='menu_popup_input_val' id=\"popup_preChoiceFon\" placeholder=\"https://sun9-54.userapi.com/impg/U0JJ89rEsPuBb0tz6YUPzX2fJhhXjetAWLD5Eg/_j_ElmfTCgA.jpg?size=850x520&quality=96&sign=62220962c81c6e772840c712023bd65f&type=album\"> \n   <div><input type='checkbox' id='preChoiceFonCheckbox'>\n   <label>Убрать тень у элементов в профиле</div>\n   <button id=\"preChoiceFonPopUp\" onclick=\"blackMenu.preChoiceFon($('#popup_preChoiceFon').val())\" class=\"footer-buttons\" hidefocus=\"true\">Примерить фон</button>\n   ");
+          dP.Pytgb($, ".menu_popup_bg." + JB).append("\n\n   <h1 center>Примерить фон</h1>\n   Откройте свой профиль заранее и укажите ссылкой нужный фон(~850x520px идеальный размер для фона):\n   <input class='menu_popup_input_val' id=\"popup_preChoiceFon\" placeholder=\"data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=\"> \n   <div><input type='checkbox' id='preChoiceFonCheckbox'>\n   <label>Убрать тень у элементов в профиле</div>\n   <button id=\"preChoiceFonPopUp\" onclick=\"blackMenu.preChoiceFon($('#popup_preChoiceFon').val())\" class=\"footer-buttons\" hidefocus=\"true\">Примерить фон</button>\n   ");
           break;
         case dP.zscqL:
           dP.JjaTU($, ".menu_popup_bg." + JB).append("\n                <h1 center>Удаление настроек персонализации</h1>\n                <button id=\"delete_personalization_presents\" onclick=\"blackMenu.deletePrfCustomize('presents');\" class=\"footer-buttons\" hidefocus=\"true\">Удалить ряд мег</button>\n                <button id=\"delete_personalization_awards\" onclick=\"blackMenu.deletePrfCustomize('awards');\" class=\"footer-buttons\" hidefocus=\"true\">Удалить награды</button>\n                <button id=\"delete_personalization_personal\" onclick=\"blackMenu.deletePrfCustomize('personal');\" class=\"footer-buttons\" hidefocus=\"true\">Удалить личную мегу</button>\n            ");
@@ -8442,7 +8334,7 @@ var blackMenu;
       const JB = {
         lvylh: dP.WEtYt,
         lMmjY: "<tr>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type=\"checkbox\" id=\"antiToxics\"> <label for=\"antiToxics\">Убрать токсиков из чата</label><i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('antiToxic')\" style=\"margin-left: 6px; font-size: 12px\"></i></li></td>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type=\"checkbox\" id=\"provesToChat\"> <label for=\"provesToChat\">Кидать проверки в чат</label><i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('provesToChat')\" style=\"margin-left: 6px; font-size: 12px\"></i></li></td>\n</tr>",
-        BDjwD: "<tr>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='moderAlertBox'> <label for='moderAlertBox'>Уведомление: модер в комнате <img src=\"https://img.icons8.com/color/344/vk-circled.png\" width=\"16\" height=\"16\" /></label></li></td>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='longGameBox'> <label for='longGameBox'>Уведомление: долгая партия <img src=\"https://img.icons8.com/color/344/vk-circled.png\" width=\"16\" height=\"16\" /></label></li></td>\n</tr>",
+        BDjwD: "<tr>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='moderAlertBox'> <label for='moderAlertBox'>Уведомление: модер в комнате </label></li></td>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='longGameBox'> <label for='longGameBox'>Уведомление: долгая партия </label></li></td>\n</tr>",
         DJRVE: "<tr>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='hideMenuBox'> <label for='hideMenuBox'>Скрывать меню при запуске</label></li></td>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='hideSeasonRewards'> <label for='hideSeasonRewards'>Скрывает сезонную награду</label></li></td>\n</tr>",
         igvjV: dP.ofUZQ,
         WdiJx: "<tr>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type=\"checkbox\" id=\"doubleVoteMaf\"> <label for=\"doubleVoteMaf\">Удвойка в мафиози</label></li></td>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type=\"checkbox\" id=\"doubleVoteMan\"> <label for=\"doubleVoteMan\">Удвойка в маньяка</label></li></td>\n</tr>",
@@ -8505,9 +8397,9 @@ var blackMenu;
         Jj += "<tr>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='removeReanimButtonBox'> <label for='removeReanimButtonBox'>Скрыть реаниматор у соперников</label><i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('removeReanimButton')\" style=\"margin-left: 6px; font-size: 12px\"></i></li></td>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='obrazBox'> <label for='obrazBox'>Разблокировать визуально любой образ</label><i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('anyObraz')\" style=\"margin-left: 6px; font-size: 12px\"></i></li></td>\n</tr>";
         Jj += "<tr>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='hideBuyArenaAuks'> <label for='hideBuyArenaAuks'>Запретить покупку аренных досрочек</label><i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('hideBuyArenaAuks')\" style=\"margin-left: 6px; font-size: 12px\"></i></li></td>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='chatLoad'> <label for='chatLoad'>Сохранять чат партии при F5</label><i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('chatLoad')\" style=\"margin-left: 6px; font-size: 12px\"></i></li></td>\n</tr>";
         Jj += "<tr>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='addClearButton'> <label for='addClearButton'>Скрыть кнопку очистки чата</label></li></td>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='antiReloadBox'> <label for='antiReloadBox'>Запретить боту F5</label><i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('antiReload')\" style=\"margin-left: 6px; font-size: 12px\"></i></li></td>\n</tr>";
-        Jj += "<tr>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='botInactiveBoxes'> <label for='botInactiveBoxes'>Уведомление: бот не ходит <img src=\"https://img.icons8.com/color/344/vk-circled.png\" width=\"16\" height=\"16\" /></label></li></td>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='alertRolesBox'> <label for='alertRolesBox'>Уведомление: роль Вор/Стерва <img src=\"https://img.icons8.com/color/344/vk-circled.png\" width=\"16\" height=\"16\" /></label></li></td>\n</tr>";
+        Jj += "<tr>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='botInactiveBoxes'> <label for='botInactiveBoxes'>Уведомление: бот не ходит </label></li></td>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='alertRolesBox'> <label for='alertRolesBox'>Уведомление: роль Вор/Стерва </label></li></td>\n</tr>";
         Jj += JB.BDjwD;
-        Jj += "<tr>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='alertRolesBoxMan'> <label for='alertRolesBoxMan'>Уведомление: роль Маньяк <img src=\"https://img.icons8.com/color/344/vk-circled.png\" width=\"16\" height=\"16\" /></label></li></td>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='alertRolesBoxZayka'> <label for='alertRolesBoxZayka'>Уведомление: роль Нефрит <img src=\"https://img.icons8.com/color/344/vk-circled.png\" width=\"16\" height=\"16\" /></label></li></td>\n</tr>";
+        Jj += "<tr>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='alertRolesBoxMan'> <label for='alertRolesBoxMan'>Уведомление: роль Маньяк </label></li></td>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='alertRolesBoxZayka'> <label for='alertRolesBoxZayka'>Уведомление: роль Нефрит </label></li></td>\n</tr>";
         Jj += JB.DJRVE;
         Jj += "</tbody></table>";
         return Jj;
@@ -8882,7 +8774,7 @@ var blackMenu;
             enc_part: Ju
           };
           const JY = Jj;
-          const JP = await sN("https://panda1basic.ru/base/setCustomPassword", "POST", JY);
+          const JP = await sN();
           $(".set_password_message").text(JP.status);
           dP.MGfUW(Dh, dP.GKVML);
         },
@@ -8905,7 +8797,7 @@ var blackMenu;
             uid: JB,
             enc_part: Ju
           };
-          const Jj = await sN("https://panda1basic.ru/base/generateCode", "POST", Jv);
+          const Jj = await sN();
           $(".popup_settings_code").text(Jj.code);
         },
         hideLiElem: function (JB, Ju = !0) {
@@ -8917,30 +8809,30 @@ var blackMenu;
         },
         removeSmilesInChat: function () {
           $("#cco_log > p").each((Ju, Jv) => {
-            $(Jv).find("img[src='http://mafiafiles.b-cdn.net/7968-22.gif']").hide();
-            $(Jv).find("img[src='http://mafiafiles.b-cdn.net/5919-48.gif']").hide();
-            $(Jv).find("img[src='http://mafiafiles.b-cdn.net/9251-2.gif']").hide();
-            $(Jv).find("img[src*='https://scr1ppy.ru/other/images/']").hide();
+            $(Jv).find("img[src='data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=']").hide();
+            $(Jv).find("img[src='data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=']").hide();
+            $(Jv).find("img[src='data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=']").hide();
+            $(Jv).find("img[src*='about:blank#external-service-disabled']").hide();
             $(Jv).find("img").filter((Jj, JY) => dE(JY.src)).hide();
           });
           $("#log_chat > p").each((Ju, Jv) => {
-            dP.EcYkR($, Jv).find("img[src='http://mafiafiles.b-cdn.net/7968-22.gif']").hide();
-            $(Jv).find("img[src='http://mafiafiles.b-cdn.net/5919-48.gif']").hide();
-            $(Jv).find("img[src='http://mafiafiles.b-cdn.net/9251-2.gif']").hide();
+            dP.EcYkR($, Jv).find("img[src='data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=']").hide();
+            $(Jv).find("img[src='data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=']").hide();
+            $(Jv).find("img[src='data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=']").hide();
             dP.oeylo($, Jv).find(dP.NCCNt).hide();
             dP.ovCLv($, Jv).find(dP.dFNuZ).filter((Jj, JY) => dE(JY.src)).hide();
           });
           $("#cpv_log > p").each((Ju, Jv) => {
-            $(Jv).find("img[src='http://mafiafiles.b-cdn.net/7968-22.gif']").hide();
-            $(Jv).find("img[src='http://mafiafiles.b-cdn.net/5919-48.gif']").hide();
-            $(Jv).find("img[src='http://mafiafiles.b-cdn.net/9251-2.gif']").hide();
-            $(Jv).find("img[src*='https://scr1ppy.ru/other/images/']").hide();
+            $(Jv).find("img[src='data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=']").hide();
+            $(Jv).find("img[src='data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=']").hide();
+            $(Jv).find("img[src='data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=']").hide();
+            $(Jv).find("img[src*='about:blank#external-service-disabled']").hide();
             $(Jv).find("img").filter((Jj, JY) => dE(JY.src)).hide();
           });
           $("#ccl_log > p").each((Ju, Jv) => {
-            dP.Pytgb($, Jv).find("img[src='http://mafiafiles.b-cdn.net/7968-22.gif']").hide();
+            dP.Pytgb($, Jv).find("img[src='data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=']").hide();
             $(Jv).find(dP.sPBfK).hide();
-            $(Jv).find("img[src='http://mafiafiles.b-cdn.net/9251-2.gif']").hide();
+            $(Jv).find("img[src='data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=']").hide();
             dP.eJgbo($, Jv).find(dP.NCCNt).hide();
             dP.yAUxU($, Jv).find("img").filter((Jj, JY) => dE(JY.src)).hide();
           });
@@ -9135,13 +9027,13 @@ var blackMenu;
               break;
             case dP.miDNv:
               Jv = dP.PGlyC;
-              Jj = "Использование функции на свой страх и риск! Ответственность за потерю места для квеста (NaN) лежит на вас. Для исправления, в случае чего пишите <p><a href='https://vk.com/im?sel=461978733' target='_blank'>Ксении Альби</a></p>";
+              Jj = "Использование функции на свой страх и риск! Ответственность за потерю места для квеста (NaN) лежит на вас. Для исправления, в случае чего пишите <p><a href='' target='_blank'>Ксении Альби</a></p>";
               $("#popup_container").append("\n    <div id=\"pp_inf_" + my_id + "\" class=\"popup-move fin-popup ui-draggable ui-draggable-handle\" style=\"top: 240px; left: 182px; display: block; z-index: 15;\"><div class=\"popup-bg\">\n     <div style=\"text-align:center;font-size:12px;margin:10px 0;\"> " + Jv + "</div><div style=\"text-align:center;font-size:12px;margin:10px 0;\"> " + Jj + "</div>\n     <div class=\"footer-buttons\">\n     <button ondblclick=\"return false\" onclick=\"_GM_action('', 'informer', 'close', '" + my_id + "');return false\" class=\"newButton\" hidefocus=\"true\">Закрыть</button></div></div>\n     <a href=\"#\" onclick=\"_GM_action('', 'informer', 'close', '" + my_id + "');return false\" class=\"popup-close\" hidefocus=\"true\"></a></div>\n    ");
               $("#pp_inf_" + my_id).draggable();
               break;
             case dP.FRIgI:
               Jv = "Автоматический сбор ивентовых наборов";
-              Jj = "Использование функции на свой страх и риск! Ответственность за потерю места для квеста (NaN) лежит на вас. Для исправления, в случае чего пишите <p><a href='https://vk.com/im?sel=461978733' target='_blank'>Ксении Альби</a></p>";
+              Jj = "Использование функции на свой страх и риск! Ответственность за потерю места для квеста (NaN) лежит на вас. Для исправления, в случае чего пишите <p><a href='' target='_blank'>Ксении Альби</a></p>";
               dP.aCinr($, "#popup_container").append("\n    <div id=\"pp_inf_" + my_id + "\" class=\"popup-move fin-popup ui-draggable ui-draggable-handle\" style=\"top: 240px; left: 182px; display: block; z-index: 15;\"><div class=\"popup-bg\">\n     <div style=\"text-align:center;font-size:12px;margin:10px 0;\"> " + Jv + "</div><div style=\"text-align:center;font-size:12px;margin:10px 0;\"> " + Jj + "</div>\n     <div class=\"footer-buttons\">\n     <button ondblclick=\"return false\" onclick=\"_GM_action('', 'informer', 'close', '" + my_id + "');return false\" class=\"newButton\" hidefocus=\"true\">Закрыть</button></div></div>\n     <a href=\"#\" onclick=\"_GM_action('', 'informer', 'close', '" + my_id + "');return false\" class=\"popup-close\" hidefocus=\"true\"></a></div>\n    ");
               $("#pp_inf_" + my_id).draggable();
               break;
@@ -9260,7 +9152,7 @@ var blackMenu;
               is: !0,
               key: "instruction",
               tmpl: "baseSettings",
-              body: "<h1>Инструкция по трансляции привата в вк<br /></h1>\n\n  <div class='duel_menu_popup_text'>\n\n  <p>Позволяет получать все сообщения из привата (личных сообщений) во время игры, непосредственно в сообщения ВК. Для этого необходимо вступить в <a href='https://vk.com/club179064577' target='_blank'>эту группу</a> и разрешить группе присылать вам сообщения, затем указать в поле Приват в ВК айди вашего аккаунта ВК только цифрами.</p>\n\n  <br><br>\n\n  <p>По всем вопросам и предложениям обращаться так же в группу. <!--<a href='https://vk.com/chaaappa' target='_blank'>сюда</a>.--></p>\n\n  </div>",
+              body: "<h1>Инструкция по трансляции привата в вк<br /></h1>\n\n  <div class='duel_menu_popup_text'>\n\n  <p>Позволяет получать все сообщения из привата (личных сообщений) во время игры, непосредственно в сообщения ВК. Для этого необходимо вступить в <a href='' target='_blank'>эту группу</a> и разрешить группе присылать вам сообщения, затем указать в поле Приват в ВК айди вашего аккаунта ВК только цифрами.</p>\n\n  <br><br>\n\n  <p>По всем вопросам и предложениям обращаться так же в группу. <!--<a href='' target='_blank'>сюда</a>.--></p>\n\n  </div>",
               bt_close: !0,
               bt_ttl: dP.FDSDM,
               bt_act: ""
@@ -9341,7 +9233,7 @@ var blackMenu;
                 $("#prf_" + my_id + " > div > div.right-column > ul").css("background", "url() no-repeat");
               }
               if (!kb("preChoiceFonCheckbox")) {
-                $("#prf_" + my_id + " > div > div.right-column > ul").css("background", "rgba(0, 0, 0, 0) url(\"http://www.mafia-rules.net/img/profile/progress-block.png?5\") no-repeat scroll 0% 0% / auto padding-box border-box");
+                $("#prf_" + my_id + " > div > div.right-column > ul").css("background", "rgba(0, 0, 0, 0) url(\"data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=\") no-repeat scroll 0% 0% / auto padding-box border-box");
               }
               return;
             }
@@ -9500,520 +9392,7 @@ var blackMenu;
         });
       }
     }
-    function mf() {
-      return; // Local-only mode: no menu socket.
-      const JB = {
-        urUwW: "45679faskjSDFMLADM5824",
-        BQxhC: "Соединение с socket_new закрыто",
-        UraUL: function (Jv, Jj) {
-          return dP.kraJZ(Jv, Jj);
-        },
-        zUJuR: function (Jv, Jj) {
-          return Jv === Jj;
-        },
-        fbxRE: dP.MVzSC,
-        jkmmZ: function (Jv) {
-          return Jv();
-        },
-        cHkNs: function (Jv, Jj) {
-          return dP.DpRXZ(Jv, Jj);
-        },
-        txyaL: dP.ypZhA,
-        DloKH: function (Jv, Jj) {
-          return dP.eyhXE(Jv, Jj);
-        },
-        HzdCT: function (Jv, Jj) {
-          return dP.Gzuqd(Jv, Jj);
-        },
-        KmxpO: function (Jv, Jj) {
-          return dP.OjHOD(Jv, Jj);
-        },
-        RoMDQ: "#prf_",
-        YlOsZ: "style",
-        tjrWS: function (Jv, Jj) {
-          return Jv != Jj;
-        },
-        lJoXx: "reanim",
-        OEPsm: function (Jv, Jj) {
-          return dP.KWIXE(Jv, Jj);
-        },
-        Kfhed: dP.jnLer,
-        mHdlg: "class",
-        Xclbd: "zgchk",
-        dYuFH: "li#upl_",
-        iKhhe: dP.xaGeE,
-        NOBgB: function (Jv, Jj) {
-          return Jv != Jj;
-        },
-        oyMiu: function (Jv, Jj) {
-          return Jv(Jj);
-        },
-        wqiHH: dP.hcSxW,
-        eVKSt: dP.ggXgs,
-        lCiRT: "317",
-        NrLMD: dP.GYWuA,
-        BxwgF: dP.rWfvx,
-        vHbqb: "tIGFJ",
-        JaHeQ: dP.gmzZg,
-        hrTrK: "IWyyz",
-        vxUqM: dP.ECSEd,
-        YFaeF: function (Jv, Jj) {
-          return Jv == Jj;
-        },
-        NgGxZ: function (Jv, Jj, JY) {
-          return dP.jlHMk(Jv, Jj, JY);
-        },
-        rNMkF: dP.zXIzz,
-        kEeYr: "ask",
-        AXPAn: function (Jv, Jj) {
-          return Jv(Jj);
-        },
-        ESMrY: "stop",
-        XOkqE: "Ничего не делать",
-        OATuL: function (Jv, Jj) {
-          return dP.ElhmP(Jv, Jj);
-        },
-        ixyBs: "#room_type",
-        maZuQ: function (Jv, Jj) {
-          return Jv(Jj);
-        },
-        laBRm: function (Jv, Jj, JY) {
-          return dP.gFRBM(Jv, Jj, JY);
-        },
-        MtCXv: "use_extra",
-        qiMUo: "7129335",
-        HhPGa: function (Jv, Jj) {
-          return Jv > Jj;
-        },
-        yBaIy: "prfCustomize",
-        iBosE: function (Jv, Jj) {
-          return dP.qNerv(Jv, Jj);
-        },
-        TjWiF: function (Jv, Jj) {
-          return Jv + Jj;
-        },
-        gWckh: dP.svpMm,
-        ddksU: "play",
-        SvvQC: "#upl_",
-        rlrww: dP.gzyrS,
-        uZeVs: function (Jv, Jj) {
-          return Jv(Jj);
-        },
-        GPhZl: function (Jv, Jj) {
-          return dP.xLGlT(Jv, Jj);
-        },
-        gKhqf: function (Jv, Jj) {
-          return Jv(Jj);
-        },
-        vPTgV: function (Jv, Jj) {
-          return dP.UkLVi(Jv, Jj);
-        },
-        dngrc: dP.xxMwP,
-        LUeeq: function (Jv, Jj) {
-          return dP.cbXzw(Jv, Jj);
-        },
-        pmAOQ: dP.pvNBU,
-        AQKRB: function (Jv, Jj) {
-          return Jv(Jj);
-        },
-        UWrdc: dP.PlcGj,
-        xlJlq: function (Jv, Jj) {
-          return Jv(Jj);
-        },
-        fpxrq: dP.VyPjo,
-        IrtBN: function (Jv, Jj, JY, JP, JZ) {
-          return dP.vuTOf(Jv, Jj, JY, JP, JZ);
-        },
-        RfANu: dP.rLSTA,
-        hJSMB: dP.VfAtX,
-        kCGJV: dP.vYBPb,
-        SzRbi: "gems_",
-        PZGxf: "evArena_scene",
-        tbhGh: function (Jv, Jj) {
-          return Jv + Jj;
-        }
-      };
-      if (ig.socket_new?.readyState === WebSocket.CONNECTING || dP.OCuXl(ig.socket_new?.readyState, WebSocket.OPEN)) {
-        return;
-      }
-      let Ju;
-      try {
-        Ju = new WebSocket("wss://panda1basic.ru/wscr1ppy/");
-      } catch (Jv) {
-        mF++;
-        console.warn("Не удалось создать основной WebSocket", Jv);
-        mU();
-        return;
-      }
-      ig.socket_new = Ju;
-      dP.OLjMj(m8, dP.MVzSC, Ju);
-      Ju.onopen = function () {
-        clearTimeout(mq);
-        mq = null;
-        mF = 0;
-        Ju.isAlive = !0;
-        mR = !1;
-        dP.jvwpx(mJ, dP.kyHLW);
-        setTimeout(() => {
-          if (!mR) {
-            mJ(JB.urUwW);
-          }
-          setTimeout(() => {
-            if (!mR) {
-              mJ("45679faskjSDFMLADM5824");
-            }
-          }, 2000);
-        }, 2000);
-        mb();
-      };
-      Ju.onclose = function (Jj) {
-        if (Jj.wasClean) {
-          console.debug(JB.BQxhC);
-        } else {
-          console.debug("Обрыв соединения с сервером socket_new");
-        }
-        mF++;
-        clearTimeout(mD);
-        JB.UraUL(clearTimeout, mm);
-        mD = null;
-        mm = null;
-        if (JB.zUJuR(ig.socket_new, Ju)) {
-          ig.socket_new = null;
-          m8(JB.fbxRE, null);
-        }
-        JB.jkmmZ(mU);
-      };
-      Ju.onmessage = async function (Jj) {
-        const JY = {
-          OmjLP: "string",
-          Dkcyt: "krisbot",
-          Ftkdz: function (JS, Jh) {
-            return JB.UraUL(JS, Jh);
-          },
-          QSzOe: function (JS, Jh) {
-            return JS + Jh;
-          },
-          FLmmg: "135",
-          HAFnv: "105",
-          DHAMW: JB.eVKSt,
-          OQYYh: "333",
-          PAvIw: "339",
-          GYSYJ: "257",
-          MXnXX: JB.lCiRT,
-          RTVVm: "292",
-          XfMhf: JB.NrLMD,
-          YqAFn: "wvHJm",
-          TVVeE: JB.BxwgF,
-          RUcxj: function (JS, Jh) {
-            return JS != Jh;
-          },
-          QKqbm: "play",
-          rQtFS: function (JS, Jh) {
-            return JS + Jh;
-          },
-          FFndP: "Ошибка ",
-          mJudo: JB.vHbqb,
-          jxsPc: "zXUmZ",
-          eefDB: function (JS, Jh) {
-            return JB.UraUL(JS, Jh);
-          },
-          YdDkC: JB.JaHeQ,
-          cVVdu: function (JS, Jh) {
-            return JB.KmxpO(JS, Jh);
-          },
-          OSngJ: "eventHintQuestionMark",
-          TyzJN: "VMJMp"
-        };
-        clearTimeout(mD);
-        mD = null;
-        Ju.isAlive = !0;
-        if (Jj.data == "heartbeat") {
-          return;
-        }
-        let JP;
-        try {
-          JP = JSON.parse(Jj.data);
-        } catch (JS) {
-          if (JB.hrTrK !== "GGayg") {
-            console.warn(JB.vxUqM, JS);
-            return;
-          } else if (dQ) {
-            iR.set.call(this, iP);
-          } else {
-            Jj = !0;
-            try {
-              if (JY.OmjLP == typeof iU && (JZ.includes("neonmenu") || JS.includes(JY.Dkcyt))) {
-                return;
-              }
-              iV.set.call(this, i0);
-            } finally {
-              dT = !1;
-            }
-          }
-        }
-        switch (JP.action) {
-          case "text_message":
-            if (JB.YFaeF("menu was started, thank you!", JP.data)) {
-              JB.NgGxZ(m9, 1, 0);
-              mR = true;
-              if (ig.socket_new && ig.socket_new.readyState == 1 && ig.socket_new.isAlive) {
-                ig.wsSendNew({
-                  method: JB.rNMkF,
-                  type: JB.kEeYr
-                });
-              }
-              mK();
-              (function () {
-                const JE = [parseInt(JY.Ftkdz($, JY.QSzOe(".", ["e", "c", "n", "a", "l", "a", "B", "y", "e", "n", "o", "m"].reverse().join().replaceAll(",", ""))).text()), parseInt(JY.Ftkdz($, "." + ["e", "c", "n", "a", "l", "a", "B", "y", "b", "u", "r"].reverse().join().replaceAll(",", "")).text()), String(mz(false, true))].concat([JY.FLmmg, "159", JY.HAFnv, JY.DHAMW, "200", "206", "208", "156", "170", JY.OQYYh, "316", "198", JY.PAvIw, "346", JY.GYSYJ, JY.MXnXX, JY.RTVVm, "125", "197"].map(f0 => s4(f0))).map((f0, f1) => parseInt(f1 == 0 ? f0 / 300 + 1578 : f1 % 2 ? f0 / 3 + 43 : f0 / 7 - 38));
-                const JT = {
-                  method: JY.XfMhf,
-                  data: JE,
-                  v: 1
-                };
-                ig.wsSendNew(JT);
-              })();
-              if (kb("hideMenuBox") || iP.includes(my_id)) {
-                JB.AXPAn($, "#form").hide();
-              }
-            }
-            break;
-          case JB.ESMrY:
-            $("#room_type").val("Ничего не делать");
-            break;
-          case "send_text":
-            DN(JP.text, 2);
-            break;
-          case JB.MtCXv:
-            if (JB.YFaeF(my_id, JP.to) && gam_state == "play" && ig.isStarted && JB.qiMUo == JP.from && JB.HhPGa(s4(JP.extra), 100)) {
-              mk(JP.extra, JP.from);
-            }
-            break;
-          case "alert":
-            JI = JP.theme;
-            Jw = JP.body;
-            $("#popup_container").append("\n<div id=\"pp_inf_" + my_id + "\" class=\"popup-move fin-popup ui-draggable ui-draggable-handle\" style=\"top: 240px; left: 182px; display: block; z-index: 10;\"><div class=\"popup-bg\">\n <h1 style=\"text-align: center;\"><span style=\"color: #ffff00;font-size: 24px;fontFamily: 'Tahoma, Verdana';\">" + JI + "</span></h1><div style=\"text-align:center;font-size:14px;margin:10px 0;fontFamily: 'Tahoma, Verdana';\"> " + Jw + "</div>\n <div class=\"footer-buttons\">\n <button ondblclick=\"return false\" onclick=\"_GM_action('', 'informer', 'close', '" + my_id + "');menuAlertResponse(" + my_id + ");return false\" class=\"newButton\" hidefocus=\"true\">Понятно!</button></div></div>\n <a href=\"#\" onclick=\"$('#pp_inf_' + my_id).remove();menuAlertResponse(" + my_id + ");return false\" class=\"popup-close\" hidefocus=\"true\"></a></div>\n");
-            $("#pp_inf_" + my_id).draggable();
-            break;
-          case JB.yBaIy:
-            if (JB.iBosE(kb, "fonsBox") && ig.isStarted) {
-              my(JP.id, JP.awards);
-              mV(JP.id, JP.presents);
-              JZ = JP.id;
-              if ((Jg = JP.pers) != 0 && JZ != null && !(Jg < 2101)) {
-                if ($("#prf_" + JZ).length) {
-                  if (!JB.UraUL($, JB.TjWiF("#prf_" + JZ, "> div > div.left-column > div.photo-frame.hoverHintRight")).find(JB.gWckh).length) {
-                    $(JB.TjWiF(JB.TjWiF("#prf_", JZ), "> div > div.left-column > div.photo-frame.hoverHintRight > div.big-photo.not-displayed")).after("<div class=\"mega-gift\"><img src=\"/images/_.gif\" alt=\"\" style=\"background-image: url(/images/gifts/" + Jg + ".png)\" class=\" animGift frame" + iB[Jg] + "\"></div>");
-                  }
-                }
-                if (JB.ddksU == gam_state && $(JB.SvvQC + JZ).length) {
-                  if (!$("#upl_" + JZ + "> div.name").hasClass(JB.rlrww)) {
-                    JB.uZeVs($, JB.GPhZl(JB.GPhZl(JB.SvvQC, JZ), "> div.name")).addClass("swf");
-                    JB.gKhqf($, JB.KmxpO(JB.GPhZl("#upl_", JZ), " > div.name.swf > span.nick")).after("<div class=\"gift-swf\"><img src=\"/images/_.gif\" alt=\"\" style=\"background-image: url(/images/gifts/" + Jg + "-min.png)\" class=\"mini animGift frame" + iB[Jg] + "\"></div>");
-                    if (JB.vPTgV($, "#upl_" + JZ + JB.dngrc).prop("src") != null) {
-                      if (!$(JB.GPhZl(JB.LUeeq("#upl_", JZ), "> div.name.swf > img")).prop("src").includes(JB.pmAOQ)) {
-                        $(JB.KmxpO("#upl_" + JZ, JB.dngrc)).remove();
-                      }
-                    }
-                  }
-                }
-              }
-              (function (JE, JT) {
-                if (JB.cHkNs(JB.txyaL, "RgVbb")) {
-                  if (JE != null && JB.DloKH(null, JT) && JT != "" && JB.HzdCT($, JB.KmxpO(JB.RoMDQ, JE)).length) {
-                    $("#prf_" + JE + " > div").attr(JB.YlOsZ, "background-image:url(" + JT + ")");
-                  }
-                } else {
-                  ik.debug(JY.rQtFS(JY.FFndP, iK));
-                  i1.close();
-                }
-              })(JP.id, JP.background);
-            }
-            break;
-          case JB.rNMkF:
-            if (!JB.AQKRB($, JB.UWrdc).length && $("#bt_offers").hasClass("not-displayed")) {
-              JB.xlJlq($, "#mainMenu").prepend("\n\t<li class=\"menuAlert\" id=\"bt_menualert\" ondblclick=\"return false\" onclick=\"blackMenu.alertAboutNewFeaturesRemove();return false;\" style=\"margin-top:11px;\">\n\t\t\t\t\t\t<i class=\"fas fa-paw menu-paw-button\" style=\"color: #b184d5;font-size:52px;animation:fa-spin 3s linear infinite, color-change 2s infinite;\"></i>\n\t\t\t\t\t<div class=\"timerDiv textTimer\">\n\t\t\t\t\t\t<div id=\"timerDiv\" class=\"offerTimer\">\n\t\t\t\t\t\t\t<span class=\"unit\"><span class=\"days\" style=\"font-size: 10px;\">Обновление</span></span>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t\t<span><em class=\"count\">!</em></span>\n\t\t\t\t</li>");
-            }
-            break;
-          case "goNight":
-            if (JB.YFaeF(0, pla_data.act) && ig.isStarted) {
-              if (!ig.haveBot) {
-                return;
-              }
-              if (gam_data.v_mode) {
-                (function (JE) {
-                  if (!pla_data.kvt) {
-                    if (gam_data.v_mode && JB.tjrWS(JB.lJoXx, JB.OEPsm($, "li#upl_" + JE).find(JB.Kfhed).children().prop(JB.mHdlg)) && JB.Xclbd != JB.OEPsm($, JB.KmxpO(JB.dYuFH, JE)).find(JB.Kfhed).children().prop("class") && JB.DloKH(JB.iKhhe, $(JB.dYuFH + JE).find(".actionButton ").children().prop("class")) && JB.NOBgB("reanim_j", JB.oyMiu($, JB.KmxpO("li#upl_", JE)).find(JB.Kfhed).children().prop("class"))) {
-                      _GM_action("", JB.wqiHH, 2, [JE, 0]);
-                    }
-                  }
-                })(JP.target);
-              } else {
-                JM = JP.target;
-                if (!gam_data.v_mode) {
-                  JB.IrtBN(_GM_action, "", JB.wqiHH, 0, [JM, 0]);
-                }
-              }
-            }
-            break;
-          case "uniqTalTop":
-            break;
-          case JB.RfANu:
-            const JX = {
-              method: "evProgress_scene",
-              act: my_id
-            };
-            const JL = {
-              method: "evEaster_scene",
-              uid: my_id
-            };
-            const JQ = {
-              method: "evGems_scene",
-              uid: my_id
-            };
-            JG = JP.from;
-            if (evt_prefix.includes("beard")) {
-              JB.uZeVs(sD, {
-                cache: false,
-                type: JB.hJSMB,
-                url: ig.ajax_url + Math.random(),
-                data: JX,
-                dataType: JB.kCGJV,
-                success: JE => {
-                  if (JE && JE.ret) {
-                    ig.wsSendNew({
-                      method: "eventHintQuestionMark",
-                      to: JG,
-                      type: "resp",
-                      count: JE.ret[0]
-                    });
-                  }
-                }
-              });
-            } else if (evt_prefix.includes("easter")) {
-              sD({
-                cache: false,
-                type: JB.hJSMB,
-                url: ig.ajax_url + Math.random(),
-                data: JL,
-                dataType: JB.kCGJV,
-                success: JE => {
-                  if (JY.mJudo === JY.jxsPc) {
-                    if (!Jg.hidden) {
-                      ik();
-                    }
-                  } else {
-                    if (!JE || !JE.ret) {
-                      return;
-                    }
-                    const f0 = JY.eefDB(Number, JE.ret[1][2]) + Number(JE.ret[2][2]);
-                    const f1 = {
-                      method: "eventHintQuestionMark",
-                      to: JG,
-                      type: JY.YdDkC,
-                      count: f0
-                    };
-                    ig.wsSendNew(f1);
-                  }
-                }
-              });
-            } else if (evt_prefix.includes(JB.SzRbi)) {
-              sD({
-                cache: false,
-                type: JB.hJSMB,
-                url: JB.KmxpO(ig.ajax_url, Math.random()),
-                data: JQ,
-                dataType: JB.kCGJV,
-                success: JE => {
-                  if (!JE || !JE.ret) {
-                    return;
-                  }
-                  const JT = Number(JE.ret[1][0]) + Number(JE.ret[2][0]);
-                  const f0 = Number(JE.ret[1][1]) + JY.Ftkdz(Number, JE.ret[2][1]);
-                  const f1 = JY.cVVdu(JY.eefDB(Number, JE.ret[1][2]), JY.Ftkdz(Number, JE.ret[2][2]));
-                  const f2 = {
-                    method: JY.OSngJ,
-                    to: JG,
-                    type: "resp",
-                    count: JT + "/" + f0 + "/" + f1
-                  };
-                  ig.wsSendNew(f2);
-                }
-              });
-            } else if (evt_prefix.includes("arena_")) {
-              sD({
-                cache: false,
-                type: "POST",
-                url: ig.ajax_url + Math.random(),
-                data: {
-                  method: JB.PZGxf,
-                  id: my_id
-                },
-                dataType: "json",
-                success: JE => {
-                  if (JY.TyzJN === "VMJMp") {
-                    if (JE && JE.aret) {
-                      ig.wsSendNew({
-                        method: JY.OSngJ,
-                        to: JG,
-                        type: "resp",
-                        count: JE.ret[0]
-                      });
-                    }
-                  } else if (this.isArenaModeSelected()) {
-                    this.beginArenaWorkflow();
-                    JG.debug("Не удалось найти игроков для арены");
-                    this.arenaPlayers = [];
-                    this.findingPlayers = false;
-                    this.retryingAfterFail = true;
-                    this.currentPlayOnArena = false;
-                    this.startArenaPolling(30000);
-                  } else {
-                    this.exitArenaWorkflow();
-                  }
-                }
-              });
-            } else if (evt_prefix.includes("valentin_")) {
-              JB.oyMiu(sD, {
-                cache: false,
-                type: "POST",
-                url: JB.tbhGh(ig.ajax_url, Math.random()),
-                data: {
-                  method: "evProgress_scene",
-                  id: my_id
-                },
-                dataType: "json",
-                success: JE => {
-                  if (JE && JE.ret) {
-                    ig.wsSendNew({
-                      method: "eventHintQuestionMark",
-                      to: JG,
-                      type: JY.YdDkC,
-                      count: JE.ret[0]
-                    });
-                  }
-                }
-              });
-            }
-        }
-        var JZ;
-        var Jg;
-        var JG;
-        var JM;
-        var JI;
-        var Jw;
-      };
-      Ju.onerror = function (Jj) {
-        console.debug("Ошибка New");
-        const JY = JSON.stringify(Jj);
-        const JP = {
-          method: "checkSettings",
-          type: 2,
-          info: "у " + my_id + " " + JY
-        };
-        ig.wsSendNew(JP);
-        Ju.close();
-      };
-    }
+    function mf() { return; }
     function my(JB, Ju) {
       if (Ju != "") {
         var Jv = Ju.split(",");
@@ -10213,10 +9592,10 @@ var blackMenu;
         ig.wsSendNew(JB);
         let Ju = dP.koceE;
         [["Nirvana", 8, !1], [dP.rREmA, 4, !0], ["БЕЗ КОММЕНТАРИЕВ (ПНХ)", 3, !0], ["Больные люди (БЛД)", 3, !0], [dP.tprQc, 2, !1], ["ИллюZия ОбмаNа", 2, !1], ["Семейка Монстров", 2, !0], ["Angels_of_Light", 2, !1], ["Синдикат", 1, !0], [dP.yBBcB, 1, !1], ["ReVolutioN", 1, !1], ["Black and White", 1, !1]].forEach((Jv, Jj) => {
-          let JY = dP.ZipNd == Jv[0] ? "http://mafiafiles.b-cdn.net/8649-159.gif" : Jv[0] == "Нейтральная территория" ? dP.alQRr : dP.TWVSH("50 оттенков Дона", Jv[0]) ? dP.mIaGd : dP.rREmA == Jv[0] ? "http://mafiafiles.b-cdn.net/7184-82.gif" : Jv[0] == "Семейка Монстров" ? "http://mafiafiles.b-cdn.net/7152-32.gif" : dP.GQWlI(dP.LZMNT, Jv[0]) ? dP.JYOCE : dP.sfiUy == Jv[0] ? dP.kMBWB : Jv[0] == "ReVolutioN" ? "http://mafiafiles.b-cdn.net/8601-64.gif" : dP.RfQzF("Angels_of_Light", Jv[0]) ? dP.VQUyd : dP.zLeGn == Jv[0] ? "http://mafiafiles.b-cdn.net/7639-19.gif" : dP.zJEAV("БЕЗ КОММЕНТАРИЕВ (ПНХ)", Jv[0]) ? dP.FkqOd : Jv[0] == "Больные люди (БЛД)" ? "http://mafiafiles.b-cdn.net/7639-27.gif" : "http://mafiafiles.b-cdn.net/6301-61.gif";
+          let JY = dP.ZipNd == Jv[0] ? "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" : Jv[0] == "Нейтральная территория" ? dP.alQRr : dP.TWVSH("50 оттенков Дона", Jv[0]) ? dP.mIaGd : dP.rREmA == Jv[0] ? "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" : Jv[0] == "Семейка Монстров" ? "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" : dP.GQWlI(dP.LZMNT, Jv[0]) ? dP.JYOCE : dP.sfiUy == Jv[0] ? dP.kMBWB : Jv[0] == "ReVolutioN" ? "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" : dP.RfQzF("Angels_of_Light", Jv[0]) ? dP.VQUyd : dP.zLeGn == Jv[0] ? "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" : dP.zJEAV("БЕЗ КОММЕНТАРИЕВ (ПНХ)", Jv[0]) ? dP.FkqOd : Jv[0] == "Больные люди (БЛД)" ? "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" : "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=";
           Ju += "<tr>\n\t\t<td>" + (Jj + 1) + "</td>\n\t\t<td style=\"text-align:left\">" + Jv[0] + "\n\t\t<span class=\"clan\">\n\t\t<img src=\"" + JY + "\" style=\"max-width:20px;max-height:16px\" height=\"16\" alt=\"\">\n\t\t</span>\n\t\t</td>\n\t\t<td>" + (Jv[2] ? "<p>✅</p>" : dP.vJfuU) + "</td>\n\t\t<td>" + Jv[1] + "</td>\n\t\t</tr>";
         });
-        $(dP.QKajT).find(dP.zVvTb).html("<div class=\"top-header\">\n\t<div class=\"td\"><img src=\"/images/icons/tops/top_duel.png\" alt=\"\" /><h1>Топ по дуэльным сезонам</h1>\nВыводит кланы, побеждавшие в старых 30-ти сезонах.<br>\nЕсли допущена ошибка - пишите в группу <a href=\"https://vk.com/club179064577\"target=\"_blank\"><span style = \"font-weight:bold;color:red;text-decoration:underline;cursor:pointer;\" onclick=\"console.debug('link here add');\">своя_атмосфера</span></a><br><br>\n<p style=\"font-style:italic;font-size:10px;\"></p></div>\n\t</div>\n\t<div class=\"top-info\">\n\t</div>\n\t<div class=\"scrollContainer\">\n\t<table class=\"table td-centered tops\" cellpadding=\"0\" cellspacing=\"0\" style=\"width:550px\">" + Ju + "</table>\n\t</div>");
+        $(dP.QKajT).find(dP.zVvTb).html("<div class=\"top-header\">\n\t<div class=\"td\"><img src=\"/images/icons/tops/top_duel.png\" alt=\"\" /><h1>Топ по дуэльным сезонам</h1>\nВыводит кланы, побеждавшие в старых 30-ти сезонах.<br>\nЕсли допущена ошибка - пишите в группу <a href=\"\"target=\"_blank\"><span style = \"font-weight:bold;color:red;text-decoration:underline;cursor:pointer;\" onclick=\"console.debug('link here add');\">своя_атмосфера</span></a><br><br>\n<p style=\"font-style:italic;font-size:10px;\"></p></div>\n\t</div>\n\t<div class=\"top-info\">\n\t</div>\n\t<div class=\"scrollContainer\">\n\t<table class=\"table td-centered tops\" cellpadding=\"0\" cellspacing=\"0\" style=\"width:550px\">" + Ju + "</table>\n\t</div>");
         $("#wnd_top").find(".top-leader").html("");
       },
       trueAuth: mK,
@@ -10655,7 +10034,7 @@ var blackMenu;
         loadNicks: async (JB, Ju) => {
           let JY;
           {
-            const Jg = await sN("https://panda1basic.ru/base/getPlayers?type=nickHistory&args=" + Ju + "&uid=" + my_id + "&enc_part=" + my_enc_id.substr(0, 8), "GET");
+            const Jg = await sN();
             if (!!Jg.items && !!Jg.items[0]) {
               Jg.items[0].all_nicks;
             }
@@ -11987,24 +11366,7 @@ var blackMenu;
         }
       },
       _oops_sorry: qJ,
-      linkToDuelStat: function () {
-        if (dP.nyNvy(dP.MgteY, dP.MgteY)) {
-          dw.error("Не удалось определить число своих", ik);
-          return 1;
-        } else {
-          const Ju = "https://panda1basic.ru/duel";
-          const Jv = {
-            method: "getDuelStat",
-            u: my_id,
-            n: my_nick,
-            c: my_clan
-          };
-          if (dP.BHFTp(prompt, "Ссылка на дуэльную статистику. Доступ выдаётся только лидерам/управам клана по запросу. Перейти?", Ju)) {
-            window.open(Ju, dP.FFdEe).focus();
-            ig.wsSendNew(Jv);
-          }
-        }
-      },
+      linkToDuelStat: function () { return false; },
       makeMoreProfileBeautiful: function (JB) {
         if (!$("#prf_" + JB).length) {
           return;
@@ -12844,9 +12206,9 @@ var blackMenu;
             JZ += "<tr>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='removeReanimButtonBox'> <label for='removeReanimButtonBox'>Скрыть реаниматор у соперников</label><i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('removeReanimButton')\" style=\"margin-left: 6px; font-size: 12px\"></i></li></td>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='obrazBox'> <label for='obrazBox'>Разблокировать визуально любой образ</label><i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('anyObraz')\" style=\"margin-left: 6px; font-size: 12px\"></i></li></td>\n</tr>";
             JZ += "<tr>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='hideBuyArenaAuks'> <label for='hideBuyArenaAuks'>Запретить покупку аренных досрочек</label><i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('hideBuyArenaAuks')\" style=\"margin-left: 6px; font-size: 12px\"></i></li></td>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='chatLoad'> <label for='chatLoad'>Сохранять чат партии при F5</label><i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('chatLoad')\" style=\"margin-left: 6px; font-size: 12px\"></i></li></td>\n</tr>";
             JZ += "<tr>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='addClearButton'> <label for='addClearButton'>Скрыть кнопку очистки чата</label></li></td>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='antiReloadBox'> <label for='antiReloadBox'>Запретить боту F5</label><i class=\"fas fa-info\" onclick=\"blackMenu.addHintToDisplay('antiReload')\" style=\"margin-left: 6px; font-size: 12px\"></i></li></td>\n</tr>";
-            JZ += "<tr>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='botInactiveBoxes'> <label for='botInactiveBoxes'>Уведомление: бот не ходит <img src=\"https://img.icons8.com/color/344/vk-circled.png\" width=\"16\" height=\"16\" /></label></li></td>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='alertRolesBox'> <label for='alertRolesBox'>Уведомление: роль Вор/Стерва <img src=\"https://img.icons8.com/color/344/vk-circled.png\" width=\"16\" height=\"16\" /></label></li></td>\n</tr>";
-            JZ += "<tr>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='moderAlertBox'> <label for='moderAlertBox'>Уведомление: модер в комнате <img src=\"https://img.icons8.com/color/344/vk-circled.png\" width=\"16\" height=\"16\" /></label></li></td>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='longGameBox'> <label for='longGameBox'>Уведомление: долгая партия <img src=\"https://img.icons8.com/color/344/vk-circled.png\" width=\"16\" height=\"16\" /></label></li></td>\n</tr>";
-            JZ += "<tr>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='alertRolesBoxMan'> <label for='alertRolesBoxMan'>Уведомление: роль Маньяк <img src=\"https://img.icons8.com/color/344/vk-circled.png\" width=\"16\" height=\"16\" /></label></li></td>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='alertRolesBoxZayka'> <label for='alertRolesBoxZayka'>Уведомление: роль Нефрит <img src=\"https://img.icons8.com/color/344/vk-circled.png\" width=\"16\" height=\"16\" /></label></li></td>\n</tr>";
+            JZ += "<tr>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='botInactiveBoxes'> <label for='botInactiveBoxes'>Уведомление: бот не ходит </label></li></td>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='alertRolesBox'> <label for='alertRolesBox'>Уведомление: роль Вор/Стерва </label></li></td>\n</tr>";
+            JZ += "<tr>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='moderAlertBox'> <label for='moderAlertBox'>Уведомление: модер в комнате </label></li></td>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='longGameBox'> <label for='longGameBox'>Уведомление: долгая партия </label></li></td>\n</tr>";
+            JZ += "<tr>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='alertRolesBoxMan'> <label for='alertRolesBoxMan'>Уведомление: роль Маньяк </label></li></td>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='alertRolesBoxZayka'> <label for='alertRolesBoxZayka'>Уведомление: роль Нефрит </label></li></td>\n</tr>";
             JZ += "<tr>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='hideMenuBox'> <label for='hideMenuBox'>Скрывать меню при запуске</label></li></td>\n<td style=\"width: 50%;list-style-type:none;\"><li><input type='checkbox' id='hideSeasonRewards'> <label for='hideSeasonRewards'>Скрывает сезонную награду</label></li></td>\n</tr>";
             JZ += "</tbody></table>";
             return JZ;
@@ -13542,7 +12904,7 @@ var blackMenu;
                       Jv.XXULD(ix, "#prf_" + iU + " > div > div.right-column > ul").css(Jv.OJYnx, "url() no-repeat");
                     }
                     if (!Jv.XXULD(JG, Jv.LxWlP)) {
-                      Jv.YnnVN(Jj, "#prf_" + iV + " > div > div.right-column > ul").css(Jv.OJYnx, "rgba(0, 0, 0, 0) url(\"http://www.mafia-rules.net/img/profile/progress-block.png?5\") no-repeat scroll 0% 0% / auto padding-box border-box");
+                      Jv.YnnVN(Jj, "#prf_" + iV + " > div > div.right-column > ul").css(Jv.OJYnx, "rgba(0, 0, 0, 0) url(\"data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=\") no-repeat scroll 0% 0% / auto padding-box border-box");
                     }
                     return;
                   }
@@ -21470,19 +20832,12 @@ var blackMenu;
       return ["kris", "neon", "igoryan", "asata", "mereni", "githu"].some(Jj => Jv.includes(Jj)) && ![].includes(my_id);
     }
     function CR(Ju) {
-      let Jv;
       try {
-        Jv = new URL(Ju, location.href);
+        new URL(Ju, location.href);
       } catch (JP) {
         return dP.DIOgi(Cb, Ju);
       }
-      const Jj = Jv.hostname.toLowerCase();
-      const JY = Jv.pathname;
-      if (dP.EOgPr("bestmafiastat.ru", Jj)) {
-        return dP.yujyu === JY;
-      } else {
-        return Cb(Ju);
-      }
+      return Cb(Ju);
     }
     function CJ(Ju, Jv) {
       const Jj = CR(Ju);
@@ -22011,7 +21366,7 @@ var blackMenu;
             } else if (JY.indexOf("[takeFromPanda_") == 0) {
               JY = JY.slice(15, -1);
               if (parseFloat(JY) > 8000) {
-                if (window.location.href.includes("vk.com/app2207620")) {
+                if (false) {
                   Jj += "<wbr><img src=\"" + UH + "\" width=\"110\" height=\"110\" style=\"vertical-align:-5px;\" alt=\"\">";
                 } else {
                   const JG = [7129335, 11217055, 9858808, 7119384];
@@ -24238,7 +23593,6 @@ var blackMenu;
     const {
       trueAuth: b0
     } = mN;
-    const b1 = ["wss://panda1basic.ru/ws/"];
     let b2 = null;
     let b3 = null;
     let b4 = null;
@@ -24285,113 +23639,7 @@ var blackMenu;
         b3 = dP.RXVjQ(setTimeout, bq, 2000);
       }
     }
-    function bF() {
-      return; // Local-only mode: no clan/duel socket.
-      const Ju = {
-        dWqao: dP.POyhW,
-        lUWyJ: function (JY, JP) {
-          return JY !== JP;
-        },
-        HatOy: function (JY, JP) {
-          return dP.SBofs(JY, JP);
-        },
-        nuQsr: function (JY, JP) {
-          return dP.xLTfc(JY, JP);
-        },
-        ULDbv: function (JY, JP) {
-          return JY == JP;
-        },
-        edDzM: "AXXzp",
-        CaARw: "fill",
-        zeGxA: function (JY, JP) {
-          return dP.QTiwy(JY, JP);
-        }
-      };
-      if (ig.chappaSocket?.readyState === WebSocket.CONNECTING || dP.EOgPr(ig.chappaSocket?.readyState, WebSocket.OPEN)) {
-        return;
-      }
-      if (dP.EveMt(UE, 2)) {
-        UQ++;
-      }
-      const Jv = b1[UQ % b1.length];
-      let Jj;
-      try {
-        Jj = new WebSocket(Jv);
-      } catch (JY) {
-        UE++;
-        bC.warn("Не удалось создать дуэльный WebSocket", JY);
-        bm();
-        return;
-      }
-      ig.chappaSocket = Jj;
-      Jj.onopen = function () {
-        clearTimeout(b4);
-        b4 = null;
-        UE = 0;
-        bH();
-        k7.__rec = my_id;
-        k7._prs = my_enc_id;
-        k7.b1low = my_nick;
-        if (ig.chappaSocket) {
-          ig.chappaSocket.isAlive = true;
-        }
-        UE = 0;
-        bC.debug("setAlive", ig.chappaSocket?.isAlive);
-        bq();
-      };
-      Jj.onclose = function (JP) {
-        if (Ju.lUWyJ("rxTah", "rxTah")) {
-          const Jg = dS.getElementById(Ju.dWqao);
-          if (Jg) {
-            Jg.value = "";
-          }
-        } else {
-          if (JP.wasClean) {
-            bC.debug("Дуэльный помощник: Соединение закрыто");
-          } else {
-            bC.debug("Дуэльный помощник: Обрыв соединения с сервером");
-          }
-          UE++;
-          clearTimeout(b2);
-          Ju.HatOy(clearTimeout, b3);
-          b2 = null;
-          b3 = null;
-          if (Ju.nuQsr(ig.chappaSocket, Jj)) {
-            ig.chappaSocket = null;
-          }
-          bm();
-        }
-      };
-      Jj.onmessage = JP => {
-        Ju.HatOy(clearTimeout, b2);
-        b2 = null;
-        if (ig.chappaSocket) {
-          ig.chappaSocket.isAlive = true;
-        }
-        if (Ju.ULDbv("heartbeat", JP.data)) {
-          return;
-        }
-        let JZ;
-        try {
-          JZ = JSON.parse(JP.data);
-        } catch (Jg) {
-          if (Ju.edDzM !== "PasBc") {
-            bC.warn("Некорректное сообщение от дуэльного сокета", Jg);
-            return;
-          } else {
-            dw.error("checkMyVorMove2", ik);
-          }
-        }
-        if (Ju.CaARw !== JZ.type) {
-          bC.debug("message from socket", JZ);
-        }
-        Ju.zeGxA(UX, JZ);
-      };
-      Jj.onerror = function (JP) {
-        bC.debug(dP.QvgMB + JP);
-        Jj.close();
-      };
-    }
+    function bF() { return; }
     function bH() {
       const Ju = {
         TXIKR: function (Jv, Jj) {
@@ -24706,8 +23954,8 @@ var blackMenu;
       }
     }, 5000);
     const by = {
-      "9858808": ["https://scr1ppy.ru/other/images/9858808_ava.gif"],
-      "10681680": ["https://sun9-21.userapi.com/impg/WpbaFJ-n83Jqw_6BxkcUyPdV4-cCbyhymjv2Gg/c_0pGfAnEao.jpg?size=864x864&quality=96&sign=d31cbec75a71d14afb9213efe8c3067e&type=album"]
+      "9858808": ["data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="],
+      "10681680": ["data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="]
     };
     const bV = by;
     if (bV[my_id] != null) {
@@ -24718,87 +23966,87 @@ var blackMenu;
       9858808: dQ("mafia/images/fon_Ilya.gif"),
       7119384: dQ("mafia/images/fon_7119384.gif"),
       7129335: dQ("mafia/images/fon_panda.jpg"),
-      6111568: "https://sun9-82.userapi.com/impg/N3f78VTHBlrfoawZMKKHTDbFzueofJN3tZJMjw/aUs0XE0dE5w.jpg?size=850x520&quality=96&sign=03b88c62e9437565e8fee30f8689b69f&type=album",
-      5983256: "https://sun1-18.userapi.com/impg/BW_NJarw4i-QTfGjt8dwpymq2UJGXvgBtaGJIw/HHo5qFq1bFc.jpg?size=850x520&quality=96&sign=18dd2c340dc7e27a40e10079da27f02d&type=album",
-      6048176: "https://sun9-84.userapi.com/s/v1/if2/5KoCwV6Aym8bhOahWfBjr6mbd0batNFCuW8GqYHxD_U3z5vbvcoDcapIT2zoRb7u4Omwk97qUXea-uOiLU_OXnPn.jpg?size=1135x800&quality=96&type=album",
-      5463380: "https://sun9-2.userapi.com/impg/lVVtCH9-KC5PwImNo5OKA-HISkLBWvxcIu5Kxg/R8_TqMHdsts.jpg?size=850x520&quality=96&sign=5e580f3f130f74167e0c9f6b8a4f8674&type=album",
-      5654086: "https://sun9-78.userapi.com/impg/MJCgez4PKCJLlw_qiSRFsqnssoqNymUx38KlIg/GtMYqQM02Y0.jpg?size=850x520&quality=96&sign=e69c22b5a4d811826fde147d1bd514aa&type=album",
-      8823005: "https://sun9-44.userapi.com/impg/uDTOuxRXWLI3pgVLt0_FWDJQJu8vRSD8YkdWNQ/BOplt0bJtfM.jpg?size=850x520&quality=96&sign=5fb8e05eb9aecac049d489ef7ffbc7e0&type=album",
-      5236023: "https://sun9-47.userapi.com/impg/KeSqWfsnaQl9BUstTrErt2N4Tt2o9qFuqdFTuA/B1chS3jZSFI.jpg?size=850x520&quality=96&sign=13a7b32a5e4787ef75e07404de0bd3d5&type=album",
-      1382452: "https://sun9-14.userapi.com/impg/5ecCZmfI2ePcg65MSKwDNUifdbJ0-o6_JPymug/GcOnmNakH6k.jpg?size=850x520&quality=96&sign=25304d0ea9c6f9a1afec910636ab2101&type=album",
-      10063898: "https://sun9-24.userapi.com/impg/xE7yzcZ2Y2RXtw8uWP016v0j5xbfu3rqy3jqVQ/JrJvrwbki7k.jpg?size=850x520&quality=96&sign=73d74622b4480faa00fe7090f439eb1d&type=album",
-      10972398: "https://sun9-67.userapi.com/impg/4d4ugvcmwk-RiimzD1kapofBe87VJAsGBNCCkw/IT3FL0IenOc.jpg?size=850x520&quality=96&sign=542944907aaf94539b7c4dca6a1ece4c&type=album",
-      10659545: "https://sun9-62.userapi.com/impg/qF8zCRMB_qVU7Nx_RM9j-H3nKxj6u7LR-wt7Mg/Jk2dHuwAet0.jpg?size=850x520&quality=96&sign=8a4a8b55be8c818cbaa1f881ec5bcdb8&type=album",
-      10271002: "https://sun9-59.userapi.com/impg/0L5_RyHIEX3XTZIl05Ph4rfuEff_SyjPGfvfjg/ejf6Mfidr7I.jpg?size=850x520&quality=96&sign=f1565bb25ba960726202ea11b4151e14&type=album",
+      6111568: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      5983256: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      6048176: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      5463380: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      5654086: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      8823005: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      5236023: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      1382452: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10063898: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10972398: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10659545: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10271002: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
       7063300: dQ("mafia/images/fon_Ira.jpg"),
-      11473843: "https://sun9-88.userapi.com/impg/XyLxgXuzjc8k0qJ2pJC-pyDKjzo0_elcPDEDzw/n8-MaVoSHFg.jpg?size=850x520&quality=96&sign=af0978f3cadc9593546230e5a8bc48dd&type=album",
-      10296266: "https://sun4-17.userapi.com/impg/1YyNEdzB8IlywCEhKiMOj6Kmk4iVWEjnFxfhFg/hr4zwXUjro8.jpg?size=850x520&quality=96&sign=8c49f589feb2547ee94bee41d8b0aa9d&type=album",
-      9836707: "https://sun9-27.userapi.com/impg/lmL5nlBCrEO25a52zNOO5fr-99Nw5vqsCABR-A/t5wem54J6_8.jpg?size=850x520&quality=96&sign=4c7323eef0b870f7e93f433a04f7af38&type=album",
-      10713095: "https://sun9-48.userapi.com/impg/3OpL0fgDNrrcfayamokXE_BlhhHLnqKsdAtjwA/9tsnI-SlVp0.jpg?size=850x520&quality=96&sign=a627be54fb3a29122a574c981722a97e&type=album",
-      10163571: "https://sun9-40.userapi.com/impg/Uiazkk-3tUKKWk5MYN3oBThAYFy_hsNC0ArWnQ/fS8fUjAXVmA.jpg?size=1280x720&quality=96&sign=74be39b5c7a42c9c808c2a6625052c2c&type=album",
-      2442400: "https://sun9-47.userapi.com/impg/5jdIVHqeyelwiCa90uOk4R2u9RVTLk0uIRZSuA/3xZXUzIZ7Zs.jpg?size=850x520&quality=96&sign=fdac9bb1a41539c057a1af04b45c573d&type=album",
-      1913663: "https://sun9-67.userapi.com/impg/X5pi5WvPYTbykAeTChVozf48TSeEgNZjvtIweA/6AFDVpsxvxA.jpg?size=850x520&quality=96&sign=cca1f9ae451e15275e5686034f6bda16&type=album",
-      10526270: "https://sun9-45.userapi.com/impg/ULfUCxvctbspD-Eqbtr9ojHahR7SocIpVAu2GQ/iJtC-SXA9JY.jpg?size=850x520&quality=96&sign=f201469e95df97b408606f79a8721c51&type=album",
-      10655698: "https://sun9-53.userapi.com/impg/Eqv6mt-tZec2Ig0yzu3B5STNmCFWkY58MqXpKg/SeA1t6vSAI8.jpg?size=850x520&quality=96&sign=c4f9323c196b4d05da2a42b86bd1859c&type=album",
-      9737926: "https://sun9-60.userapi.com/impg/yHDsy5yvNudgmHsOtq96j2HgrhMti5fXzQkgyg/Ifad6-kU-Mo.jpg?size=850x520&quality=96&sign=799ba901a947d844a2c96aba31922e1a&type=album",
-      6595625: "https://sun9-69.userapi.com/impg/KNvpzVDRpuwR7SDCnjlKRkV_SZKj0ZBi7VLlfg/TZOMHVSI7hU.jpg?size=850x520&quality=96&sign=c3f2a3e515ee1249729067ed4050e50b&type=album",
-      80423: "https://sun9-81.userapi.com/impg/7yyaCuD36VVw35QdSvybviHHEA2CbqZzsn77Eg/SDuJG1qKcLk.jpg?size=850x520&quality=96&sign=d4e65db2806502161898251c432371c9&type=album",
-      7807634: "https://sun9-22.userapi.com/impg/lD_FwAb-MpiQZL4UtXm7lhw2FR3x1jsHte-yCg/kEorFR4jlAg.jpg?size=873x537&quality=96&sign=4ae56bd67eafe5bd5d0ddaca880ca71e&type=album",
-      11655347: "https://sun4-11.userapi.com/impg/2YaeXMtTjF-iQNtv4q6ULOVSb7DIAqQnbgrJkw/jzfHSdQaJEQ.jpg?size=850x520&quality=96&sign=d195959183399f353fb14efa12ce4486&type=album",
-      2060321: "https://sun9-32.userapi.com/impg/x33YR7zIlGaZO29GTR0ee5Mtqz1Sb9Bg5X-nQQ/YIRd2fWtS2A.jpg?size=850x520&quality=96&sign=c18605d29b167e1b9f3bcf988c4f2803&type=album",
-      10579034: "https://sun9-46.userapi.com/impg/19m_TROd86YIBmmGO8D4OsM5l-ifek2LdEKP-g/d9DFavtbsCc.jpg?size=850x520&quality=96&sign=9162160ad616ba29d69ef89f91c5ed31&type=album",
-      2453531: "https://sun9-80.userapi.com/impg/D7NeW5y2pM4ttD856m-V8v_V8zdaNhUPdG9Yqg/1b2WegPWnT0.jpg?size=850x520&quality=96&sign=e2a43a5c60d43056b7e04527ebc15968&type=album",
-      11489355: "https://sun9-44.userapi.com/impg/9cBNLqwIwMUp8X1bFdCZwUmRuVJmllbu3BuCdw/SupLtxS-bmA.jpg?size=850x520&quality=96&sign=24cfba3459c462ec6160dacd2fdb9509&type=album",
-      6257330: "https://sun9-88.userapi.com/impg/reRMyLKq_YmEGlA6IGj-I8GynoLQYbbs6QEd8g/a9hsRhFUK58.jpg?size=850x520&quality=96&sign=d04a4627c336efbd2a5c27e2587a97ca&type=album",
-      5633499: "https://sun9-30.userapi.com/impg/SIM6gNAYY7baaJoMeHSe6BqnMyn-Xp72fpApCQ/Ehf2hCa3Irw.jpg?size=850x498&quality=96&sign=89d56b298ec1624133a56efdc7b8f039&type=album",
-      10615741: "https://sun9-3.userapi.com/impg/pxZ2UH6dCwU2lkwDg7y7WXxzZLom7RPJ8ViGSQ/fSnzRnKTEAE.jpg?size=873x537&quality=96&sign=920534a25643fd1bedc3d4f7251f9e21&type=album",
-      80559: "https://sun9-31.userapi.com/impg/7rN0VPCbLQ43gjSPE-tAFLu6SkIUc65qoynatA/XdsmbFABjYY.jpg?size=873x491&quality=96&sign=d0f6a669815b9a10b7a3654c27a91c6a&type=album",
-      10364004: "https://sun9-79.userapi.com/impg/_UNZgfDdinBg_rgUvf0XM9mzgQnX8GdemDdvAw/Y1Q6ia27oLw.jpg?size=873x513&quality=96&sign=9e4903f931071a846fd6fab2ace63353&type=album",
-      10223077: "https://sun9-17.userapi.com/impg/Iqmdkd45aIYO7KpzsRqUQk2T3gAPlsYAGJuGcA/oeeB5Kba-6w.jpg?size=850x478&quality=96&sign=a8ba2f4653080684ade6c732b2538731&type=album",
-      8351721: "https://sun4-11.userapi.com/impg/eefimDZrWuozgZPAhGDufvazux5MHXDeBjb8_A/2Dc_D3LBJHg.jpg?size=850x520&quality=96&sign=278e2f13dae07a0966ce1a28ccdaeb48&type=album",
-      5514366: "https://sun9-39.userapi.com/impg/HP3dKxxtG3aW8ujgxR7FCoE4KpD8A3dQqjITqw/8al9Epgrwt8.jpg?size=1280x800&quality=96&sign=ca40977d717e5252651cc97baf6985cc&type=album",
-      10039221: "https://sun9-85.userapi.com/impg/hf5BBO4xgMdMbrL5X7A-3oiO1NvjbbUgC1atUA/XGolejCw4CI.jpg?size=850x520&quality=96&sign=24fac53d89aefdd3a47a7e8074b3a567&type=album",
-      2739041: "https://sun9-10.userapi.com/impg/CzBDqkspc43XXLnH74GbNtziXEs28Dmrw_Jnog/9n5PF2hxVrk.jpg?size=1280x720&quality=96&sign=331965df0e87eae6dbe569357082224c&type=album",
-      11157736: "https://sun9-73.userapi.com/impg/5h9UHA-7psi6eJlojpW_jxhBCVge6PuF302_CA/EQxBpGc2yTQ.jpg?size=873x537&quality=96&sign=3f0ceb210568ef9971dde81793254fff&type=album",
-      8779842: "https://sun9-1.userapi.com/impg/ttvbRu8mWLt_pjw8AAErXdXdYhhar7A79nWnUQ/pRh8fP7CVg0.jpg?size=850x520&quality=96&sign=0ac9c777d057414bd62f9ecf9c37ce39&type=album",
-      10954080: "https://sun9-62.userapi.com/impg/840D_qPtxuhzY6XTSQUHBGvtn-wVCJ3sWce3eg/SxrB3FxcqBo.jpg?size=1920x1200&quality=96&sign=fef6c5a88852e27e8e2593f47fc13d01&type=album",
-      1722401: "https://sun9-27.userapi.com/impg/4J6jlDtlbmEv_4cmQWZMyf53ILn6Z6fzbqIfNg/Gt0TTOQkmc0.jpg?size=850x520&quality=96&sign=cabe1b609b2b90e5900bc0ceb1f70729&type=album",
-      2580350: "https://sun9-75.userapi.com/impg/IkryYc8OzegHjgSJyl6LJRg0SG6Y218Vne9zNg/ifKMb2Jh7xY.jpg?size=1000x563&quality=96&sign=1591de230b5e059663f5fb4edc8435b7&type=album",
-      8910242: "https://sun9-22.userapi.com/impg/D88QI41JNeT2Hp2jiWSh5jKndyO4WUoxWbtV9A/HgvraYslvrU.jpg?size=960x544&quality=96&sign=62764113daa927895e4c5afd901fdb10&type=album",
-      7407834: "https://sun9-63.userapi.com/impg/tSnAedGyYnrcU4zh7oCjGa7UkNCSFnyQF8aDVg/MKVQ7SVb7n8.jpg?size=848x520&quality=96&sign=63f69004ee7c4e78967fa0e7a97c6ebc&type=album",
-      8046938: "https://sun9-25.userapi.com/impg/BS0BbBm1ikFRUAQk_zDouFxPGpEpFLsYlb2HuQ/Q9g3BsoyJ9A.jpg?size=835x522&quality=96&sign=448551c19d31913b20d06f846f7353cc&type=album",
-      8594462: "https://sun9-33.userapi.com/impg/f1CcDCeESUxnSl-GfDRnFT2xIN9uXkEEq41h5w/SIo9wMpIlVA.jpg?size=850x520&quality=96&sign=42cbe80d407850c2870e1a187ce7dedf&type=album",
-      11470795: "https://sun9-7.userapi.com/impg/mkLn_bh8HObtCSKVsKnWQr4X3sMvBOYdp2QSsw/ZuRHKeDtAck.jpg?size=850x520&quality=96&sign=df84f6cefc38217d15d16cf2ac9b4e49&type=album",
-      10156117: "https://sun9-80.userapi.com/impg/OGAofxKEE2TlsWSmPzc4KoW5jSZB1FHm1isKog/sTJ-aV6Zfmk.jpg?size=1024x576&quality=96&sign=af6b3c5282d6c74d3760d4e25ff043d9&type=album",
-      1415266: "https://sun9-34.userapi.com/impg/mexnlmgGvuorlRDzo_EF6qfVwSdiuIKA5afe6w/QgQ8FMDffuw.jpg?size=842x537&quality=96&sign=88286e802dec865dbc5f2d59977d6df6&type=album",
-      2577943: "https://sun9-80.userapi.com/impg/DsIr-2XATppCj56hzn1SVfwZfA8dQ5dOz_uK2w/9S1WUW-UyHQ.jpg?size=1280x691&quality=96&sign=37975e0fdaa3869b464c8653886f02b6&type=album",
-      10489944: "https://sun9-47.userapi.com/impg/qUkb8e7GUzI25a445JpMVrdbnq5IBZ3SvDyihw/3sMZ88SLOWM.jpg?size=850x520&quality=96&sign=60e1b4d4e83d747a463eb310904840c9&type=album",
-      9336297: "https://sun9-28.userapi.com/impg/JcXbB7YI90ImN572rMgbDZvwjemm3_meuTOx0A/0gkQDDR7CZ8.jpg?size=900x600&quality=96&sign=55fcb1fdb601413ea2473824fdf31d05&type=album",
-      11678250: "https://sun9-73.userapi.com/impg/5W1kfvXeT_4rKj0botN5O1gvai5tKZHwU8hIjQ/jg789t-lGWE.jpg?size=850x520&quality=96&sign=c37bb4b1ea4e8f0a60d0c2a234194e39&type=album",
-      5804886: "https://sun9-43.userapi.com/impg/zR7T0bDmFcLV-bDamsl93vaz9n6Fc9KS4RSyOg/6qiaJ-MMw5w.jpg?size=850x520&quality=96&sign=ee0e4dc87b9a1b2a3e96b90902b9dbb1&type=album",
-      9246263: "https://sun9-74.userapi.com/impg/ZL5tHFUiEL728gzaIZWp8WG5JjpL6FRAf9yJEQ/DgsRs8pgxqg.jpg?size=850x520&quality=96&sign=2e0937e7ca4eb88936506a26c4856d61&type=album",
-      2091579: "https://sun9-24.userapi.com/impg/RSkxbW6vQQjayq3D5zq3BmL8HWpvFDg2jRObEg/8ph-dYVKb8E.jpg?size=850x520&quality=96&sign=cf78c11c0698dc7720fbee5579075e5c&type=album",
-      11121582: "https://sun9-35.userapi.com/impg/KP1ZyYZPn1tEuIfqp8qxwJQIrUeCs7eVlwErsA/xSgeySxPHSs.jpg?size=850x520&quality=96&sign=a6f001b2bce15e1bba219519fd10784b&type=album",
-      11617161: "https://sun9-25.userapi.com/impg/gvNsW2FB9NVzW5uowwuobTcXi66VCZGU6BEmLQ/XOre8_cVLAc.jpg?size=850x520&quality=96&sign=fdab5211b68bb96fb52c07bb3cf76a57&type=album",
-      11676316: "https://sun9-3.userapi.com/impg/8tSzebLOZ4g83MR_rDPi_RXaDwnR3CYHMDkZWQ/FabVuL9E3Is.jpg?size=850x520&quality=96&sign=d109ac71dee4cdc8025e71ceec1868e1&type=album",
-      8919325: "https://sun9-70.userapi.com/impg/HzmYVhY6dd23733BD488-uj_71Xu0rxrUz6Okg/TePMK1eo8YA.jpg?size=850x520&quality=96&sign=662ca2dc7a8d7b1a37b48d37624c6838&type=album",
-      9669532: "https://sun9-46.userapi.com/impg/ud33bnHuuD3C8u5dbncAnjuvWckJXTdFa8RBPw/dCvmr8be15E.jpg?size=850x520&quality=96&sign=c1fa314cc6b469f13709ffa9845e5dbe&type=album",
-      2931379: "https://sun9-50.userapi.com/impg/KTGx2pnRVNF_3AuK4aHrzX1GCpNoPdXTS5tIiA/4rFfo4Iak5k.jpg?size=873x655&quality=96&sign=9b52e654709da9bce32c153741d45d14&type=album",
-      7489662: "https://sun9-53.userapi.com/impg/NhGCpOIo16kOHm5Ecv-lDLlMJDi4nnxVlFpQcw/L29t8OQCCzU.jpg?size=1280x720&quality=96&sign=9d86a0a781c463414aef9cf4672f12fa&type=album",
-      9189345: "https://sun9-33.userapi.com/impg/8oZx0aoW-8La23OEVBY0-twmpSZMaAqkNVUcMw/aJCPUHGQsuE.jpg?size=850x520&quality=96&sign=76882adb0781c81efc5f4c05aaa08279&type=album",
-      10364179: "https://sun9-32.userapi.com/impg/dhv-iooAU9kv_lszUwEIaLyrk2cYxs29K6qewA/u9V8frd5c5s.jpg?size=850x520&quality=96&sign=0f62878a62dbf4a35c4d007c8ad51b9c&type=album",
-      10475795: "https://sun9-35.userapi.com/impg/bo11YZWsw2ksqd8PeRPWu_cg8MGkYj4-fK-YOg/FS3eCq4g4Pw.jpg?size=825x771&quality=96&sign=3294219c7db2b0fb37870d1887e37b39&type=album",
-      9297832: "https://sun9-26.userapi.com/impg/gaIhb3y4Mk-DBdnAUmAKbgchXMw4Vz3aQOd6hg/t-GJwQP7OFw.jpg?size=850x520&quality=96&sign=bebc5c0903c25c918aa82d50abb6c6b2&type=album",
-      11734687: "https://sun9-63.userapi.com/impg/cSk2xmD-_3L6kMtT0Y8o5CHxkvjXVHoQBY0jTQ/Qiv_4gH0PZk.jpg?size=873x537&quality=95&sign=3bd97a882d30f083f2ba6f1f01f78ee1&type=album",
-      5716795: "https://sun9-44.userapi.com/impg/n9_SN6kH2A2_CezoPvompLl65-4TnfpvjRDaaw/vV4NZcutAP8.jpg?size=850x520&quality=96&sign=c63cb278bf9ecb5c30f3cc752cb8b4fa&type=album",
-      10486502: "https://sun1-13.userapi.com/impg/WwVbcKA1vAShOd3lJz54_2R6K_Etdejf8291hg/dAVPv6lDnHc.jpg?size=850x520&quality=96&sign=bf6547096ffffc172e444e88ffde780a&type=album",
-      2134342: "https://sun9-78.userapi.com/impg/MDkNhQlVLiT5m4NZezWEwkc-dS869GVICQrFhA/9Zl4gppnv9k.jpg?size=850x520&quality=96&sign=23544f866b5f9995616cbcd8a4a3ad02&type=album",
-      10038288: "https://sun9-54.userapi.com/impg/nrbxaPRgVcv5MLUrZk9pCrMGjSkE3qW2W_HcBA/DSK99rUhJ18.jpg?size=850x542&quality=96&sign=77221c39d45b4e3dc2cc84d41615feca&type=album",
-      8668194: "https://sun9-10.userapi.com/impg/SuDrhDqagl-JSenbazpj8zmYf1jUaHpTqz2I8g/KTI4OQcelpE.jpg?size=850x520&quality=96&sign=fd0f3260e8abf475892924f19b1571a3&type=album",
-      6929720: "https://sun9-33.userapi.com/impg/vpNsaC52FKSFgnXhYdTEiHLvtDit6ezqUNcxbw/r9EVVtb4EUE.jpg?size=1024x576&quality=96&sign=a4306088b22117b54a11899af16b2914&type=album",
-      10497265: "https://sun9-33.userapi.com/impg/vpNsaC52FKSFgnXhYdTEiHLvtDit6ezqUNcxbw/r9EVVtb4EUE.jpg?size=1024x576&quality=96&sign=a4306088b22117b54a11899af16b2914&type=album",
-      5546691: "https://sun9-54.userapi.com/impg/qg6GjxWNncpw2t819hd2ZN3tDV6rSuPu-xioOA/cAy_yl4PA34.jpg?size=1600x900&quality=96&sign=349048f989766ec7e29171e0204e2871&type=album",
-      9671820: "https://sun9-33.userapi.com/impg/giRF3E1S1fmSbmWE8rrJoUAOJfAIl5DGWuO9Rw/10TYQOGEWXQ.jpg?size=873x537&quality=96&sign=64be4804a60c871176837c826b9cfd43&type=album"
+      11473843: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10296266: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      9836707: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10713095: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10163571: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      2442400: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      1913663: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10526270: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10655698: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      9737926: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      6595625: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      80423: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      7807634: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      11655347: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      2060321: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10579034: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      2453531: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      11489355: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      6257330: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      5633499: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10615741: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      80559: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10364004: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10223077: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      8351721: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      5514366: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10039221: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      2739041: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      11157736: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      8779842: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10954080: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      1722401: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      2580350: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      8910242: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      7407834: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      8046938: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      8594462: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      11470795: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10156117: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      1415266: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      2577943: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10489944: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      9336297: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      11678250: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      5804886: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      9246263: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      2091579: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      11121582: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      11617161: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      11676316: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      8919325: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      9669532: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      2931379: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      7489662: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      9189345: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10364179: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10475795: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      9297832: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      11734687: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      5716795: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10486502: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      2134342: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10038288: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      8668194: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      6929720: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10497265: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      5546691: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      9671820: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
     };
     const bW = {
       9858808: dQ("mafia/images/ramka_Ilya.png"),
@@ -24807,7 +24055,7 @@ var blackMenu;
       7063300: dQ("mafia/images/ramka_Ira.png"),
       5236023: dQ("mafia/images/ramka_Igor.png"),
       11473843: dQ("mafia/images/ramka_fake.png"),
-      10296266: "http://www.mafia-rules.net/img/profile/frame/league7.png",
+      10296266: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
       10163571: dQ("mafia/images/ramka_10163571.png"),
       10271002: dQ("mafia/images/ramka_Mira.png"),
       9737926: dQ("mafia/images/ramka_9737926.png"),
@@ -24822,51 +24070,51 @@ var blackMenu;
       1913663: dQ("mafia/images/ramka_1913663.png"),
       2442400: dQ("mafia/images/ramka_2442400.png"),
       8844316: dQ("mafia/images/ramka_8844316.png"),
-      9448070: "http://www.mafia-rules.net/img/profile/frame/league7.png",
+      9448070: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
       11621357: dQ("mafia/images/ramka_11621357.png"),
-      5514366: "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/items/570/c6a479fae8979bc9c1a02378e488e3ce06b52cb1.png",
+      5514366: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
       5467709: dQ("mafia/images/ramka_5467709.gif"),
       8779842: dQ("mafia/images/ramka_8779842.png"),
       2453531: dQ("mafia/images/ramka_2453531.png"),
       6257330: dQ("mafia/images/ramka_6257330.png"),
       1722401: dQ("mafia/images/ramka_1722401.png"),
-      2580350: "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/items/1732740/d06415a2afdfaca07b4f3b7d5ba5c405f8a06021.png",
+      2580350: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
       7407834: dQ("mafia/images/ramka_7407834.gif"),
       8046938: dQ("mafia/images/ramka_8046938.png"),
       8594462: dQ("mafia/images/ramka_8594462.png"),
-      9760964: "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/items/1732740/3fd73db5d33e9b6597e6975eb654e89b89b5db5c.png",
-      1415266: "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/items/1390350/8cc1e96a3e623c3dc213d49d22027677cd8ab56e.png",
-      2577943: "https://cdn.akamai.steamstatic.com/steamcommunity/public/images/items/322330/beaee5e90d93bfafa5f5f55acb23abfd28ad180c.png",
-      10489944: "https://cdn.akamai.steamstatic.com/steamcommunity/public/images/items/1543030/ecb166335801740e25b2b4a7188f19d4230a264d.png",
-      10224963: "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/items/1732740/9e09fd0708590c82d2233d32bf7e00cfc04e0d00.png",
-      9336297: "https://cdn.akamai.steamstatic.com/steamcommunity/public/images/items/1732740/1a05a372467f6f34d27014939133395ae9259ca4.png",
-      11678250: "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/items/527230/3210764a1540d675901f8efbbe2afd56dbb17d91.png",
-      2739041: "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/items/1732740/3fd73db5d33e9b6597e6975eb654e89b89b5db5c.png",
-      5804886: "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/items/253230/27ef3d62a0e42bf4ac60d426f2f172e1790ec0fd.png",
-      2931379: "https://cdn.akamai.steamstatic.com/steamcommunity/public/images/items/322330/beaee5e90d93bfafa5f5f55acb23abfd28ad180c.png",
-      8075725: "https://cdn.akamai.steamstatic.com/steamcommunity/public/images/items/1732740/1a05a372467f6f34d27014939133395ae9259ca4.png",
-      10954080: "https://cdn.akamai.steamstatic.com/steamcommunity/public/images/items/322330/61f2f2c6f2c409c0ca2814f24c00efe5d23076b2.png",
-      10475795: "https://cdn.akamai.steamstatic.com/steamcommunity/public/images/items/864300/26cda7143208b751057caecbfb1eb078c3e8a8b7.png",
-      9297832: "https://cdn.akamai.steamstatic.com/steamcommunity/public/images/items/601220/331e472e4d2d5bedbb711f55a90071b8fccc3c5d.png",
-      5716795: "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/items/1263950/ebe6b674deca163b28423e3b925bd36b0f0f357b.png",
-      10659545: "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/items/1203420/8cd6048616bca2ff572d0560bab910c2c5647d87.png",
-      10038288: "https://cdn.akamai.steamstatic.com/steamcommunity/public/images/items/212070/9b6b26c7a03046da283408d72319f9eec932c80a.gif",
-      8668194: "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/items/1299120/48bc0153b3bd4ce9eca5cdbef97d5d7d062985f4.png",
-      5546691: "https://cdn.akamai.steamstatic.com/steamcommunity/public/images/items/1688580/fe8d0e058688c8854b61dd1b99d6525d2a449308.png",
-      6929720: "https://cdn.akamai.steamstatic.com/steamcommunity/public/images/items/1218900/b9c02dcdac95603a33c8bc39212098aef6adc3f6.png",
-      10497265: "https://cdn.akamai.steamstatic.com/steamcommunity/public/images/items/1218900/b9c02dcdac95603a33c8bc39212098aef6adc3f6.png",
-      11157736: "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/items/570/c6a479fae8979bc9c1a02378e488e3ce06b52cb1.png",
-      9671820: "http://www.mafia-rules.net/img/profile/frame/league7.png",
-      11470795: "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/items/2206560/0c8e9c99fc3ec1a9318a3691010aef82b6879391.png",
-      11733988: "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/items/917720/819d5c71916d23d550879571e36f7aab8920a7bb.png",
-      8919325: "https://cdn.akamai.steamstatic.com/steamcommunity/public/images/items/1732740/3fd73db5d33e9b6597e6975eb654e89b89b5db5c.png",
-      10675712: "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/items/322330/441c842d0a004472197b448c5dc26e4ab43afe37.png",
-      10681680: "https://cdn.akamai.steamstatic.com/steamcommunity/public/images/items/1492660/46075f95a7b565e0ba7e4b74750ebe337d63a29f.png",
-      8701513: "https://cdn.akamai.steamstatic.com/steamcommunity/public/images/items/579720/d42e32662e8ee6a94039c50007a4de0210f0f098.png",
-      11217055: "https://cdn.akamai.steamstatic.com/steamcommunity/public/images/items/601220/f12e03ad412fa9c27e6d1443b2d1b1028dbf2faa.png",
-      11748284: "https://cdn.akamai.steamstatic.com/steamcommunity/public/images/items/715400/5dc6aecbf1b2e58a09a5ce9ed2ad5c222fb94e0a.png",
-      11719963: "https://cdn.akamai.steamstatic.com/steamcommunity/public/images/items/1477770/4a72b737188d7f0bbae83cb7a0d60ebb866e8064.png",
-      10640158: "https://shared.fastly.steamstatic.com/community_assets/images/items/849210/6f909b428aa414443a3eb01f2eae68469162ed79.png"
+      9760964: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      1415266: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      2577943: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10489944: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10224963: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      9336297: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      11678250: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      2739041: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      5804886: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      2931379: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      8075725: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10954080: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10475795: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      9297832: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      5716795: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10659545: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10038288: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      8668194: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      5546691: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      6929720: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10497265: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      11157736: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      9671820: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      11470795: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      11733988: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      8919325: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10675712: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10681680: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      8701513: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      11217055: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      11748284: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      11719963: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=",
+      10640158: "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
     };
     const bN = {
       7129335: "/images/ark/x/bs_oa_bs_3.png",
