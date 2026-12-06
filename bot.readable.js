@@ -17785,7 +17785,7 @@ var blackMenu;
     const cW = {};
     let lastRoomSearchInfo = "";
     let lastRoomGateLog = 0;
-    console.warn("[Black Menu] Диагностика входа в комнаты активна (045f415)");
+    console.warn("[Black Menu] Диагностика входа в комнаты активна (visible-v2)");
     let cN = null;
     const cx = 600000;
     const cO = 30000;
