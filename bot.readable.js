@@ -16269,6 +16269,22 @@ var blackMenu;
       if (gam_data.v_mode) { console.log("Не могу сходить, сейчас день"); return; }
       const targetId = Number(Ju), nightTargets = getTrackedNightTargets();
       const trackNightTarget = Number.isSafeInteger(targetId) && targetId > 0;
+      if (!trackNightTarget || targetId === Number(my_id)) return;
+      const target = (renderPlayerRoleIcons() || []).find((player) => Number(player.uid) === targetId);
+      if (!target || target.isAlive === false || target.dead) {
+        console.warn("Отклонил ночную цель: игрок отсутствует или мёртв", { target: targetId, role: iM() });
+        return;
+      }
+      const context = getSocketRoleContext();
+      const targetRole = String(target.title_role || target.role || "").trim().toLocaleLowerCase("ru");
+      const teamRoles = (context.teamRoleTitles || []).map((role) => String(role).toLocaleLowerCase("ru"));
+      const isFriendly = (context.friendlyIds || []).some((id) => Number(id) === targetId) || !context.isSolo && context.teamKnown && teamRoles.includes(targetRole);
+      const actionRole = String(context.actionRole || context.role || "").toLocaleLowerCase("ru");
+      const canVisitFriendly = actionRole.includes("доктор") || actionRole.includes("комиссар") || actionRole.includes("свидетель") || context.dualSearching && ["мафиози", "босс мафии", "двуликий", "громила", "продажный комиссар"].includes(targetRole);
+      if (isFriendly && !canVisitFriendly) {
+        console.warn("Отклонил ночной ход по известному союзнику", { target: targetId, role: iM(), targetRole });
+        return;
+      }
       const visitedEarlier = trackNightTarget && Array.isArray(ig.visited) && ig.visited.some((uid) => Number(uid) === targetId);
       if (trackNightTarget && (nightTargets.has(targetId) || visitedEarlier) && !canStrategicallyRepeatNightTarget(targetId)) {
         console.warn("Отклонил повторную ночную цель", { target: targetId, role: iM(), gameId: gam_id, cycle: gam_data.v_cycle, visitedEarlier });
