@@ -24853,14 +24853,14 @@ var blackMenu;
       clearTimeout(duelSocketConnectTimeout);
       duelSocketConnectTimeout = setTimeout(() => {
         if (Jj.readyState === WebSocket.CONNECTING) {
-          bC.warn("Дуэльный WebSocket слишком долго остаётся в CONNECTING; закрываю и повторяю подключение");
+          bU.warn("Дуэльный WebSocket слишком долго остаётся в CONNECTING; закрываю и повторяю подключение");
           Jj.close();
         }
       }, 12000);
       Jj.onopen = function () {
         clearTimeout(duelSocketConnectTimeout);
         duelSocketConnectTimeout = null;
-        bC.warn("Дуэльный WebSocket /ws подключён");
+        bU.warn("Дуэльный WebSocket /ws подключён");
         clearTimeout(b4);
         b4 = null;
         UE = 0;
@@ -24872,13 +24872,13 @@ var blackMenu;
           ig.chappaSocket.isAlive = true;
         }
         UE = 0;
-        bC.debug("setAlive", ig.chappaSocket?.isAlive);
+        bU.debug("setAlive", ig.chappaSocket?.isAlive);
         handleSocketHeartbeatTimeout();
       };
       Jj.onclose = function (JP) {
         clearTimeout(duelSocketConnectTimeout);
         duelSocketConnectTimeout = null;
-        bC.warn("Дуэльный WebSocket /ws закрыт", { code: JP.code, reason: JP.reason, wasClean: JP.wasClean });
+        bU.warn("Дуэльный WebSocket /ws закрыт", { code: JP.code, reason: JP.reason, wasClean: JP.wasClean });
         if (Ju.lUWyJ("rxTah", "rxTah")) {
           const Jg = dS.getElementById(Ju.dWqao);
           if (Jg) {
@@ -24927,7 +24927,7 @@ var blackMenu;
         Ju.zeGxA(UX, JZ);
       };
       Jj.onerror = function (JP) {
-        bC.warn("Ошибка дуэльного WebSocket /ws", JP);
+        bU.warn("Ошибка дуэльного WebSocket /ws", JP);
         Jj.close();
       };
     }
@@ -24943,7 +24943,7 @@ var blackMenu;
         PTtkx: "json",
         mYNiS: dP.OJWxc
       };
-      bC.debug("try auth");
+      bU.debug("try auth");
       (function (Jj) {
         if (Ju.TXIKR("KAtDW", "UgbPH")) {
           dS = false;
