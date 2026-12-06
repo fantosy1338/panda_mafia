@@ -17785,6 +17785,7 @@ var blackMenu;
     const cW = {};
     let lastRoomSearchInfo = "";
     let lastRoomGateLog = 0;
+    console.warn("[Black Menu] Диагностика входа в комнаты активна (045f415)");
     let cN = null;
     const cx = 600000;
     const cO = 30000;
@@ -18026,7 +18027,7 @@ var blackMenu;
         }() || Ju !== null && Ju !== renderHelperSettings());
       if (!canSearchRooms && Date.now() - lastRoomGateLog > 5000) {
         lastRoomGateLog = Date.now();
-        console.debug("[Black Menu] Поиск комнат остановлен условиями запуска", {
+        console.warn("[Black Menu] Поиск комнат остановлен условиями запуска", {
           botStarted: !!ig.isStarted,
           gameId: Number(gam_id) || null,
           gameState: gam_state,
@@ -18764,7 +18765,7 @@ var blackMenu;
               const roomSearchKey = JSON.stringify(roomSearchInfo);
               if (roomSearchKey !== lastRoomSearchInfo) {
                 lastRoomSearchInfo = roomSearchKey;
-                console.debug("[Black Menu] Состояние поиска комнат", roomSearchInfo);
+                console.warn("[Black Menu] Состояние поиска комнат", roomSearchInfo);
               }
               for (let f2 of JS) {
                 if (!initializeMenuSettings(JZ)) {
