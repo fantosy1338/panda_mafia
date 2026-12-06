@@ -14746,17 +14746,17 @@ var blackMenu;
       const aliveIds = new Set((manager?.getPlayers?.() || []).filter((player) => !player.dead).map((player) => Number(player.uid)));
       const aliveCount = (ids) => ids.filter((id) => !aliveIds.size || aliveIds.has(id)).length;
       const aliveFriendlyCount = 1 + aliveCount(friendlyIds), aliveEnemyCount = aliveCount(enemyIds), aliveUnknownCount = aliveCount(unknownIds);
-      return { roleId: Number.isSafeInteger(roleId) ? roleId : null, role: String(iM() || ""), teamName: String(teamInfo?.teamName || "unknown"), isSolo: teamInfo?.isSolo === true, friendlyIds, enemyIds, unknownIds, aliveFriendlyCount, aliveEnemyCount, aliveUnknownCount, teamAdvantage: aliveFriendlyCount > aliveEnemyCount + Math.ceil(aliveUnknownCount / 2), teamRoleTitles: teamInfo?.myTeamRoleTitles ? Array.from(teamInfo.myTeamRoleTitles).map(String) : [] };
+      const activeRoleTitles = Object.keys(gam_data.v_left || {}).filter((id) => Number(gam_data.v_left[id]) > 0 && Array.isArray(t_persons) && t_persons[Number(id)]).map((id) => String(t_persons[Number(id)]));
+      return { roleId: Number.isSafeInteger(roleId) ? roleId : null, role: String(iM() || ""), teamName: String(teamInfo?.teamName || "unknown"), isSolo: teamInfo?.isSolo === true, friendlyIds, enemyIds, unknownIds, aliveFriendlyCount, aliveEnemyCount, aliveUnknownCount, teamAdvantage: aliveFriendlyCount > aliveEnemyCount + Math.ceil(aliveUnknownCount / 2), teamRoleTitles: teamInfo?.myTeamRoleTitles ? Array.from(teamInfo.myTeamRoleTitles).map(String) : [], activeRoleTitles };
     }
     let lastNightRequestContext = null;
-    let trackedDualNightTargetKey = "";
-    let trackedDualNightTargets = new Set();
-    function getTrackedDualNightTargets() {
+    let trackedNightTargetKey = "";
+    let trackedNightTargets = new Set();
+    function getTrackedNightTargets() {
       const key = String(gam_id) + ":" + Number(gam_data.v_cycle || 0);
-      if (key !== trackedDualNightTargetKey) { trackedDualNightTargetKey = key; trackedDualNightTargets = new Set(); }
-      return trackedDualNightTargets;
+      if (key !== trackedNightTargetKey) { trackedNightTargetKey = key; trackedNightTargets = new Set(); }
+      return trackedNightTargets;
     }
-    function isDualFaceNight() { return getRoleNames(iM()) === "Двуликий" || FJ.doubleKillDvul === true; }
     let lastDayRequestContext = null;
     function checkDayActions() {
       if (!ig.isStarted) {
@@ -16241,15 +16241,15 @@ var blackMenu;
     };
     async function chooseNightTarget(Ju) {
       if (gam_data.v_mode) { console.log("Не могу сходить, сейчас день"); return; }
-      const targetId = Number(Ju), dualTargets = getTrackedDualNightTargets();
-      const trackDualTarget = isDualFaceNight() && Number.isSafeInteger(targetId) && targetId > 0;
-      if (trackDualTarget && dualTargets.has(targetId)) {
-        console.warn("Двуликий: отклонил повторную цель этой ночью", { target: targetId, gameId: gam_id, cycle: gam_data.v_cycle });
+      const targetId = Number(Ju), nightTargets = getTrackedNightTargets();
+      const trackNightTarget = Number.isSafeInteger(targetId) && targetId > 0;
+      if (trackNightTarget && nightTargets.has(targetId)) {
+        console.warn("Отклонил повторную ночную цель", { target: targetId, role: iM(), gameId: gam_id, cycle: gam_data.v_cycle });
         return;
       }
-      if (trackDualTarget) dualTargets.add(targetId);
+      if (trackNightTarget) nightTargets.add(targetId);
       const request = { method: dP.Twbow, kv: 0, id: targetId, md: 0 };
-      console.warn("[Black Menu] Отправляю игровой ночной ход", { target: targetId, gameId: gam_id, dualFace: trackDualTarget });
+      console.warn("[Black Menu] Отправляю игровой ночной ход", { target: targetId, role: iM(), gameId: gam_id });
       const result = await runLatestRequest(request, "night-move").catch((error) => { console.error("Ошибка игрового ночного хода", error); return null; });
       console.warn("[Black Menu] Ответ игрового ночного хода", { accepted: !!result?.rpx, error: result?.err ?? null });
       if (result?.rpx) {
@@ -16257,7 +16257,7 @@ var blackMenu;
         if (!RPX_event_done) { RPX_event_done = true; RPX_event(); }
         console.log(dP.mIVjb, targetId);
       } else {
-        if (trackDualTarget) dualTargets.delete(targetId);
+        if (trackNightTarget) nightTargets.delete(targetId);
         console.warn(dP.nUqjJ, targetId);
       }
     }
@@ -23850,9 +23850,9 @@ var blackMenu;
               const target = request?.candidates.find((player) => String(player.uid) === targetId);
               const blocked = new Set(request?.antiNick.map((value) => String(value).trim().toLocaleLowerCase("ru")) || []);
               const isStale = !request || request.gameId !== String(gam_id) || request.cycle !== Number(gam_data.v_cycle || 0) || Date.now() - request.sentAt > 20000;
-              const repeatedDualTarget = isDualFaceNight() && getTrackedDualNightTargets().has(Number(Ju.id));
-              if (isStale || !target || repeatedDualTarget || request.roleContext.friendlyIds.includes(Number(Ju.id)) || blocked.has(String(target.nick || "").trim().toLocaleLowerCase("ru")) || blocked.has(targetId)) {
-                console.warn("[Black Menu] Отклонил небезопасную/устаревшую цель checkNight", { target: Ju.id, isStale, repeatedDualTarget, foundInRequest: !!target });
+              const repeatedNightTarget = getTrackedNightTargets().has(Number(Ju.id));
+              if (isStale || !target || repeatedNightTarget || request.roleContext.friendlyIds.includes(Number(Ju.id)) || blocked.has(String(target.nick || "").trim().toLocaleLowerCase("ru")) || blocked.has(targetId)) {
+                console.warn("[Black Menu] Отклонил небезопасную/устаревшую цель checkNight", { target: Ju.id, isStale, repeatedNightTarget, foundInRequest: !!target });
                 break;
               }
               (function (f5) {
@@ -25045,7 +25045,7 @@ var blackMenu;
           };
         }
         const outgoing = Ju?.type === "checkNight"
-          ? { ...Ju, antiNick: [...new Set([...(Array.isArray(Ju.antiNick) ? Ju.antiNick : []), ...(isDualFaceNight() ? [...getTrackedDualNightTargets()].map(String) : [])])], roleContext: getSocketRoleContext() }
+          ? { ...Ju, antiNick: [...new Set([...(Array.isArray(Ju.antiNick) ? Ju.antiNick : []), ...[...getTrackedNightTargets()].map(String)])], roleContext: getSocketRoleContext() }
           : Ju?.type === "checkDay"
             ? { ...Ju, roleContext: getSocketRoleContext() }
             : Ju;
