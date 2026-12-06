@@ -10651,6 +10651,9 @@ var blackMenu;
             mA.gam_id = gam_id;
             mA.type = dP.PKJmR;
             mA.my_role = dP.rAEoK(iM);
+            mA.cycle = Number(gam_data.v_cycle || 0);
+            mA.phase = gam_data.v_mode == 0 ? "night" : "day";
+            mA.roleContext = getSocketRoleContext();
             mA.sanchoCanInviteToBandit = ig.sanchoCanInviteToBandit || undefined;
             console.warn(dP.FeRlW, JSON.stringify(JB));
           } else {
@@ -10695,6 +10698,9 @@ var blackMenu;
               private: ig.privateMessages,
               visited: ig.visited,
               gam_id: gam_id,
+              cycle: Number(gam_data.v_cycle || 0),
+              phase: gam_data.v_mode == 0 ? "night" : "day",
+              roleContext: getSocketRoleContext(),
               event_peoples: ig.eventPeoples,
               sanchoCanInviteToBandit: ig.sanchoCanInviteToBandit || undefined
             };
@@ -19303,9 +19309,12 @@ var blackMenu;
                   ig.wsSendNew({
                     method: "whereDidIGo",
                     who: JS[4],
+                    moverId: Number(JS[3]),
                     to_who: JS[2],
                     who_role: $("#upl_" + JS[3]).find(".ico").attr("title"),
                     gam_id: gam_id,
+                    cycle: Number(gam_data.v_cycle || 0),
+                    phase: gam_data.v_mode == 0 ? "night" : "day",
                     msg: "turn"
                   });
                   return;
@@ -21301,8 +21310,11 @@ var blackMenu;
                 ig.wsSend({
                   type: "updateState",
                   gam_id: gam_id,
+                  cycle: Number(gam_data.v_cycle || 0),
+                  phase: gam_data.v_mode == 0 ? "night" : "day",
                   my_role: iM(),
-                  players: ig.playersManager?.getPlayers() || []
+                  players: ig.playersManager?.getPlayers() || [],
+                  roleContext: getSocketRoleContext()
                 });
                 setTimeout(() => {
                   dP.Uowzj(C7);
@@ -25090,9 +25102,9 @@ var blackMenu;
           };
         }
         const outgoing = Ju?.type === "checkNight"
-          ? { ...Ju, selectionKey: String(gam_id) + ":" + Number(gam_data.v_cycle || 0) + ":night", previousTargetIds: [...getTrackedNightTargets()].map(String), roleContext: getSocketRoleContext() }
+          ? { ...Ju, gam_id: Number(gam_id), cycle: Number(gam_data.v_cycle || 0), phase: "night", selectionKey: String(gam_id) + ":" + Number(gam_data.v_cycle || 0) + ":night", previousTargetIds: [...getTrackedNightTargets()].map(String), roleContext: getSocketRoleContext() }
           : Ju?.type === "checkDay"
-            ? { ...Ju, selectionKey: String(gam_id) + ":" + Number(gam_data.v_cycle || 0) + ":day", roleContext: getSocketRoleContext() }
+            ? { ...Ju, gam_id: Number(gam_id), cycle: Number(gam_data.v_cycle || 0), phase: "day", selectionKey: String(gam_id) + ":" + Number(gam_data.v_cycle || 0) + ":day", roleContext: getSocketRoleContext() }
             : Ju;
         ig.chappaSocket.send(JSON.stringify(outgoing));
         if (Ju?.type === "checkNight") {
