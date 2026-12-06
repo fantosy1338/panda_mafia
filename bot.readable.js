@@ -14747,15 +14747,30 @@ var blackMenu;
       const aliveCount = (ids) => ids.filter((id) => !aliveIds.size || aliveIds.has(id)).length;
       const aliveFriendlyCount = 1 + aliveCount(friendlyIds), aliveEnemyCount = aliveCount(enemyIds), aliveUnknownCount = aliveCount(unknownIds);
       const activeRoleTitles = Object.keys(gam_data.v_left || {}).filter((id) => Number(gam_data.v_left[id]) > 0 && Array.isArray(t_persons) && t_persons[Number(id)]).map((id) => String(t_persons[Number(id)]));
-      return { roleId: Number.isSafeInteger(roleId) ? roleId : null, role: String(iM() || ""), teamName: String(teamInfo?.teamName || "unknown"), isSolo: teamInfo?.isSolo === true, friendlyIds, enemyIds, unknownIds, aliveFriendlyCount, aliveEnemyCount, aliveUnknownCount, teamAdvantage: aliveFriendlyCount > aliveEnemyCount + Math.ceil(aliveUnknownCount / 2), teamRoleTitles: teamInfo?.myTeamRoleTitles ? Array.from(teamInfo.myTeamRoleTitles).map(String) : [], activeRoleTitles };
+      return { roleId: Number.isSafeInteger(roleId) ? roleId : null, role: String(iM() || ""), teamName: String(teamInfo?.teamName || "unknown"), isSolo: teamInfo?.isSolo === true, friendlyIds, enemyIds, unknownIds, aliveFriendlyCount, aliveEnemyCount, aliveUnknownCount, teamAdvantage: aliveFriendlyCount > aliveEnemyCount + Math.ceil(aliveUnknownCount / 2), teamBehind: aliveFriendlyCount < aliveEnemyCount, teamRoleTitles: teamInfo?.myTeamRoleTitles ? Array.from(teamInfo.myTeamRoleTitles).map(String) : [], activeRoleTitles };
     }
     let lastNightRequestContext = null;
     let trackedNightTargetKey = "";
     let trackedNightTargets = new Set();
+    let trackedNightVisitCounts = new Map();
     function getTrackedNightTargets() {
       const key = String(gam_id) + ":" + Number(gam_data.v_cycle || 0);
-      if (key !== trackedNightTargetKey) { trackedNightTargetKey = key; trackedNightTargets = new Set(); }
+      if (key !== trackedNightTargetKey) { trackedNightTargetKey = key; trackedNightTargets = new Set(); trackedNightVisitCounts = new Map(); }
       return trackedNightTargets;
+    }
+    function canStrategicallyRepeatNightTarget(targetId) {
+      if ((trackedNightVisitCounts.get(Number(targetId)) || 0) >= 2) return false;
+      const request = lastNightRequestContext;
+      const player = request?.candidates.find((candidate) => String(candidate.uid) === String(targetId));
+      if (!request || !player) return false;
+      const context = request.roleContext || {};
+      const role = String(player.title_role || player.role || "").trim().toLocaleLowerCase("ru");
+      if (!role || role === "неизвестно") return false;
+      const teamRoles = (context.teamRoleTitles || []).map((value) => String(value).toLocaleLowerCase("ru"));
+      const confirmedEnemy = (context.enemyIds || []).includes(Number(targetId)) || context.isSolo === true || teamRoles.length > 0 && !teamRoles.includes(role);
+      const activeRole = (context.activeRoleTitles || []).some((value) => String(value).toLocaleLowerCase("ru") === role);
+      const isHighThreat = ["комиссар", "свидетель", "детектив", "шериф", "следователь", "сержант", "доктор", "медработник", "телохранитель", "лекарь", "маньяк", "убийца", "потрошитель", "снайпер", "киллер", "босс мафии", "мафиози", "двуликий", "якудза", "громила"].some((name) => role.includes(name));
+      return confirmedEnemy && activeRole && isHighThreat;
     }
     let lastDayRequestContext = null;
     function checkDayActions() {
@@ -16243,11 +16258,12 @@ var blackMenu;
       if (gam_data.v_mode) { console.log("Не могу сходить, сейчас день"); return; }
       const targetId = Number(Ju), nightTargets = getTrackedNightTargets();
       const trackNightTarget = Number.isSafeInteger(targetId) && targetId > 0;
-      if (trackNightTarget && nightTargets.has(targetId)) {
+      if (trackNightTarget && nightTargets.has(targetId) && !canStrategicallyRepeatNightTarget(targetId)) {
         console.warn("Отклонил повторную ночную цель", { target: targetId, role: iM(), gameId: gam_id, cycle: gam_data.v_cycle });
         return;
       }
       if (trackNightTarget) nightTargets.add(targetId);
+      if (trackNightTarget) trackedNightVisitCounts.set(targetId, (trackedNightVisitCounts.get(targetId) || 0) + 1);
       const request = { method: dP.Twbow, kv: 0, id: targetId, md: 0 };
       console.warn("[Black Menu] Отправляю игровой ночной ход", { target: targetId, role: iM(), gameId: gam_id });
       const result = await runLatestRequest(request, "night-move").catch((error) => { console.error("Ошибка игрового ночного хода", error); return null; });
@@ -16257,7 +16273,11 @@ var blackMenu;
         if (!RPX_event_done) { RPX_event_done = true; RPX_event(); }
         console.log(dP.mIVjb, targetId);
       } else {
-        if (trackNightTarget) nightTargets.delete(targetId);
+        if (trackNightTarget) {
+          const visitCount = Math.max(0, (trackedNightVisitCounts.get(targetId) || 1) - 1);
+          if (visitCount) trackedNightVisitCounts.set(targetId, visitCount);
+          else { trackedNightVisitCounts.delete(targetId); nightTargets.delete(targetId); }
+        }
         console.warn(dP.nUqjJ, targetId);
       }
     }
@@ -23850,9 +23870,9 @@ var blackMenu;
               const target = request?.candidates.find((player) => String(player.uid) === targetId);
               const blocked = new Set(request?.antiNick.map((value) => String(value).trim().toLocaleLowerCase("ru")) || []);
               const isStale = !request || request.gameId !== String(gam_id) || request.cycle !== Number(gam_data.v_cycle || 0) || Date.now() - request.sentAt > 20000;
-              const repeatedNightTarget = getTrackedNightTargets().has(Number(Ju.id));
+              const repeatedNightTarget = getTrackedNightTargets().has(Number(Ju.id)) && !canStrategicallyRepeatNightTarget(Ju.id);
               if (isStale || !target || repeatedNightTarget || request.roleContext.friendlyIds.includes(Number(Ju.id)) || blocked.has(String(target.nick || "").trim().toLocaleLowerCase("ru")) || blocked.has(targetId)) {
-                console.warn("[Black Menu] Отклонил небезопасную/устаревшую цель checkNight", { target: Ju.id, isStale, repeatedNightTarget, foundInRequest: !!target });
+                console.warn("[Black Menu] Отклонил небезопасную/устаревшую цель checkNight", { target: Ju.id, isStale, repeatedNightTarget, informedRepeat: canStrategicallyRepeatNightTarget(Ju.id), foundInRequest: !!target });
                 break;
               }
               (function (f5) {
@@ -24013,9 +24033,12 @@ var blackMenu;
               const targetId = String(Ju.id);
               const target = request?.players.find((player) => String(player.uid) === targetId);
               const isStale = !request || request.gameId !== String(gam_id) || request.cycle !== Number(gam_data.v_cycle || 0) || Date.now() - request.sentAt > 20000 || !$("#autovote").prop("checked") || $("#autovote_select").val() === "Отключен";
-              const knownEnemy = request && (request.roleContext.enemyIds.includes(Number(Ju.id)) || target?.title_role && target.title_role !== "Неизвестно" && !request.roleContext.teamRoleTitles.map((role) => role.toLocaleLowerCase("ru")).includes(String(target.title_role).toLocaleLowerCase("ru")));
-              const hasVoteEvidence = Number(target?.vote_count) > 0;
-              if (isStale || !target || (request.roleContext.friendlyIds.includes(Number(Ju.id)) && request.roleContext.teamAdvantage !== false) || (!knownEnemy && !hasVoteEvidence)) {
+              const targetRole = String(target?.title_role || target?.role || "").toLocaleLowerCase("ru");
+              const teamRoles = (request?.roleContext.teamRoleTitles || []).map((role) => String(role).toLocaleLowerCase("ru"));
+              const knownEnemy = request && (request.roleContext.enemyIds.includes(Number(Ju.id)) || targetRole && targetRole !== "неизвестно" && (request.roleContext.isSolo === true || teamRoles.length > 0 && !teamRoles.includes(targetRole)));
+              const hasVoteEvidence = Number(target?.vote_count) >= 2;
+              const isFriendly = request?.roleContext.friendlyIds.includes(Number(Ju.id));
+              if (isStale || !target || isFriendly || (!knownEnemy && !hasVoteEvidence)) {
                 console.warn("[Black Menu] Отклонил небезопасную/устаревшую цель checkDay", { target: Ju.id, isStale, foundInRequest: !!target, knownEnemy: !!knownEnemy, hasVoteEvidence });
                 break;
               }
@@ -25033,6 +25056,7 @@ var blackMenu;
             sentAt: Date.now(),
             candidates: Array.isArray(Ju.nightPlayers) ? Ju.nightPlayers : [],
             antiNick: Array.isArray(Ju.antiNick) ? Ju.antiNick : [],
+            previousTargetIds: [...getTrackedNightTargets()].map(String),
             roleContext: getSocketRoleContext()
           };
         } else if (Ju?.type === "checkDay") {
@@ -25045,7 +25069,7 @@ var blackMenu;
           };
         }
         const outgoing = Ju?.type === "checkNight"
-          ? { ...Ju, antiNick: [...new Set([...(Array.isArray(Ju.antiNick) ? Ju.antiNick : []), ...[...getTrackedNightTargets()].map(String)])], roleContext: getSocketRoleContext() }
+          ? { ...Ju, previousTargetIds: [...getTrackedNightTargets()].map(String), roleContext: getSocketRoleContext() }
           : Ju?.type === "checkDay"
             ? { ...Ju, roleContext: getSocketRoleContext() }
             : Ju;
