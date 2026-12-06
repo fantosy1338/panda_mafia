@@ -18019,7 +18019,7 @@ var blackMenu;
       return [$("#room_type").val(), dP.DSRIT($, "#room_league").val(), dP.MGfUW($, dP.SUdIj).val(), $(dP.WXBWP).val(), dP.kPUdk($, "#nickInp").val(), $(dP.KNPIh).prop("checked"), dP.HOGXZ($, "#active_control_select").val(), kb("notJoinToBox"), document.getElementById("notJoinTo")?.value, my_id, my_league, ig.my_wedding, dP.xBzPP(Boolean, ig.noRoleFlag), Number(gam_data?.no_rolebar)].map((Jj) => String(Jj)).join("");
     }
     function initializeMenuSettings(Ju = null) {
-      const canSearchRooms = !!ig.isStarted && !(Number(gam_id) > 0) && gam_state != "def" && gam_state != "init" && !kC() && !($(".profileBlock").find("span.moneyBalance").html() < 20) && !($("#active_control").prop("checked") && !function () {
+      const canSearchRooms = !!ig.isStarted && !(Number(gam_id) > 0) && !kC() && !($(".profileBlock").find("span.moneyBalance").html() < 20) && !($("#active_control").prop("checked") && !function () {
           const Jv = Number(dP.DNZAl($, dP.FMLmv).val());
           return dP.GvDew(dP.AAauj(Date.now(), ig.lastActiveTime), Jv * 1000);
         }() && $("#room_type").val() != "Ничего не делать" ? ($("#room_type").val("Ничего не делать"), 1) : $("#room_type").val() == "Ничего не делать" || function () {
@@ -18550,7 +18550,12 @@ var blackMenu;
       if (Ju == "play") {
         console.warn("Очистил комнаты", Ju);
         Object.keys(cW).forEach((Jj) => delete cW[Jj]);
-      } else if (!Ju) {
+        kL(C3);
+        kL(C4);
+        kh(C3, () => checkNightState(), 3000);
+        kh(C4, () => checkDayActions(), 3000);
+        console.warn("[Black Menu] Запустил повторные циклы дневных и ночных действий", { gameId: Number(gam_id) || null, gameState: gam_state });
+      } else if (!Ju || (!Number(gam_id) && (Ju == "def" || Ju == "init"))) {
         console.warn("В коридоре, вызвал очистку");
         loadRoomList();
         C6();
