@@ -14900,22 +14900,26 @@ var blackMenu;
       const courtText = [$(".jail:visible").last().text(), $(".popupGameVote:visible").text()].filter(Boolean).join(" ").replace(/\s+/g, " ");
       const acquitVotes = courtText.match(/оправдать\D{0,16}(\d+)/iu)?.[1] || courtText.match(/(\d+)\D{0,16}оправдать/iu)?.[1];
       const sentenceVotes = courtText.match(/приговорить\D{0,16}(\d+)/iu)?.[1] || courtText.match(/(\d+)\D{0,16}приговорить/iu)?.[1];
-      if (acquitVotes === undefined || sentenceVotes === undefined) return { leader: null, reason: "court_tally_not_found" };
-      const acquit = Number(acquitVotes), sentence = Number(sentenceVotes);
-      if (!Number.isFinite(acquit) || !Number.isFinite(sentence)) return { leader: null, reason: "court_tally_invalid" };
       const accusedNick = $(".popupGameVote em a").last().text().trim();
       const accusedId = accusedNick ? Number(kf(accusedNick)) : NaN;
       const roleContext = getSocketRoleContext();
       const accusedIsFriendly = Number.isSafeInteger(accusedId) && roleContext.friendlyIds.includes(accusedId);
       const accusedIsEnemy = Number.isSafeInteger(accusedId) && (roleContext.enemyIds.includes(accusedId) || (ig.passportSuspectIds || []).includes(accusedId));
+      const observedBallots = Number.isSafeInteger(accusedId) ? (ig.courtVotes || []).filter((vote) => Number(vote.cycle) === Number(gam_data.v_cycle || 0) && Number(vote.accusedUid) === accusedId) : [];
+      const parsedTally = acquitVotes !== undefined && sentenceVotes !== undefined;
+      const acquit = parsedTally ? Number(acquitVotes) : observedBallots.filter((vote) => vote.choice === "acquit").length;
+      const sentence = parsedTally ? Number(sentenceVotes) : observedBallots.filter((vote) => vote.choice === "sentence").length;
+      const hasTally = parsedTally || observedBallots.length > 0;
+      if (!Number.isFinite(acquit) || !Number.isFinite(sentence)) return { leader: null, reason: "court_tally_invalid", accusedNick, accusedId };
       const livingPlayers = ig.playersManager?.getPlayers?.().length || logUnexpectedVoteData();
       const remainingBallots = Math.max(0, livingPlayers - (accusedNick ? 1 : 0) - acquit - sentence);
       const canStillAcquit = acquit + remainingBallots > sentence;
       let leader, reason;
-      if (accusedIsFriendly) { leader = roleContext.teamAdvantage && canStillAcquit ? "opr" : "prig"; reason = leader === "opr" ? "save_teammate_with_numbers" : "cannot_save_teammate_or_no_team_advantage"; }
+      if (accusedIsFriendly) { leader = roleContext.teamAdvantage && (!hasTally || canStillAcquit) ? "opr" : "prig"; reason = leader === "opr" ? (hasTally ? "save_teammate_with_numbers" : "save_teammate_tally_unavailable") : "cannot_save_teammate_or_no_team_advantage"; }
       else if (accusedIsEnemy) { leader = "prig"; reason = "known_enemy"; }
-      else { leader = acquit > sentence ? "opr" : "prig"; reason = "follow_current_tally"; }
-      return { leader, reason, accusedNick, accusedId: Number.isSafeInteger(accusedId) ? accusedId : null, acquit, sentence, remainingBallots, canStillAcquit, teamAdvantage: roleContext.teamAdvantage };
+      else if (hasTally) { leader = acquit > sentence ? "opr" : "prig"; reason = "follow_current_tally"; }
+      else return { leader: null, reason: "court_tally_not_found", accusedNick, accusedId: Number.isSafeInteger(accusedId) ? accusedId : null, courtText };
+      return { leader, reason, accusedNick, accusedId: Number.isSafeInteger(accusedId) ? accusedId : null, acquit, sentence, remainingBallots, canStillAcquit, hasTally, teamAdvantage: roleContext.teamAdvantage };
     }
     async function submitJailVote(choice, fromActiveCourt = false) {
       const numericChoice = Number(choice);
@@ -14931,7 +14935,7 @@ var blackMenu;
       const label = numericChoice === 0 ? /оправдать/iu : /приговорить/iu;
       const courtRoots = Array.from(document.querySelectorAll(".popupGameVote, .jail"));
       const interactive = courtRoots.flatMap((root) => Array.from(root.querySelectorAll("button, a, input, [role='button'], [onclick]")))
-        .find((element) => { const text = String(element.value || element.textContent || element.getAttribute("aria-label") || "").trim(); return !!(element.offsetWidth || element.offsetHeight || element.getClientRects().length) && label.test(text); });
+        .find((element) => { const text = String(element.value || element.textContent || element.getAttribute("aria-label") || "").trim(); return !!(element.offsetWidth || element.offsetHeight || element.getClientRects().length) && !element.disabled && element.getAttribute("aria-disabled") !== "true" && !element.classList.contains("disabled") && label.test(text); });
       if (interactive) { console.debug("Нажимаю кнопку решения суда", { choice: numericChoice, label: interactive.value || interactive.textContent?.trim() }); interactive.click(); _GM_action("f", dP.CVYbS, dP.eHuBu, "vte"); return true; }
       console.warn("Кнопка решения суда не найдена в DOM, отправляю штатное действие vte_act", { choice: numericChoice });
       const request = { method: dP.Twbow, kv: numericChoice === 0 ? 2 : 1, id: 0, md: 0 };
@@ -20001,7 +20005,10 @@ var blackMenu;
                       excludeRoleFromMove("Комиссар", JS[2]);
                       FJ.comGooNight = true;
                     }
-                    if (Jw === Hh.COM_RES && fk === "Гражданин" && getSocketRoleContext().actionRole === "Комиссар" && getPlayerExtraCount("gr") === 0 && countAliveMafiaPlayers() > 0) {
+                    const isCommissionerCheck = Jw === Hh.COM_RES && getSocketRoleContext().actionRole === "Комиссар";
+                    const remainingCitizens = getPlayerExtraCount("gr");
+                    const remainingMafia = countAliveMafiaPlayers();
+                    if (isCommissionerCheck && fk === "Гражданин" && remainingCitizens === 0 && remainingMafia > 0) {
                       const targetNick = String(JS[2] || "").trim();
                       const targetUid = Number(ig.playersManager?.getUid(targetNick) || kf(targetNick));
                       if (targetNick && Number.isSafeInteger(targetUid) && targetUid > 0) {
@@ -20012,6 +20019,8 @@ var blackMenu;
                         console.warn("Паспортная маскировка: результат комиссара «Гражданин» распознан как мафия — живых граждан больше нет", { targetNick, targetUid });
                         setTimeout(() => sendPlayerState({ provi: true }), 0);
                       }
+                    } else if (isCommissionerCheck && fk === "Гражданин") {
+                      console.debug("Оставил результат комиссара «Гражданин» без паспортной переоценки", { remainingCitizens, remainingMafia });
                     }
                     console.debug("Узнал по прове что", JS[2], fk);
                     k1(fk, JS[2], Jw === Hh.WIT_RES, FJ.isSmoke);
@@ -24160,6 +24169,7 @@ var blackMenu;
               const isFriendly = request?.roleContext.friendlyIds.includes(Number(Ju.id));
               const passportSuspect = request?.roleContext.passportSuspectIds?.includes(Number(Ju.id)) === true;
               const teamUnknown = request && !request.roleContext.teamKnown && !request.roleContext.isSolo;
+              console.debug("[Black Menu] Проверка цели дневного голоса", { target: Ju.id, targetNick: target?.nick, targetRole, isStale, knownEnemy: !!knownEnemy, isFriendly: !!isFriendly, passportSuspect, hasVoteEvidence, reason: Ju.reason, evidence: Ju.evidence });
               if (isStale || !target || teamUnknown && !knownEnemy && !passportSuspect || isFriendly && !passportSuspect || !hasVoteEvidence && !passportSuspect) {
                 console.warn("[Black Menu] Отклонил небезопасную/устаревшую цель checkDay", { target: Ju.id, isStale, foundInRequest: !!target, knownEnemy: !!knownEnemy, passportSuspect, hasVoteEvidence });
                 break;
