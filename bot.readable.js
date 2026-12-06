@@ -14749,6 +14749,14 @@ var blackMenu;
       return { roleId: Number.isSafeInteger(roleId) ? roleId : null, role: String(iM() || ""), teamName: String(teamInfo?.teamName || "unknown"), isSolo: teamInfo?.isSolo === true, friendlyIds, enemyIds, unknownIds, aliveFriendlyCount, aliveEnemyCount, aliveUnknownCount, teamAdvantage: aliveFriendlyCount > aliveEnemyCount + Math.ceil(aliveUnknownCount / 2), teamRoleTitles: teamInfo?.myTeamRoleTitles ? Array.from(teamInfo.myTeamRoleTitles).map(String) : [] };
     }
     let lastNightRequestContext = null;
+    let trackedDualNightTargetKey = "";
+    let trackedDualNightTargets = new Set();
+    function getTrackedDualNightTargets() {
+      const key = String(gam_id) + ":" + Number(gam_data.v_cycle || 0);
+      if (key !== trackedDualNightTargetKey) { trackedDualNightTargetKey = key; trackedDualNightTargets = new Set(); }
+      return trackedDualNightTargets;
+    }
+    function isDualFaceNight() { return getRoleNames(iM()) === "Двуликий" || FJ.doubleKillDvul === true; }
     let lastDayRequestContext = null;
     function checkDayActions() {
       if (!ig.isStarted) {
@@ -16232,37 +16240,25 @@ var blackMenu;
       }
     };
     async function chooseNightTarget(Ju) {
-      const Jv = {
-        qrGOo: "Мой напарник пошел к",
-        CuPMa: function (Jj, JY) {
-          return Jj(JY);
-        },
-        ipXuL: dP.HLTdI,
-        YRHsE: "Босс из моей команды пошел к"
-      };
-      if (gam_data.v_mode) {
-        console.log("Не могу сходить, сейчас день");
+      if (gam_data.v_mode) { console.log("Не могу сходить, сейчас день"); return; }
+      const targetId = Number(Ju), dualTargets = getTrackedDualNightTargets();
+      const trackDualTarget = isDualFaceNight() && Number.isSafeInteger(targetId) && targetId > 0;
+      if (trackDualTarget && dualTargets.has(targetId)) {
+        console.warn("Двуликий: отклонил повторную цель этой ночью", { target: targetId, gameId: gam_id, cycle: gam_data.v_cycle });
         return;
       }
-      const JY = {
-        method: dP.Twbow,
-        kv: 0,
-        id: Ju,
-        md: 0
-      };
-      const JP = JY;
-      console.warn("[Black Menu] Отправляю игровой ночной ход", { target: Ju, gameId: gam_id });
-      const JZ = await dP.ssqjy(runLatestRequest, JP, dP.HLTdI).catch(console.error);
-      console.warn("[Black Menu] Ответ игрового ночного хода", { accepted: !!JZ?.rpx, error: JZ?.err ?? null });
-      if (JZ?.rpx) {
-        RPX_data_arr.push(JZ.rpx);
-        if (!RPX_event_done) {
-          RPX_event_done = true;
-          RPX_event();
-        }
-        console.log(dP.mIVjb, Ju);
+      if (trackDualTarget) dualTargets.add(targetId);
+      const request = { method: dP.Twbow, kv: 0, id: targetId, md: 0 };
+      console.warn("[Black Menu] Отправляю игровой ночной ход", { target: targetId, gameId: gam_id, dualFace: trackDualTarget });
+      const result = await runLatestRequest(request, "night-move").catch((error) => { console.error("Ошибка игрового ночного хода", error); return null; });
+      console.warn("[Black Menu] Ответ игрового ночного хода", { accepted: !!result?.rpx, error: result?.err ?? null });
+      if (result?.rpx) {
+        RPX_data_arr.push(result.rpx);
+        if (!RPX_event_done) { RPX_event_done = true; RPX_event(); }
+        console.log(dP.mIVjb, targetId);
       } else {
-        console.warn(dP.nUqjJ, Ju);
+        if (trackDualTarget) dualTargets.delete(targetId);
+        console.warn(dP.nUqjJ, targetId);
       }
     }
     let Hm = "";
@@ -23854,8 +23850,9 @@ var blackMenu;
               const target = request?.candidates.find((player) => String(player.uid) === targetId);
               const blocked = new Set(request?.antiNick.map((value) => String(value).trim().toLocaleLowerCase("ru")) || []);
               const isStale = !request || request.gameId !== String(gam_id) || request.cycle !== Number(gam_data.v_cycle || 0) || Date.now() - request.sentAt > 20000;
-              if (isStale || !target || request.roleContext.friendlyIds.includes(Number(Ju.id)) || blocked.has(String(target.nick || "").trim().toLocaleLowerCase("ru")) || blocked.has(targetId)) {
-                console.warn("[Black Menu] Отклонил небезопасную/устаревшую цель checkNight", { target: Ju.id, isStale, foundInRequest: !!target });
+              const repeatedDualTarget = isDualFaceNight() && getTrackedDualNightTargets().has(Number(Ju.id));
+              if (isStale || !target || repeatedDualTarget || request.roleContext.friendlyIds.includes(Number(Ju.id)) || blocked.has(String(target.nick || "").trim().toLocaleLowerCase("ru")) || blocked.has(targetId)) {
+                console.warn("[Black Menu] Отклонил небезопасную/устаревшую цель checkNight", { target: Ju.id, isStale, repeatedDualTarget, foundInRequest: !!target });
                 break;
               }
               (function (f5) {
@@ -25047,9 +25044,11 @@ var blackMenu;
             roleContext: getSocketRoleContext()
           };
         }
-        const outgoing = Ju?.type === "checkDay" || Ju?.type === "checkNight"
-          ? { ...Ju, roleContext: getSocketRoleContext() }
-          : Ju;
+        const outgoing = Ju?.type === "checkNight"
+          ? { ...Ju, antiNick: [...new Set([...(Array.isArray(Ju.antiNick) ? Ju.antiNick : []), ...(isDualFaceNight() ? [...getTrackedDualNightTargets()].map(String) : [])])], roleContext: getSocketRoleContext() }
+          : Ju?.type === "checkDay"
+            ? { ...Ju, roleContext: getSocketRoleContext() }
+            : Ju;
         ig.chappaSocket.send(JSON.stringify(outgoing));
         if (Ju?.type === "checkNight") {
           console.warn("[Black Menu] checkNight отправлен в /ws", { candidates: Array.isArray(Ju.nightPlayers) ? Ju.nightPlayers.length : 0 });
