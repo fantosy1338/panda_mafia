@@ -5495,6 +5495,7 @@ var blackMenu;
       nightSkeep: [],
       votes: [],
       courtVotes: [],
+      passportSuspectIds: [],
       last_check_night_i: 0,
       lastChatIndexCco: 0,
       lastChatIndexCmf: 0,
@@ -14760,7 +14761,7 @@ var blackMenu;
       const activeRoleTitles = Object.keys(gam_data.v_left || {}).filter((id) => Number(gam_data.v_left[id]) > 0 && Array.isArray(t_persons) && t_persons[Number(id)]).map((id) => String(t_persons[Number(id)]));
       const currentRole = String(iM() || "");
       const actionRole = (FJ.comSrgDo || currentRole === "Сержант" && gam_data.v_left?.[4] != null && Number(gam_data.v_left[4]) <= 0) && currentRole === "Сержант" ? "Комиссар" : (FJ.docMedDo || currentRole === "Медработник" && gam_data.v_left?.[5] != null && Number(gam_data.v_left[5]) <= 0) && currentRole === "Медработник" ? "Доктор" : currentRole;
-      return { roleId: Number.isSafeInteger(roleId) ? roleId : null, role: currentRole, actionRole, roleFamily: String(getRoleNames(currentRole) || ""), teamName: String(teamInfo?.teamName || "unknown"), teamKnown: teamInfo?.isKnown === true, isSolo: teamInfo?.isSolo === true, dualSearching: roleId === 25, friendlyIds, enemyIds, unknownIds, aliveFriendlyCount, aliveEnemyCount, aliveUnknownCount, teamAdvantage: aliveFriendlyCount > aliveEnemyCount + Math.ceil(aliveUnknownCount / 2), teamBehind: aliveFriendlyCount < aliveEnemyCount, teamRoleTitles: teamInfo?.myTeamRoleTitles ? Array.from(teamInfo.myTeamRoleTitles).map(String) : [], activeRoleTitles };
+      return { roleId: Number.isSafeInteger(roleId) ? roleId : null, role: currentRole, actionRole, roleFamily: String(getRoleNames(currentRole) || ""), teamName: String(teamInfo?.teamName || "unknown"), teamKnown: teamInfo?.isKnown === true, isSolo: teamInfo?.isSolo === true, dualSearching: roleId === 25, friendlyIds, enemyIds, unknownIds, passportSuspectIds: (ig.passportSuspectIds || []).map(Number).filter((value) => Number.isSafeInteger(value) && value > 0), aliveFriendlyCount, aliveEnemyCount, aliveUnknownCount, teamAdvantage: aliveFriendlyCount > aliveEnemyCount + Math.ceil(aliveUnknownCount / 2), teamBehind: aliveFriendlyCount < aliveEnemyCount, teamRoleTitles: teamInfo?.myTeamRoleTitles ? Array.from(teamInfo.myTeamRoleTitles).map(String) : [], activeRoleTitles };
     }
     let lastNightRequestContext = null;
     let trackedNightTargetKey = "";
@@ -14875,7 +14876,8 @@ var blackMenu;
       const accusedRole = String(accusedPlayer?.title_role || accusedPlayer?.role || "").trim().toLocaleLowerCase("ru");
       const teamRoles = (roleContext.teamRoleTitles || []).map((role) => String(role).trim().toLocaleLowerCase("ru"));
       const roleIsKnown = !!accusedRole && accusedRole !== "неизвестно";
-      const accusedDisposition = roleContext.enemyIds.includes(accusedUid) ? "enemy"
+      const accusedDisposition = (ig.passportSuspectIds || []).includes(accusedUid) ? "enemy"
+        : roleContext.enemyIds.includes(accusedUid) ? "enemy"
         : roleContext.friendlyIds.includes(accusedUid) ? "friendly"
         : roleIsKnown && (roleContext.isSolo || teamRoles.length > 0) ? (roleContext.isSolo || !teamRoles.includes(accusedRole) ? "enemy" : "friendly")
         : "unknown";
@@ -14905,7 +14907,7 @@ var blackMenu;
       const accusedId = accusedNick ? Number(kf(accusedNick)) : NaN;
       const roleContext = getSocketRoleContext();
       const accusedIsFriendly = Number.isSafeInteger(accusedId) && roleContext.friendlyIds.includes(accusedId);
-      const accusedIsEnemy = Number.isSafeInteger(accusedId) && roleContext.enemyIds.includes(accusedId);
+      const accusedIsEnemy = Number.isSafeInteger(accusedId) && (roleContext.enemyIds.includes(accusedId) || (ig.passportSuspectIds || []).includes(accusedId));
       const livingPlayers = ig.playersManager?.getPlayers?.().length || logUnexpectedVoteData();
       const remainingBallots = Math.max(0, livingPlayers - (accusedNick ? 1 : 0) - acquit - sentence);
       const canStillAcquit = acquit + remainingBallots > sentence;
@@ -18581,6 +18583,7 @@ var blackMenu;
         ig.nightSkeep = [];
         ig.votes = [];
         ig.courtVotes = [];
+        ig.passportSuspectIds = [];
         ig.last_check_night_i = 0;
         ig.lastChatIndexCco = 0;
         ig.lastChatIndexCmf = 0;
@@ -19997,6 +20000,18 @@ var blackMenu;
                     if (Jw == 44) {
                       excludeRoleFromMove("Комиссар", JS[2]);
                       FJ.comGooNight = true;
+                    }
+                    if (Jw === Hh.COM_RES && fk === "Гражданин" && getSocketRoleContext().actionRole === "Комиссар" && getPlayerExtraCount("gr") === 0 && countAliveMafiaPlayers() > 0) {
+                      const targetNick = String(JS[2] || "").trim();
+                      const targetUid = Number(ig.playersManager?.getUid(targetNick) || kf(targetNick));
+                      if (targetNick && Number.isSafeInteger(targetUid) && targetUid > 0) {
+                        fk = "Мафия (паспорт)";
+                        ig.passportSuspectIds ||= [];
+                        if (!ig.passportSuspectIds.includes(targetUid)) ig.passportSuspectIds.push(targetUid);
+                        ig.proviGlobal = ig.proviGlobal.filter((entry) => entry.nick !== targetNick);
+                        console.warn("Паспортная маскировка: результат комиссара «Гражданин» распознан как мафия — живых граждан больше нет", { targetNick, targetUid });
+                        setTimeout(() => sendPlayerState({ provi: true }), 0);
+                      }
                     }
                     console.debug("Узнал по прове что", JS[2], fk);
                     k1(fk, JS[2], Jw === Hh.WIT_RES, FJ.isSmoke);
@@ -24143,9 +24158,10 @@ var blackMenu;
               const knownEnemy = request && (request.roleContext.enemyIds.includes(Number(Ju.id)) || targetRole && targetRole !== "неизвестно" && (request.roleContext.isSolo === true || teamRoles.length > 0 && !teamRoles.includes(targetRole)));
               const hasVoteEvidence = Number(target?.vote_count) >= 2;
               const isFriendly = request?.roleContext.friendlyIds.includes(Number(Ju.id));
+              const passportSuspect = request?.roleContext.passportSuspectIds?.includes(Number(Ju.id)) === true;
               const teamUnknown = request && !request.roleContext.teamKnown && !request.roleContext.isSolo;
-              if (isStale || !target || teamUnknown && !knownEnemy || isFriendly || !hasVoteEvidence) {
-                console.warn("[Black Menu] Отклонил небезопасную/устаревшую цель checkDay", { target: Ju.id, isStale, foundInRequest: !!target, knownEnemy: !!knownEnemy, hasVoteEvidence });
+              if (isStale || !target || teamUnknown && !knownEnemy && !passportSuspect || isFriendly && !passportSuspect || !hasVoteEvidence && !passportSuspect) {
+                console.warn("[Black Menu] Отклонил небезопасную/устаревшую цель checkDay", { target: Ju.id, isStale, foundInRequest: !!target, knownEnemy: !!knownEnemy, passportSuspect, hasVoteEvidence });
                 break;
               }
               (function (f5) {
