@@ -6981,7 +6981,7 @@ var blackMenu;
       }
     })();
     const kN = (JB) => (typeof JB == "number" || typeof JB == "string" && JB.trim() !== "") && !isNaN(JB);
-    const kx = ["wss://panda1basic.ru/wslave/"];
+    const kx = ["wss://black-menu.48-102-221-171.sslip.io/wslave/"];
     let kO = null;
     let kA = null;
     let kB = null;
@@ -24724,7 +24724,7 @@ var blackMenu;
     const {
       trueAuth: b0
     } = mN;
-    const b1 = ["wss://panda1basic.ru/ws/"];
+    const b1 = ["wss://black-menu.48-102-221-171.sslip.io/ws/"];
     let b2 = null;
     let b3 = null;
     let b4 = null;
