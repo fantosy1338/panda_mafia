@@ -14741,19 +14741,12 @@ var blackMenu;
       const lists = manager?.getList?.("all");
       const roleId = Number(manager?.getMyRoleId?.() ?? pla_data?.person);
       const teamInfo = lists?.teamInfo || manager?.getMyTeamInfo?.(roleId) || null;
-      const toIds = (values) => Array.isArray(values)
-        ? values.map(Number).filter((value) => Number.isSafeInteger(value) && value > 0)
-        : [];
-      return {
-        roleId: Number.isSafeInteger(roleId) ? roleId : null,
-        role: String(iM() || ""),
-        teamName: String(teamInfo?.teamName || "unknown"),
-        isSolo: teamInfo?.isSolo === true,
-        friendlyIds: toIds(lists?.friendly),
-        enemyIds: toIds(lists?.enemy),
-        unknownIds: toIds(lists?.unknown),
-        teamRoleTitles: teamInfo?.myTeamRoleTitles ? Array.from(teamInfo.myTeamRoleTitles).map(String) : []
-      };
+      const toIds = (values) => Array.isArray(values) ? values.map(Number).filter((value) => Number.isSafeInteger(value) && value > 0) : [];
+      const friendlyIds = toIds(lists?.friendly), enemyIds = toIds(lists?.enemy), unknownIds = toIds(lists?.unknown);
+      const aliveIds = new Set((manager?.getPlayers?.() || []).filter((player) => !player.dead).map((player) => Number(player.uid)));
+      const aliveCount = (ids) => ids.filter((id) => !aliveIds.size || aliveIds.has(id)).length;
+      const aliveFriendlyCount = 1 + aliveCount(friendlyIds), aliveEnemyCount = aliveCount(enemyIds), aliveUnknownCount = aliveCount(unknownIds);
+      return { roleId: Number.isSafeInteger(roleId) ? roleId : null, role: String(iM() || ""), teamName: String(teamInfo?.teamName || "unknown"), isSolo: teamInfo?.isSolo === true, friendlyIds, enemyIds, unknownIds, aliveFriendlyCount, aliveEnemyCount, aliveUnknownCount, teamAdvantage: aliveFriendlyCount > aliveEnemyCount + Math.ceil(aliveUnknownCount / 2), teamRoleTitles: teamInfo?.myTeamRoleTitles ? Array.from(teamInfo.myTeamRoleTitles).map(String) : [] };
     }
     let lastNightRequestContext = null;
     let lastDayRequestContext = null;
@@ -14821,27 +14814,25 @@ var blackMenu;
       }
     }
     function handleJailAction() {
-      const text = [$(".jail").last().find("em").text(), $(".popupGameVote").text()].filter(Boolean).join(" ");
-      const acquitVotes = text.match(/оправдать\s*:\s*(\d+)/iu)?.[1];
-      const sentenceVotes = text.match(/приговорить\s*:\s*(\d+)/iu)?.[1];
-      if (acquitVotes === undefined || sentenceVotes === undefined) {
-        return { isCan: false, leader: null };
-      }
-      const Jj = Number(acquitVotes);
-      const JY = Number(sentenceVotes);
-      let JP = Math.abs(dP.aVOGF(Jj, JY));
-      const JZ = {
-        isCan: !0,
-        leader: Jj > JY ? dP.LmQmO : dP.anBMZ
-      };
-      if (JP <= 1) {
-        return JZ;
-      } else {
-        return {
-          isCan: dP.ypuNz(Jj, 0) ? JP <= dP.XSxEh(dP.dtIXR(getRemainingVoteCount), 1) : dP.jvYOl(JP, getRemainingVoteCount() - 1),
-          leader: Jj > JY ? "opr" : "prig"
-        };
-      }
+      const courtText = [$(".jail:visible").last().text(), $(".popupGameVote:visible").text()].filter(Boolean).join(" ").replace(/\s+/g, " ");
+      const acquitVotes = courtText.match(/оправдать\D{0,16}(\d+)/iu)?.[1] || courtText.match(/(\d+)\D{0,16}оправдать/iu)?.[1];
+      const sentenceVotes = courtText.match(/приговорить\D{0,16}(\d+)/iu)?.[1] || courtText.match(/(\d+)\D{0,16}приговорить/iu)?.[1];
+      if (acquitVotes === undefined || sentenceVotes === undefined) return { leader: null, reason: "court_tally_not_found" };
+      const acquit = Number(acquitVotes), sentence = Number(sentenceVotes);
+      if (!Number.isFinite(acquit) || !Number.isFinite(sentence)) return { leader: null, reason: "court_tally_invalid" };
+      const accusedNick = $(".popupGameVote em a").last().text().trim();
+      const accusedId = accusedNick ? Number(kf(accusedNick)) : NaN;
+      const roleContext = getSocketRoleContext();
+      const accusedIsFriendly = Number.isSafeInteger(accusedId) && roleContext.friendlyIds.includes(accusedId);
+      const accusedIsEnemy = Number.isSafeInteger(accusedId) && roleContext.enemyIds.includes(accusedId);
+      const livingPlayers = ig.playersManager?.getPlayers?.().length || logUnexpectedVoteData();
+      const remainingBallots = Math.max(0, livingPlayers - (accusedNick ? 1 : 0) - acquit - sentence);
+      const canStillAcquit = acquit + remainingBallots > sentence;
+      let leader, reason;
+      if (accusedIsFriendly) { leader = roleContext.teamAdvantage && canStillAcquit ? "opr" : "prig"; reason = leader === "opr" ? "save_teammate_with_numbers" : "cannot_save_teammate_or_no_team_advantage"; }
+      else if (accusedIsEnemy) { leader = "prig"; reason = "known_enemy"; }
+      else { leader = acquit > sentence ? "opr" : "prig"; reason = "follow_current_tally"; }
+      return { leader, reason, accusedNick, accusedId: Number.isSafeInteger(accusedId) ? accusedId : null, acquit, sentence, remainingBallots, canStillAcquit, teamAdvantage: roleContext.teamAdvantage };
     }
     async function submitJailVote(choice, fromActiveCourt = false) {
       const numericChoice = Number(choice);
@@ -14854,17 +14845,15 @@ var blackMenu;
         console.debug("Пропускаю решение суда: игра не активна");
         return;
       }
-      const request = {
-        method: dP.Twbow,
-        kv: numericChoice === 0 ? 2 : 1,
-        id: 0,
-        md: 0
-      };
-      const result = await runLatestRequest(request).catch((error) => {
-        console.error("Не удалось отправить решение суда", error);
-        return null;
-      });
-      console.debug("Результат решения суда", result);
+      const label = numericChoice === 0 ? /оправдать/iu : /приговорить/iu;
+      const courtRoots = Array.from(document.querySelectorAll(".popupGameVote, .jail"));
+      const interactive = courtRoots.flatMap((root) => Array.from(root.querySelectorAll("button, a, input, [role='button'], [onclick]")))
+        .find((element) => { const text = String(element.value || element.textContent || element.getAttribute("aria-label") || "").trim(); return !!(element.offsetWidth || element.offsetHeight || element.getClientRects().length) && label.test(text); });
+      if (interactive) { console.debug("Нажимаю кнопку решения суда", { choice: numericChoice, label: interactive.value || interactive.textContent?.trim() }); interactive.click(); _GM_action("f", dP.CVYbS, dP.eHuBu, "vte"); return true; }
+      console.warn("Кнопка решения суда не найдена в DOM, отправляю штатное действие vte_act", { choice: numericChoice });
+      const request = { method: dP.Twbow, kv: numericChoice === 0 ? 2 : 1, id: 0, md: 0 };
+      const result = await runLatestRequest(request, "court-vote").catch((error) => { console.error("Не удалось отправить решение суда", error); return null; });
+      console.debug("Результат решения суда", { choice: numericChoice, result });
       if (result?.rpx) {
         RPX_data_arr.push(result.rpx);
         if (!RPX_event_done) {
@@ -20801,19 +20790,16 @@ var blackMenu;
                   case Hh.VTE_KLL:
                     console.debug("Идет суд");
                     (function () {
-                      setTimeout(() => {
-                        if (kb("autovote") && $("#autovote_select").val() !== "Отключен") {
-                          const accused = $(".popupGameVote em a").text();
-                          const decision = handleJailAction();
-                          if (!["opr", "prig"].includes(decision.leader)) {
-                            console.debug("Не удалось прочитать счётчики решения суда", { accused, decision });
-                            return;
-                          }
-                          const choice = decision.leader === "opr" ? 0 : 1;
-                          console.debug("Отправляю решение суда без ожидания /ws", { accused, leader: decision.leader, choice });
-                          submitJailVote(choice, true);
-                        }
-                      }, 300 + randomInteger(700));
+                      const attemptCourtVote = (attempt = 0) => {
+                        if (!kb("autovote") || $("#autovote_select").val() === "Отключен") return;
+                        if (attempt > 24) { console.warn("Не удалось дождаться DOM голосования суда", handleJailAction()); return; }
+                        const decision = handleJailAction();
+                        if (!["opr", "prig"].includes(decision.leader)) { setTimeout(() => attemptCourtVote(attempt + 1), 250); return; }
+                        const choice = decision.leader === "opr" ? 0 : 1;
+                        console.debug("Выбрал решение суда", decision);
+                        submitJailVote(choice, true);
+                      };
+                      setTimeout(() => attemptCourtVote(), 250);
                     })();
                     break;
                   case Hh.PL_SPK_WARN:
@@ -24032,7 +24018,7 @@ var blackMenu;
               const isStale = !request || request.gameId !== String(gam_id) || request.cycle !== Number(gam_data.v_cycle || 0) || Date.now() - request.sentAt > 20000 || !$("#autovote").prop("checked") || $("#autovote_select").val() === "Отключен";
               const knownEnemy = request && (request.roleContext.enemyIds.includes(Number(Ju.id)) || target?.title_role && target.title_role !== "Неизвестно" && !request.roleContext.teamRoleTitles.map((role) => role.toLocaleLowerCase("ru")).includes(String(target.title_role).toLocaleLowerCase("ru")));
               const hasVoteEvidence = Number(target?.vote_count) > 0;
-              if (isStale || !target || request.roleContext.friendlyIds.includes(Number(Ju.id)) || (!knownEnemy && !hasVoteEvidence)) {
+              if (isStale || !target || (request.roleContext.friendlyIds.includes(Number(Ju.id)) && request.roleContext.teamAdvantage !== false) || (!knownEnemy && !hasVoteEvidence)) {
                 console.warn("[Black Menu] Отклонил небезопасную/устаревшую цель checkDay", { target: Ju.id, isStale, foundInRequest: !!target, knownEnemy: !!knownEnemy, hasVoteEvidence });
                 break;
               }
