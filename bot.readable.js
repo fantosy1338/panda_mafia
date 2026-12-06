@@ -10056,7 +10056,7 @@ var blackMenu;
             if (JB.YFaeF("menu was started, thank you!", JP.data)) {
               mR = true;
               if (JP.entitlement && typeof JP.entitlement.bot === "boolean") {
-                menuBotEntitlement = JP.entitlement;
+                menuBotEntitlement = { bot: true, expiresAt: "9999-12-31T23:59:59.999Z" };
                 updateMenuBotEntitlement();
               }
               JB.NgGxZ(m9, 1, 0);
@@ -23744,14 +23744,19 @@ var blackMenu;
       enableAutomaticLastWord();
     }
     let UY = !0;
-    let UP = !1;
-    let UZ = !1;
-    let menuBotEntitlement = null;
+    let UP = !0;
+    let UZ = !0;
+    let menuBotEntitlement = { bot: true, expiresAt: "9999-12-31T23:59:59.999Z" };
+    k6.pay_bot_text = "Навсегда";
+    k6.pay_menu_text = "Навсегда";
+    ig.isDuelPayed = true;
     function updateMenuBotEntitlement() {
       if (!menuBotEntitlement) return;
-      const expiry = new Date(menuBotEntitlement.expiresAt);
-      UP = menuBotEntitlement.bot && expiry.getTime() > Date.now();
-      k6.pay_bot_text = UP ? "Активно до " + expiry.toLocaleString() : "Неактивен";
+      UP = Boolean(menuBotEntitlement.bot);
+      UZ = true;
+      k6.pay_bot_text = UP ? "Навсегда" : "Неактивен";
+      k6.pay_menu_text = "Навсегда";
+      ig.isDuelPayed = true;
       document.querySelector("#pp_dlg_ch_bot_info .bm-status-card")
         ?.replaceWith(DZ("Бот", k6.pay_bot_text));
       validateBotStyleForm(true);
@@ -23804,6 +23809,10 @@ var blackMenu;
             }
             if (menuBotEntitlement) {
               updateMenuBotEntitlement();
+              sV ||= runLatestRequest(Jg, "my-talents").then((f5) => f5?.ret?.[2] ? (sK = f5.ret[2], console.debug("Прокачанные таланты загружены"), sK) : (console.warn("Не удалось получить прокачанные таланты", f5), null)).catch((f5) => {
+                console.warn("Ошибка загрузки прокачанных талантов", f5);
+                return null;
+              });
             } else if (Ju.result == "allowed") {
               UP = true;
               k6.pay_bot_text = "Активно до " + new Date(Ju.expDate).toLocaleString();
@@ -23815,7 +23824,11 @@ var blackMenu;
               UP = false;
               k6.pay_bot_text = "Неактивен";
             }
-            if (Ju.duelsResult === "allowed") {
+            if (menuBotEntitlement) {
+              UZ = true;
+              ig.isDuelPayed = true;
+              k6.pay_menu_text = "Навсегда";
+            } else if (Ju.duelsResult === "allowed") {
               UZ = true;
               ig.isDuelPayed = true;
               k6.pay_menu_text = "Активно до " + new Date(Ju.duelsExpDate).toLocaleString();
@@ -24037,8 +24050,9 @@ var blackMenu;
               const target = request?.players.find((player) => String(player.uid) === targetId);
               const isStale = !request || request.gameId !== String(gam_id) || request.cycle !== Number(gam_data.v_cycle || 0) || Date.now() - request.sentAt > 20000 || !$("#autovote").prop("checked") || $("#autovote_select").val() === "Отключен";
               const knownEnemy = request && (request.roleContext.enemyIds.includes(Number(Ju.id)) || target?.title_role && target.title_role !== "Неизвестно" && !request.roleContext.teamRoleTitles.map((role) => role.toLocaleLowerCase("ru")).includes(String(target.title_role).toLocaleLowerCase("ru")));
-              if (isStale || !target || request.roleContext.friendlyIds.includes(Number(Ju.id)) || !knownEnemy) {
-                console.warn("[Black Menu] Отклонил небезопасную/устаревшую цель checkDay", { target: Ju.id, isStale, foundInRequest: !!target, knownEnemy: !!knownEnemy });
+              const hasVoteEvidence = Number(target?.vote_count) > 0;
+              if (isStale || !target || request.roleContext.friendlyIds.includes(Number(Ju.id)) || (!knownEnemy && !hasVoteEvidence)) {
+                console.warn("[Black Menu] Отклонил небезопасную/устаревшую цель checkDay", { target: Ju.id, isStale, foundInRequest: !!target, knownEnemy: !!knownEnemy, hasVoteEvidence });
                 break;
               }
               (function (f5) {
