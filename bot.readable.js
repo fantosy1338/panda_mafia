@@ -16269,19 +16269,25 @@ var blackMenu;
       if (gam_data.v_mode) { console.log("Не могу сходить, сейчас день"); return; }
       const targetId = Number(Ju), nightTargets = getTrackedNightTargets();
       const trackNightTarget = Number.isSafeInteger(targetId) && targetId > 0;
-      if (!trackNightTarget || targetId === Number(my_id)) return;
-      const target = (renderPlayerRoleIcons() || []).find((player) => Number(player.uid) === targetId);
+      if (!trackNightTarget) return;
+      const context = getSocketRoleContext();
+      const actionRole = String(context.actionRole || context.role || "").toLocaleLowerCase("ru");
+      const canVisitFriendly = actionRole.includes("доктор") || actionRole.includes("комиссар") || actionRole.includes("свидетель");
+      const canProtectSelf = actionRole.includes("доктор");
+      if (targetId === Number(my_id) && (!canProtectSelf || pla_data.dead)) {
+        console.warn("Отклонил ночной ход по себе: роль не поддерживает самозащиту", { target: targetId, role: iM() });
+        return;
+      }
+      const target = (renderPlayerRoleIcons() || []).find((player) => Number(player.uid) === targetId) || (targetId === Number(my_id) ? { uid: targetId, title_role: iM(), isMe: true } : null);
       if (!target || target.isAlive === false || target.dead) {
         console.warn("Отклонил ночную цель: игрок отсутствует или мёртв", { target: targetId, role: iM() });
         return;
       }
-      const context = getSocketRoleContext();
       const targetRole = String(target.title_role || target.role || "").trim().toLocaleLowerCase("ru");
       const teamRoles = (context.teamRoleTitles || []).map((role) => String(role).toLocaleLowerCase("ru"));
       const isFriendly = (context.friendlyIds || []).some((id) => Number(id) === targetId) || !context.isSolo && context.teamKnown && teamRoles.includes(targetRole);
-      const actionRole = String(context.actionRole || context.role || "").toLocaleLowerCase("ru");
-      const canVisitFriendly = actionRole.includes("доктор") || actionRole.includes("комиссар") || actionRole.includes("свидетель") || context.dualSearching && ["мафиози", "босс мафии", "двуликий", "громила", "продажный комиссар"].includes(targetRole);
-      if (isFriendly && !canVisitFriendly) {
+      const canVisitKnownMafiaAsDual = context.dualSearching && ["мафиози", "босс мафии", "двуликий", "громила", "продажный комиссар"].includes(targetRole);
+      if (isFriendly && !canVisitFriendly && !canVisitKnownMafiaAsDual) {
         console.warn("Отклонил ночной ход по известному союзнику", { target: targetId, role: iM(), targetRole });
         return;
       }
