@@ -14866,7 +14866,7 @@ var blackMenu;
       }
     }
     function handleJailAction() {
-      const text = $(".jail").last().find("em").text() || $(".popupGameVote").text();
+      const text = [$(".jail").last().find("em").text(), $(".popupGameVote").text()].filter(Boolean).join(" ");
       const acquitVotes = text.match(/оправдать\s*:\s*(\d+)/iu)?.[1];
       const sentenceVotes = text.match(/приговорить\s*:\s*(\d+)/iu)?.[1];
       if (acquitVotes === undefined || sentenceVotes === undefined) {
@@ -20854,8 +20854,8 @@ var blackMenu;
                             return;
                           }
                           const decision = handleJailAction();
-                          if (decision.isCan !== true || !["opr", "prig"].includes(decision.leader)) {
-                            console.debug("Не могу изменить решение суда", decision);
+                          if (!["opr", "prig"].includes(decision.leader)) {
+                            console.debug("Не удалось определить сторону решения суда", decision);
                             return;
                           }
                           const choice = decision.leader === "opr" ? 0 : 1;
