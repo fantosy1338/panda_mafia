@@ -20847,22 +20847,18 @@ var blackMenu;
                     console.debug("Идет суд");
                     (function () {
                       setTimeout(() => {
-                        if (kb("autovote") && $("#autovote_select").val() == "По роли") {
+                        if (kb("autovote") && $("#autovote_select").val() !== "Отключен") {
                           const accused = $(".popupGameVote em a").text();
-                          if (!accused) {
-                            console.debug("Пропускаю решение суда: цель не появилась в окне голосования");
-                            return;
-                          }
                           const decision = handleJailAction();
                           if (!["opr", "prig"].includes(decision.leader)) {
-                            console.debug("Не удалось определить сторону решения суда", decision);
+                            console.debug("Не удалось прочитать счётчики решения суда", { accused, decision });
                             return;
                           }
                           const choice = decision.leader === "opr" ? 0 : 1;
                           console.debug("Отправляю решение суда без ожидания /ws", { accused, leader: decision.leader, choice });
                           submitJailVote(choice, true);
                         }
-                      }, 1000 + randomInteger(6000));
+                      }, 300 + randomInteger(700));
                     })();
                     break;
                   case Hh.PL_SPK_WARN:
