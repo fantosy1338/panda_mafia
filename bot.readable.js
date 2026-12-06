@@ -16256,9 +16256,9 @@ var blackMenu;
         md: 0
       };
       const JP = JY;
-      console.debug("Пробую пойти ночью к", Ju);
+      console.warn("[Black Menu] Отправляю игровой ночной ход", { target: Ju, gameId: gam_id });
       const JZ = await dP.ssqjy(runLatestRequest, JP, dP.HLTdI).catch(console.error);
-      console.log("vote result", JZ);
+      console.warn("[Black Menu] Ответ игрового ночного хода", { accepted: !!JZ?.rpx, error: JZ?.err ?? null });
       if (JZ?.rpx) {
         RPX_data_arr.push(JZ.rpx);
         if (!RPX_event_done) {
@@ -16271,26 +16271,32 @@ var blackMenu;
       }
     }
     let Hm = "";
+    let lastNightDiagnosticKey = "";
+    function reportNightDiagnostic(reason, details = {}) {
+      const signature = reason + "|" + JSON.stringify(details);
+      if (signature === lastNightDiagnosticKey) return;
+      lastNightDiagnosticKey = signature;
+      console.warn("[Black Menu] Ночной ход:", reason, details);
+    }
     function checkNightState() {
       if (!ig.isStarted) {
-        console.log("checkNight return not started");
+        reportNightDiagnostic("режим бота не запущен");
         return;
       }
-      console.log("checknight run");
       if (!km()) {
-        console.log("checkNight return 0");
+        reportNightDiagnostic("клиент считает, что сейчас не окно ночного хода", { gameState: gam_state, vMode: gam_data.v_mode, vCycle: gam_data.v_cycle });
         return;
       }
       if (!ky()) {
-        console.log("checkNight return 1");
+        reportNightDiagnostic("внутренний таймер пока откладывает ход", { seconds: kk() });
         return;
       }
       if (ig.chappaSocket?.readyState != 1) {
-        console.log("checkNight return Сокет отключен, игра невозможна");
+        reportNightDiagnostic("сокет /ws не открыт", { readyState: ig.chappaSocket?.readyState ?? null, isAlive: !!ig.chappaSocket?.isAlive });
         return;
       }
       if (gam_state != "play" || pla_data.dead) {
-        console.log("checkNight return not play or dead");
+        reportNightDiagnostic("игрок не в активной игре или мёртв", { gameState: gam_state, dead: !!pla_data.dead });
         return;
       }
       let Jj = $("#upl_list").children().find(".reanim").length;
@@ -16571,7 +16577,7 @@ var blackMenu;
           }
         }
       } else {
-        console.log("checkNight return bad settings", kb("botStyle"), kC(), JP, km());
+        reportNightDiagnostic("не выполнены условия режима бота", { botStyle: kb("botStyle"), gameActive: kC(), availableActions: JP, isNight: km() });
       }
     }
     function configureAutoVote() {
@@ -23834,6 +23840,7 @@ var blackMenu;
             })(Ju.result);
             break;
           case "checkNight":
+            reportNightDiagnostic("ответ от /ws получен", { target: Ju.id ?? null });
             if (Ju.id) {
               (function (f5) {
                 if (f5 == null || f5 == my_id) {
@@ -25007,12 +25014,21 @@ var blackMenu;
     ig.authorization = authenticateDuelSocket;
     ig.wsSend = (Ju) => {
       if (!ig.chappaSocket || ig.chappaSocket.readyState !== 1) {
+        if (Ju?.type === "checkNight") {
+          console.warn("[Black Menu] checkNight не отправлен", { readyState: ig.chappaSocket?.readyState ?? null });
+        }
         return !1;
       }
       try {
         ig.chappaSocket.send(JSON.stringify(Ju));
+        if (Ju?.type === "checkNight") {
+          console.warn("[Black Menu] checkNight отправлен в /ws", { candidates: Array.isArray(Ju.nightPlayers) ? Ju.nightPlayers.length : 0 });
+        }
         return !0;
-      } catch {
+      } catch (error) {
+        if (Ju?.type === "checkNight") {
+          console.warn("[Black Menu] Ошибка отправки checkNight", String(error));
+        }
         return !1;
       }
     };
