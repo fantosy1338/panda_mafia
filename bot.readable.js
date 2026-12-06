@@ -5650,6 +5650,17 @@ var blackMenu;
       }
     }
     function renderPlayerRoleIcons(JB) {
+      if (!ig.playersManager && gam_state == "play" && Number(gam_id) > 0) {
+        try {
+          const players = renderPlayerRoleBadges();
+          if (players?.length) {
+            ig.playersManager = new cX(gam_id, my_id, players);
+            console.warn("[Black Menu] Инициализировал player manager по списку игроков", gam_id);
+          }
+        } catch (error) {
+          console.error("[Black Menu] Не удалось инициализировать player manager", error);
+        }
+      }
       const Jv = [];
       try {
         const Jj = document.getElementById("upl_list");
@@ -17772,6 +17783,8 @@ var blackMenu;
     let cz = !1;
     const cK = {};
     const cW = {};
+    let lastRoomSearchInfo = "";
+    let lastRoomGateLog = 0;
     let cN = null;
     const cx = 600000;
     const cO = 30000;
@@ -17999,7 +18012,7 @@ var blackMenu;
       return [$("#room_type").val(), dP.DSRIT($, "#room_league").val(), dP.MGfUW($, dP.SUdIj).val(), $(dP.WXBWP).val(), dP.kPUdk($, "#nickInp").val(), $(dP.KNPIh).prop("checked"), dP.HOGXZ($, "#active_control_select").val(), kb("notJoinToBox"), document.getElementById("notJoinTo")?.value, my_id, my_league, ig.my_wedding, dP.xBzPP(Boolean, ig.noRoleFlag), Number(gam_data?.no_rolebar)].map((Jj) => String(Jj)).join("");
     }
     function initializeMenuSettings(Ju = null) {
-      return !!ig.isStarted && !(Number(gam_id) > 0) && gam_state != "def" && gam_state != "init" && !kC() && !($(".profileBlock").find("span.moneyBalance").html() < 20) && !($("#active_control").prop("checked") && !function () {
+      const canSearchRooms = !!ig.isStarted && !(Number(gam_id) > 0) && gam_state != "def" && gam_state != "init" && !kC() && !($(".profileBlock").find("span.moneyBalance").html() < 20) && !($("#active_control").prop("checked") && !function () {
           const Jv = Number(dP.DNZAl($, dP.FMLmv).val());
           return dP.GvDew(dP.AAauj(Date.now(), ig.lastActiveTime), Jv * 1000);
         }() && $("#room_type").val() != "Ничего не делать" ? ($("#room_type").val("Ничего не делать"), 1) : $("#room_type").val() == "Ничего не делать" || function () {
@@ -18011,6 +18024,17 @@ var blackMenu;
           const JY = cG($(dP.XDQgE).val());
           return Jv >= Jj && Jv <= JY;
         }() || Ju !== null && Ju !== renderHelperSettings());
+      if (!canSearchRooms && Date.now() - lastRoomGateLog > 5000) {
+        lastRoomGateLog = Date.now();
+        console.debug("[Black Menu] Поиск комнат остановлен условиями запуска", {
+          botStarted: !!ig.isStarted,
+          gameId: Number(gam_id) || null,
+          gameState: gam_state,
+          roomType: $("#room_type").val(),
+          money: $(".profileBlock").find("span.moneyBalance").html()
+        });
+      }
+      return canSearchRooms;
     }
     function cw() {
       return !(my_play_c >= 9) && !(_GM_action("buttonPlay", "play", ""), 0);
@@ -18729,6 +18753,18 @@ var blackMenu;
                     const f8 = f2.size != f2.count;
                     return f4 && f5 && f6 && ig.soclans_ids.includes(f2.uid) && f7 && f8;
                   });
+              }
+              const roomSearchInfo = {
+                botStarted: !!ig.isStarted,
+                gameState: gam_state,
+                roomType: $("#room_type").val(),
+                roomsReceived: Object.keys(cW).length,
+                matchingRooms: JS.length
+              };
+              const roomSearchKey = JSON.stringify(roomSearchInfo);
+              if (roomSearchKey !== lastRoomSearchInfo) {
+                lastRoomSearchInfo = roomSearchKey;
+                console.debug("[Black Menu] Состояние поиска комнат", roomSearchInfo);
               }
               for (let f2 of JS) {
                 if (!initializeMenuSettings(JZ)) {
