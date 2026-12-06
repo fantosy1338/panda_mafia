@@ -24037,9 +24037,8 @@ var blackMenu;
               const target = request?.players.find((player) => String(player.uid) === targetId);
               const isStale = !request || request.gameId !== String(gam_id) || request.cycle !== Number(gam_data.v_cycle) || Date.now() - request.sentAt > 20000;
               const knownEnemy = request && (request.roleContext.enemyIds.includes(Number(Ju.id)) || target?.title_role && target.title_role !== "Неизвестно" && !request.roleContext.teamRoleTitles.map((role) => role.toLocaleLowerCase("ru")).includes(String(target.title_role).toLocaleLowerCase("ru")));
-              const hasVoteEvidence = Number(target?.vote_count) > 0;
-              if (isStale || !target || request.roleContext.friendlyIds.includes(Number(Ju.id)) || (!knownEnemy && !hasVoteEvidence)) {
-                console.warn("[Black Menu] Отклонил небезопасную/устаревшую цель checkDay", { target: Ju.id, isStale, foundInRequest: !!target, knownEnemy: !!knownEnemy, hasVoteEvidence });
+              if (isStale || !target || request.roleContext.friendlyIds.includes(Number(Ju.id)) || !knownEnemy) {
+                console.warn("[Black Menu] Отклонил небезопасную/устаревшую цель checkDay", { target: Ju.id, isStale, foundInRequest: !!target, knownEnemy: !!knownEnemy });
                 break;
               }
               (function (f5) {
