@@ -20924,10 +20924,13 @@ var blackMenu;
                     }
                     break;
                   case Hh.VTE_KLL:
-                    console.debug("Идет суд");
+                    console.debug("Идет суд", { payload: JS, autoVoteEnabled: kb("autovote"), autoVoteMode: $("#autovote_select").val(), isStarted: ig.isStarted });
                     (function () {
                       const attemptCourtVote = (attempt = 0) => {
-                        if (!kb("autovote") || $("#autovote_select").val() === "Отключен") return;
+                        if (!kb("autovote") || $("#autovote_select").val() === "Отключен") {
+                          if (attempt === 0) console.warn("Решение суда пропущено: автоголосование выключено");
+                          return;
+                        }
                         if (attempt > 24) { console.warn("Не удалось дождаться DOM голосования суда", handleJailAction()); return; }
                         const decision = handleJailAction();
                         if (!["opr", "prig"].includes(decision.leader)) { setTimeout(() => attemptCourtVote(attempt + 1), 250); return; }
