@@ -14866,16 +14866,14 @@ var blackMenu;
       }
     }
     function handleJailAction() {
-      let Ju = $(".jail").last().find("em");
-      const Jv = {
-        isCan: !0,
-        leader: dP.BAUJY
-      };
-      if (!Ju.length) {
-        return Jv;
+      const text = $(".jail").last().find("em").text() || $(".popupGameVote").text();
+      const acquitVotes = text.match(/оправдать\s*:\s*(\d+)/iu)?.[1];
+      const sentenceVotes = text.match(/приговорить\s*:\s*(\d+)/iu)?.[1];
+      if (acquitVotes === undefined || sentenceVotes === undefined) {
+        return { isCan: false, leader: null };
       }
-      let Jj = +Ju.text().match(/оправдать: \d+/)[0].match(/\d+/);
-      let JY = +Ju.text().match(/приговорить: \d+/)[0].match(/\d+/);
+      const Jj = Number(acquitVotes);
+      const JY = Number(sentenceVotes);
       let JP = Math.abs(dP.aVOGF(Jj, JY));
       const JZ = {
         isCan: !0,
@@ -14889,6 +14887,38 @@ var blackMenu;
           leader: Jj > JY ? "opr" : "prig"
         };
       }
+    }
+    async function submitJailVote(choice, fromActiveCourt = false) {
+      const numericChoice = Number(choice);
+      if (numericChoice !== 0 && numericChoice !== 1) return;
+      if (!fromActiveCourt && !pla_data.kvt) {
+        console.debug("Пропускаю решение суда: осужденный уже отсутствует");
+        return;
+      }
+      if (!ig.isStarted) {
+        console.debug("Пропускаю решение суда: игра не активна");
+        return;
+      }
+      const request = {
+        method: dP.Twbow,
+        kv: numericChoice === 0 ? 2 : 1,
+        id: 0,
+        md: 0
+      };
+      const result = await runLatestRequest(request).catch((error) => {
+        console.error("Не удалось отправить решение суда", error);
+        return null;
+      });
+      console.debug("Результат решения суда", result);
+      if (result?.rpx) {
+        RPX_data_arr.push(result.rpx);
+        if (!RPX_event_done) {
+          RPX_event_done = true;
+          dP.WUgWe(RPX_event);
+        }
+        console.debug("Решение на суде отправлено");
+      }
+      _GM_action("f", dP.CVYbS, dP.eHuBu, "vte");
     }
     const Fb = {
       comWasNightKilled: !1,
@@ -20816,21 +20846,21 @@ var blackMenu;
                   case Hh.VTE_KLL:
                     console.debug("Идет суд");
                     (function () {
-                      if (ig.chappaSocket?.readyState != 1) {
-                        return console.debug("Сокет отключен, игра невозможна");
-                      }
                       setTimeout(() => {
                         if (kb("autovote") && $("#autovote_select").val() == "По роли") {
-                          let fB = $(".popupGameVote em a").text();
-                          if (!fB) {
+                          const accused = $(".popupGameVote em a").text();
+                          if (!accused) {
+                            console.debug("Пропускаю решение суда: цель не появилась в окне голосования");
                             return;
                           }
-                          console.debug("votePrig how role", fB);
-                          ig.wsSend({
-                            type: "checkVote",
-                            nick: fB,
-                            canChangeJail: handleJailAction()
-                          });
+                          const decision = handleJailAction();
+                          if (decision.isCan !== true || !["opr", "prig"].includes(decision.leader)) {
+                            console.debug("Не могу изменить решение суда", decision);
+                            return;
+                          }
+                          const choice = decision.leader === "opr" ? 0 : 1;
+                          console.debug("Отправляю решение суда без ожидания /ws", { accused, leader: decision.leader, choice });
+                          submitJailVote(choice, true);
                         }
                       }, 1000 + randomInteger(6000));
                     })();
@@ -23747,15 +23777,15 @@ var blackMenu;
     let UP = !0;
     let UZ = !0;
     let menuBotEntitlement = { bot: true, expiresAt: "9999-12-31T23:59:59.999Z" };
-    k6.pay_bot_text = "Навсегда";
-    k6.pay_menu_text = "Навсегда";
+    k6.pay_bot_text = "Активно";
+    k6.pay_menu_text = "Активно";
     ig.isDuelPayed = true;
     function updateMenuBotEntitlement() {
       if (!menuBotEntitlement) return;
       UP = Boolean(menuBotEntitlement.bot);
       UZ = true;
-      k6.pay_bot_text = UP ? "Навсегда" : "Неактивен";
-      k6.pay_menu_text = "Навсегда";
+      k6.pay_bot_text = UP ? "Активно" : "Неактивен";
+      k6.pay_menu_text = "Активно";
       ig.isDuelPayed = true;
       document.querySelector("#pp_dlg_ch_bot_info .bm-status-card")
         ?.replaceWith(DZ("Бот", k6.pay_bot_text));
@@ -23827,7 +23857,7 @@ var blackMenu;
             if (menuBotEntitlement) {
               UZ = true;
               ig.isDuelPayed = true;
-              k6.pay_menu_text = "Навсегда";
+              k6.pay_menu_text = "Активно";
             } else if (Ju.duelsResult === "allowed") {
               UZ = true;
               ig.isDuelPayed = true;
@@ -24149,38 +24179,7 @@ var blackMenu;
             }
             break;
           case "vote":
-            (async function (f5) {
-              console.debug("Выношу решение на суде", f5);
-              if (f5 === null) {
-                return;
-              }
-              if (!pla_data.kvt) {
-                console.debug("Почему-то нет осужденного", pla_data.kvt);
-                return;
-              }
-              if (!ig.isStarted) {
-                console.debug(dP.qPsSK);
-                return;
-              }
-              const f7 = {
-                method: dP.Twbow,
-                kv: f5 == 0 ? 2 : 1,
-                id: 0,
-                md: 0
-              };
-              const f8 = f7;
-              const f9 = await runLatestRequest(f8).catch(console.error);
-              console.debug("vote result", f9);
-              if (f9?.rpx) {
-                RPX_data_arr.push(f9.rpx);
-                if (!RPX_event_done) {
-                  RPX_event_done = true;
-                  dP.WUgWe(RPX_event);
-                }
-                console.debug("Успешно вынес решение");
-              }
-              _GM_action("f", dP.CVYbS, dP.eHuBu, "vte");
-            })(Ju.choise);
+            submitJailVote(Ju.choise);
             break;
           case "setRoomSize":
             selectRoomSize(Ju.size);
