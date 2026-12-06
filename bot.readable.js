@@ -24057,7 +24057,7 @@ var blackMenu;
               const hasVoteEvidence = Number(target?.vote_count) >= 2;
               const isFriendly = request?.roleContext.friendlyIds.includes(Number(Ju.id));
               const teamUnknown = request && !request.roleContext.teamKnown && !request.roleContext.isSolo;
-              if (isStale || !target || teamUnknown && !knownEnemy || isFriendly || (!knownEnemy && !hasVoteEvidence)) {
+              if (isStale || !target || teamUnknown && !knownEnemy || isFriendly || !hasVoteEvidence) {
                 console.warn("[Black Menu] Отклонил небезопасную/устаревшую цель checkDay", { target: Ju.id, isStale, foundInRequest: !!target, knownEnemy: !!knownEnemy, hasVoteEvidence });
                 break;
               }
