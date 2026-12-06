@@ -22653,6 +22653,7 @@ var blackMenu;
             ig.chestMethod = _DLG.toString().match(/".+_gamechest"/)[0].replace(/"/g, "");
           }
           UD = !0;
+          console.warn("[Black Menu] onLoaded запустил menu_init");
           changeGameBackground();
           (function () {
             const f0 = {
@@ -25912,6 +25913,22 @@ var blackMenu;
       }
     };
     const JA = n5;
+    setTimeout(() => {
+      if (document.getElementById("form")) {
+        console.warn("[Black Menu] Форма найдена после загрузки скрипта, запускаю onLoaded");
+        UJ();
+        return;
+      }
+      const initObserver = new MutationObserver(() => {
+        if (document.getElementById("form")) {
+          initObserver.disconnect();
+          console.warn("[Black Menu] Форма меню появилась, запускаю onLoaded");
+          UJ();
+        }
+      });
+      initObserver.observe(document.documentElement, { childList: true, subtree: true });
+      setTimeout(() => initObserver.disconnect(), 30000);
+    }, 0);
   })();
   blackMenu = D;
 })();
