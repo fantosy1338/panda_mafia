@@ -14800,6 +14800,8 @@ var blackMenu;
         teamRoleTitles: teamInfo?.myTeamRoleTitles ? Array.from(teamInfo.myTeamRoleTitles).map(String) : []
       };
     }
+    let lastNightRequestContext = null;
+    let lastDayRequestContext = null;
     function checkDayActions() {
       if (!ig.isStarted) {
         return;
@@ -23867,6 +23869,15 @@ var blackMenu;
           case "checkNight":
             reportNightDiagnostic("ответ от /ws получен", { target: Ju.id ?? null });
             if (Ju.id) {
+              const request = lastNightRequestContext;
+              const targetId = String(Ju.id);
+              const target = request?.candidates.find((player) => String(player.uid) === targetId);
+              const blocked = new Set(request?.antiNick.map((value) => String(value).trim().toLocaleLowerCase("ru")) || []);
+              const isStale = !request || request.gameId !== String(gam_id) || request.cycle !== Number(gam_data.v_cycle || 0) || Date.now() - request.sentAt > 20000;
+              if (isStale || !target || request.roleContext.friendlyIds.includes(Number(Ju.id)) || blocked.has(String(target.nick || "").trim().toLocaleLowerCase("ru")) || blocked.has(targetId)) {
+                console.warn("[Black Menu] Отклонил небезопасную/устаревшую цель checkNight", { target: Ju.id, isStale, foundInRequest: !!target });
+                break;
+              }
               (function (f5) {
                 if (f5 == null || f5 == my_id) {
                   return;
@@ -24021,6 +24032,16 @@ var blackMenu;
             break;
           case "checkDay":
             if (Ju.id) {
+              const request = lastDayRequestContext;
+              const targetId = String(Ju.id);
+              const target = request?.players.find((player) => String(player.uid) === targetId);
+              const isStale = !request || request.gameId !== String(gam_id) || request.cycle !== Number(gam_data.v_cycle) || Date.now() - request.sentAt > 20000;
+              const knownEnemy = request && (request.roleContext.enemyIds.includes(Number(Ju.id)) || target?.title_role && target.title_role !== "Неизвестно" && !request.roleContext.teamRoleTitles.map((role) => role.toLocaleLowerCase("ru")).includes(String(target.title_role).toLocaleLowerCase("ru")));
+              const hasVoteEvidence = Number(target?.vote_count) > 0;
+              if (isStale || !target || request.roleContext.friendlyIds.includes(Number(Ju.id)) || (!knownEnemy && !hasVoteEvidence)) {
+                console.warn("[Black Menu] Отклонил небезопасную/устаревшую цель checkDay", { target: Ju.id, isStale, foundInRequest: !!target, knownEnemy: !!knownEnemy, hasVoteEvidence });
+                break;
+              }
               (function (f5) {
                 if (f5 == null) {
                   return;
@@ -25059,6 +25080,24 @@ var blackMenu;
         return !1;
       }
       try {
+        if (Ju?.type === "checkNight") {
+          lastNightRequestContext = {
+            gameId: String(gam_id),
+            cycle: Number(gam_data.v_cycle || 0),
+            sentAt: Date.now(),
+            candidates: Array.isArray(Ju.nightPlayers) ? Ju.nightPlayers : [],
+            antiNick: Array.isArray(Ju.antiNick) ? Ju.antiNick : [],
+            roleContext: getSocketRoleContext()
+          };
+        } else if (Ju?.type === "checkDay") {
+          lastDayRequestContext = {
+            gameId: String(gam_id),
+            cycle: Number(gam_data.v_cycle),
+            sentAt: Date.now(),
+            players: Array.isArray(Ju.players) ? Ju.players : [],
+            roleContext: getSocketRoleContext()
+          };
+        }
         const outgoing = Ju?.type === "checkDay" || Ju?.type === "checkNight"
           ? { ...Ju, roleContext: getSocketRoleContext() }
           : Ju;
