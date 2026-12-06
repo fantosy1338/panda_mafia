@@ -5494,6 +5494,7 @@ var blackMenu;
       isPsih: !1,
       nightSkeep: [],
       votes: [],
+      courtVotes: [],
       last_check_night_i: 0,
       lastChatIndexCco: 0,
       lastChatIndexCmf: 0,
@@ -10643,6 +10644,9 @@ var blackMenu;
             if (JB.event_peoples) {
               mA.event_peoples = ig.eventPeoples;
             }
+            if (JB.courtVotes) {
+              mA.courtVotes = ig.courtVotes;
+            }
             mA.players = dP.FrHmC(renderPlayerRoleIcons);
             mA.fromEvent = true;
             mA.v_left = gam_data.v_left;
@@ -10695,6 +10699,7 @@ var blackMenu;
               v_left: gam_data.v_left,
               nightEvents: ig.nightEvents,
               nightSkeep: ig.nightSkeep,
+              courtVotes: ig.courtVotes,
               private: ig.privateMessages,
               visited: ig.visited,
               gam_id: gam_id,
@@ -14847,6 +14852,48 @@ var blackMenu;
         });
       }
     }
+    function recordCourtVote(JS) {
+      const resolvePlayerId = (value) => {
+        const numeric = Number(value);
+        if (Number.isSafeInteger(numeric) && numeric > 0) return numeric;
+        const player = (ig.playersManager?.getPlayers?.() || renderPlayerRoleIcons() || []).find((entry) => String(entry.nick || "").trim() === String(value || "").trim());
+        const uid = Number(player?.uid ?? kf(String(value || "").trim()));
+        return Number.isSafeInteger(uid) && uid > 0 ? uid : null;
+      };
+      const voterNick = String(JS[4] || "").trim();
+      const accusedRef = JS[2];
+      const voterUid = resolvePlayerId(voterNick);
+      const accusedUid = resolvePlayerId(accusedRef);
+      if (!voterUid || !accusedUid) {
+        console.debug("Не удалось связать голос суда с ID игрока", { voterNick, accusedRef, payload: JS });
+        return;
+      }
+      const choice = Number(JS[5]) === 2 ? "sentence" : "acquit";
+      const roleContext = getSocketRoleContext();
+      const currentPlayers = renderPlayerRoleIcons() || [];
+      const accusedPlayer = currentPlayers.find((entry) => Number(entry.uid) === accusedUid);
+      const accusedRole = String(accusedPlayer?.title_role || accusedPlayer?.role || "").trim().toLocaleLowerCase("ru");
+      const teamRoles = (roleContext.teamRoleTitles || []).map((role) => String(role).trim().toLocaleLowerCase("ru"));
+      const roleIsKnown = !!accusedRole && accusedRole !== "неизвестно";
+      const accusedDisposition = roleContext.enemyIds.includes(accusedUid) ? "enemy"
+        : roleContext.friendlyIds.includes(accusedUid) ? "friendly"
+        : roleIsKnown && (roleContext.isSolo || teamRoles.length > 0) ? (roleContext.isSolo || !teamRoles.includes(accusedRole) ? "enemy" : "friendly")
+        : "unknown";
+      const vote = {
+        cycle: Number(gam_data.v_cycle || 0), voterUid, voterNick, accusedUid,
+        accusedNick: String(accusedPlayer?.nick || ""),
+        choice, accusedDisposition,
+        ballotIndex: Math.max(0, Number(JS[7]) || 0), ballotCount: Math.max(0, Number(JS[6]) || 0),
+      };
+      ig.courtVotes ||= [];
+      const key = `${vote.cycle}:${vote.accusedUid}:${vote.voterUid}`;
+      const oldIndex = ig.courtVotes.findIndex((entry) => `${entry.cycle}:${entry.accusedUid}:${entry.voterUid}` === key);
+      if (oldIndex >= 0) ig.courtVotes[oldIndex] = vote;
+      else ig.courtVotes.push(vote);
+      ig.courtVotes = ig.courtVotes.slice(-128);
+      console.debug("Сохранил голос суда", vote);
+      sendPlayerState({ courtVotes: true });
+    }
     function handleJailAction() {
       const courtText = [$(".jail:visible").last().text(), $(".popupGameVote:visible").text()].filter(Boolean).join(" ").replace(/\s+/g, " ");
       const acquitVotes = courtText.match(/оправдать\D{0,16}(\d+)/iu)?.[1] || courtText.match(/(\d+)\D{0,16}оправдать/iu)?.[1];
@@ -18533,6 +18580,7 @@ var blackMenu;
         ig.isPsih = !1;
         ig.nightSkeep = [];
         ig.votes = [];
+        ig.courtVotes = [];
         ig.last_check_night_i = 0;
         ig.lastChatIndexCco = 0;
         ig.lastChatIndexCmf = 0;
@@ -19872,6 +19920,7 @@ var blackMenu;
                     break;
                   case Hh.VTE_KVT:
                     console.debug("Чел " + JS[4] + " тыкнул на суде в " + JS[2] + ", выбрал " + (JS[5] == 2 ? "приг" : "опр") + ", сейчас " + JS[7] + "/" + JS[6]);
+                    recordCourtVote(JS);
                     break;
                   case Hh.GEM_CHEST:
                     break;
