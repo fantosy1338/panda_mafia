@@ -14781,6 +14781,25 @@ var blackMenu;
         }
       }
     };
+    function getSocketRoleContext() {
+      const manager = ig.playersManager;
+      const lists = manager?.getList?.("all");
+      const roleId = Number(manager?.getMyRoleId?.() ?? pla_data?.person);
+      const teamInfo = lists?.teamInfo || manager?.getMyTeamInfo?.(roleId) || null;
+      const toIds = (values) => Array.isArray(values)
+        ? values.map(Number).filter((value) => Number.isSafeInteger(value) && value > 0)
+        : [];
+      return {
+        roleId: Number.isSafeInteger(roleId) ? roleId : null,
+        role: String(iM() || ""),
+        teamName: String(teamInfo?.teamName || "unknown"),
+        isSolo: teamInfo?.isSolo === true,
+        friendlyIds: toIds(lists?.friendly),
+        enemyIds: toIds(lists?.enemy),
+        unknownIds: toIds(lists?.unknown),
+        teamRoleTitles: teamInfo?.myTeamRoleTitles ? Array.from(teamInfo.myTeamRoleTitles).map(String) : []
+      };
+    }
     function checkDayActions() {
       if (!ig.isStarted) {
         return;
@@ -14833,7 +14852,7 @@ var blackMenu;
       let Jv = dP.ALmoV($, "#upl_list").find(dP.TSEqI + my_id).length > 0 && $("#upl_list").find("#extraAnim_" + my_id).prop("class").includes(dP.hKmlM);
       if (kk() > 6 && (Ju || Jv)) {
         console.log(dP.hafyS);
-      } else if ($("#autovote").prop("checked")) {
+      } else if ($("#autovote").prop("checked") && $("#autovote_select").val() !== "Отключен") {
         console.log("send checkday", kk());
         ig.wsSend({
           type: "checkDay",
@@ -25040,7 +25059,10 @@ var blackMenu;
         return !1;
       }
       try {
-        ig.chappaSocket.send(JSON.stringify(Ju));
+        const outgoing = Ju?.type === "checkDay" || Ju?.type === "checkNight"
+          ? { ...Ju, roleContext: getSocketRoleContext() }
+          : Ju;
+        ig.chappaSocket.send(JSON.stringify(outgoing));
         if (Ju?.type === "checkNight") {
           console.warn("[Black Menu] checkNight отправлен в /ws", { candidates: Array.isArray(Ju.nightPlayers) ? Ju.nightPlayers.length : 0 });
         }
