@@ -17869,8 +17869,7 @@ var blackMenu;
       }
     }
     function joinGameRoom(Ju, Jv) {
-      if (ig.chappaSocket?.readyState == 1 && ig.chappaSocket?.isAlive) {
-        console.debug("join", Ju);
+      console.debug("join", Ju);
         return new Promise((JP, JZ) => {
           let JG = {
             method: "gam_join"
@@ -17976,10 +17975,6 @@ var blackMenu;
             }
           });
         });
-      } else {
-        console.debug("Сокет отключен, игра невозможна");
-        return null;
-      }
     }
     function cG(Ju) {
       var Jv = new Date();
@@ -18004,8 +17999,7 @@ var blackMenu;
       return [$("#room_type").val(), dP.DSRIT($, "#room_league").val(), dP.MGfUW($, dP.SUdIj).val(), $(dP.WXBWP).val(), dP.kPUdk($, "#nickInp").val(), $(dP.KNPIh).prop("checked"), dP.HOGXZ($, "#active_control_select").val(), kb("notJoinToBox"), document.getElementById("notJoinTo")?.value, my_id, my_league, ig.my_wedding, dP.xBzPP(Boolean, ig.noRoleFlag), Number(gam_data?.no_rolebar)].map((Jj) => String(Jj)).join("");
     }
     function initializeMenuSettings(Ju = null) {
-      if (ig.chappaSocket?.readyState == 1 && ig.chappaSocket?.isAlive) {
-        return !!ig.isStarted && !(Number(gam_id) > 0) && gam_state != "def" && gam_state != "init" && !kC() && !($(".profileBlock").find("span.moneyBalance").html() < 20) && !($("#active_control").prop("checked") && !function () {
+      return !!ig.isStarted && !(Number(gam_id) > 0) && gam_state != "def" && gam_state != "init" && !kC() && !($(".profileBlock").find("span.moneyBalance").html() < 20) && !($("#active_control").prop("checked") && !function () {
           const Jv = Number(dP.DNZAl($, dP.FMLmv).val());
           return dP.GvDew(dP.AAauj(Date.now(), ig.lastActiveTime), Jv * 1000);
         }() && $("#room_type").val() != "Ничего не делать" ? ($("#room_type").val("Ничего не делать"), 1) : $("#room_type").val() == "Ничего не делать" || function () {
@@ -18017,10 +18011,6 @@ var blackMenu;
           const JY = cG($(dP.XDQgE).val());
           return Jv >= Jj && Jv <= JY;
         }() || Ju !== null && Ju !== renderHelperSettings());
-      } else {
-        console.debug("Сокет отключен, игра невозможна");
-        return false;
-      }
     }
     function cw() {
       return !(my_play_c >= 9) && !(_GM_action("buttonPlay", "play", ""), 0);
