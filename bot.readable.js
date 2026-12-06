@@ -24035,7 +24035,7 @@ var blackMenu;
               const request = lastDayRequestContext;
               const targetId = String(Ju.id);
               const target = request?.players.find((player) => String(player.uid) === targetId);
-              const isStale = !request || request.gameId !== String(gam_id) || request.cycle !== Number(gam_data.v_cycle) || Date.now() - request.sentAt > 20000;
+              const isStale = !request || request.gameId !== String(gam_id) || request.cycle !== Number(gam_data.v_cycle || 0) || Date.now() - request.sentAt > 20000 || !$("#autovote").prop("checked") || $("#autovote_select").val() === "Отключен";
               const knownEnemy = request && (request.roleContext.enemyIds.includes(Number(Ju.id)) || target?.title_role && target.title_role !== "Неизвестно" && !request.roleContext.teamRoleTitles.map((role) => role.toLocaleLowerCase("ru")).includes(String(target.title_role).toLocaleLowerCase("ru")));
               if (isStale || !target || request.roleContext.friendlyIds.includes(Number(Ju.id)) || !knownEnemy) {
                 console.warn("[Black Menu] Отклонил небезопасную/устаревшую цель checkDay", { target: Ju.id, isStale, foundInRequest: !!target, knownEnemy: !!knownEnemy });
@@ -25091,7 +25091,7 @@ var blackMenu;
         } else if (Ju?.type === "checkDay") {
           lastDayRequestContext = {
             gameId: String(gam_id),
-            cycle: Number(gam_data.v_cycle),
+            cycle: Number(gam_data.v_cycle || 0),
             sentAt: Date.now(),
             players: Array.isArray(Ju.players) ? Ju.players : [],
             roleContext: getSocketRoleContext()
