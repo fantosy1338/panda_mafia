@@ -14747,7 +14747,9 @@ var blackMenu;
       const aliveCount = (ids) => ids.filter((id) => !aliveIds.size || aliveIds.has(id)).length;
       const aliveFriendlyCount = 1 + aliveCount(friendlyIds), aliveEnemyCount = aliveCount(enemyIds), aliveUnknownCount = aliveCount(unknownIds);
       const activeRoleTitles = Object.keys(gam_data.v_left || {}).filter((id) => Number(gam_data.v_left[id]) > 0 && Array.isArray(t_persons) && t_persons[Number(id)]).map((id) => String(t_persons[Number(id)]));
-      return { roleId: Number.isSafeInteger(roleId) ? roleId : null, role: String(iM() || ""), teamName: String(teamInfo?.teamName || "unknown"), isSolo: teamInfo?.isSolo === true, friendlyIds, enemyIds, unknownIds, aliveFriendlyCount, aliveEnemyCount, aliveUnknownCount, teamAdvantage: aliveFriendlyCount > aliveEnemyCount + Math.ceil(aliveUnknownCount / 2), teamBehind: aliveFriendlyCount < aliveEnemyCount, teamRoleTitles: teamInfo?.myTeamRoleTitles ? Array.from(teamInfo.myTeamRoleTitles).map(String) : [], activeRoleTitles };
+      const currentRole = String(iM() || "");
+      const actionRole = (FJ.comSrgDo || currentRole === "Сержант" && gam_data.v_left?.[4] != null && Number(gam_data.v_left[4]) <= 0) && currentRole === "Сержант" ? "Комиссар" : (FJ.docMedDo || currentRole === "Медработник" && gam_data.v_left?.[5] != null && Number(gam_data.v_left[5]) <= 0) && currentRole === "Медработник" ? "Доктор" : currentRole;
+      return { roleId: Number.isSafeInteger(roleId) ? roleId : null, role: currentRole, actionRole, roleFamily: String(getRoleNames(currentRole) || ""), teamName: String(teamInfo?.teamName || "unknown"), teamKnown: teamInfo?.isKnown === true, isSolo: teamInfo?.isSolo === true, dualSearching: roleId === 25, friendlyIds, enemyIds, unknownIds, aliveFriendlyCount, aliveEnemyCount, aliveUnknownCount, teamAdvantage: aliveFriendlyCount > aliveEnemyCount + Math.ceil(aliveUnknownCount / 2), teamBehind: aliveFriendlyCount < aliveEnemyCount, teamRoleTitles: teamInfo?.myTeamRoleTitles ? Array.from(teamInfo.myTeamRoleTitles).map(String) : [], activeRoleTitles };
     }
     let lastNightRequestContext = null;
     let trackedNightTargetKey = "";
@@ -14769,7 +14771,7 @@ var blackMenu;
       const teamRoles = (context.teamRoleTitles || []).map((value) => String(value).toLocaleLowerCase("ru"));
       const confirmedEnemy = (context.enemyIds || []).includes(Number(targetId)) || context.isSolo === true || teamRoles.length > 0 && !teamRoles.includes(role);
       const activeRole = (context.activeRoleTitles || []).some((value) => String(value).toLocaleLowerCase("ru") === role);
-      const isHighThreat = ["комиссар", "свидетель", "детектив", "шериф", "следователь", "сержант", "доктор", "медработник", "телохранитель", "лекарь", "маньяк", "убийца", "потрошитель", "снайпер", "киллер", "босс мафии", "мафиози", "двуликий", "якудза", "громила"].some((name) => role.includes(name));
+      const isHighThreat = ["комиссар", "свидетель", "детектив", "шериф", "следователь", "сержант", "доктор", "медработник", "телохранитель", "лекарь", "маньяк", "убийца", "потрошитель", "снайпер", "киллер", "чёрная борода", "взрывная лили", "валентин", "мигель", "санчо", "босс мафии", "мафиози", "двуликий", "якудза", "громила", "тётушка лин", "жирный тони", "продажный комиссар", "вор", "стерва"].some((name) => role.includes(name));
       return confirmedEnemy && activeRole && isHighThreat;
     }
     let lastDayRequestContext = null;
@@ -18279,7 +18281,8 @@ var blackMenu;
           const Jw = [];
           const JS = new Set();
           const Jh = {
-            isSolo: !0,
+            isSolo: !1,
+            isKnown: !1,
             teamName: "unknown",
             myRoleId: Jj,
             myRoleTitle: JY,
@@ -18293,6 +18296,7 @@ var blackMenu;
           const JL = new Set(JY ? [JY] : []);
           const JQ = {
             isSolo: !0,
+            isKnown: !0,
             teamName: "solo",
             myRoleId: Jj,
             myRoleTitle: JY,
@@ -18304,11 +18308,12 @@ var blackMenu;
         const JP = (Array.isArray(iN) ? iN : []).find((JT) => JT && JT.vleft && typeof JT.vleft == "object" && JT.vleft[Jj]);
         const JZ = JP?.name || "unknown";
         if (!JP) {
-          const JT = [Jj];
-          const f0 = new Set(JY ? [JY] : []);
+          const JT = [];
+          const f0 = new Set();
           const f1 = {
-            isSolo: !0,
-            teamName: JZ,
+            isSolo: !1,
+            isKnown: !1,
+            teamName: "unknown",
             myRoleId: Jj,
             myRoleTitle: JY,
             myTeamRoleIds: JT,
@@ -18318,11 +18323,12 @@ var blackMenu;
         }
         const Jg = JP.vleft;
         if (!Jg || typeof Jg != "object") {
-          const f2 = [Jj];
-          const f3 = new Set(JY ? [JY] : []);
+          const f2 = [];
+          const f3 = new Set();
           const f4 = {
-            isSolo: !0,
-            teamName: JZ,
+            isSolo: !1,
+            isKnown: !1,
+            teamName: "unknown",
             myRoleId: Jj,
             myRoleTitle: JY,
             myTeamRoleIds: f2,
@@ -18342,6 +18348,7 @@ var blackMenu;
         }
         const JI = {
           isSolo: !1,
+          isKnown: !0,
           teamName: JZ,
           myRoleId: Jj,
           myRoleTitle: JY,
@@ -18402,6 +18409,11 @@ var blackMenu;
               continue;
             }
             const JE = JQ.title_role;
+            if (!JZ.isKnown) {
+              JM.push(JS(JQ));
+              JI.push(JS(JQ));
+              continue;
+            }
             if (JE !== "Неизвестно") {
               if (JZ.isSolo) {
                 JG.push(JS(JQ));
@@ -23871,8 +23883,14 @@ var blackMenu;
               const blocked = new Set(request?.antiNick.map((value) => String(value).trim().toLocaleLowerCase("ru")) || []);
               const isStale = !request || request.gameId !== String(gam_id) || request.cycle !== Number(gam_data.v_cycle || 0) || Date.now() - request.sentAt > 20000;
               const repeatedNightTarget = getTrackedNightTargets().has(Number(Ju.id)) && !canStrategicallyRepeatNightTarget(Ju.id);
-              if (isStale || !target || repeatedNightTarget || request.roleContext.friendlyIds.includes(Number(Ju.id)) || blocked.has(String(target.nick || "").trim().toLocaleLowerCase("ru")) || blocked.has(targetId)) {
-                console.warn("[Black Menu] Отклонил небезопасную/устаревшую цель checkNight", { target: Ju.id, isStale, repeatedNightTarget, informedRepeat: canStrategicallyRepeatNightTarget(Ju.id), foundInRequest: !!target });
+              const targetRole = String(target?.title_role || target?.role || "").trim().toLocaleLowerCase("ru");
+              const teamRoles = (request?.roleContext.teamRoleTitles || []).map((role) => String(role).toLocaleLowerCase("ru"));
+              const isFriendly = request?.roleContext.friendlyIds.includes(Number(Ju.id)) || !request?.roleContext.isSolo && request?.roleContext.teamKnown && teamRoles.includes(targetRole);
+              const actionRole = String(request?.roleContext.actionRole || request?.roleContext.role || "").toLocaleLowerCase("ru");
+              const canVisitFriendly = actionRole.includes("доктор") || actionRole.includes("комиссар") || actionRole.includes("свидетель") || request?.roleContext.dualSearching && ["мафиози", "босс мафии", "двуликий", "громила", "продажный комиссар"].includes(targetRole);
+              const teamUnknown = request && !request.roleContext.teamKnown && !request.roleContext.isSolo && !request.roleContext.dualSearching && !request.roleContext.enemyIds.length;
+              if (isStale || !target || teamUnknown || repeatedNightTarget || isFriendly && !canVisitFriendly || blocked.has(String(target.nick || "").trim().toLocaleLowerCase("ru")) || blocked.has(targetId)) {
+                console.warn("[Black Menu] Отклонил небезопасную/устаревшую цель checkNight", { target: Ju.id, isStale, teamUnknown, repeatedNightTarget, isFriendly, canVisitFriendly, informedRepeat: canStrategicallyRepeatNightTarget(Ju.id), foundInRequest: !!target });
                 break;
               }
               (function (f5) {
@@ -24038,7 +24056,8 @@ var blackMenu;
               const knownEnemy = request && (request.roleContext.enemyIds.includes(Number(Ju.id)) || targetRole && targetRole !== "неизвестно" && (request.roleContext.isSolo === true || teamRoles.length > 0 && !teamRoles.includes(targetRole)));
               const hasVoteEvidence = Number(target?.vote_count) >= 2;
               const isFriendly = request?.roleContext.friendlyIds.includes(Number(Ju.id));
-              if (isStale || !target || isFriendly || (!knownEnemy && !hasVoteEvidence)) {
+              const teamUnknown = request && !request.roleContext.teamKnown && !request.roleContext.isSolo;
+              if (isStale || !target || teamUnknown && !knownEnemy || isFriendly || (!knownEnemy && !hasVoteEvidence)) {
                 console.warn("[Black Menu] Отклонил небезопасную/устаревшую цель checkDay", { target: Ju.id, isStale, foundInRequest: !!target, knownEnemy: !!knownEnemy, hasVoteEvidence });
                 break;
               }
@@ -25053,6 +25072,7 @@ var blackMenu;
           lastNightRequestContext = {
             gameId: String(gam_id),
             cycle: Number(gam_data.v_cycle || 0),
+            selectionKey: String(gam_id) + ":" + Number(gam_data.v_cycle || 0) + ":night",
             sentAt: Date.now(),
             candidates: Array.isArray(Ju.nightPlayers) ? Ju.nightPlayers : [],
             antiNick: Array.isArray(Ju.antiNick) ? Ju.antiNick : [],
@@ -25063,15 +25083,16 @@ var blackMenu;
           lastDayRequestContext = {
             gameId: String(gam_id),
             cycle: Number(gam_data.v_cycle || 0),
+            selectionKey: String(gam_id) + ":" + Number(gam_data.v_cycle || 0) + ":day",
             sentAt: Date.now(),
             players: Array.isArray(Ju.players) ? Ju.players : [],
             roleContext: getSocketRoleContext()
           };
         }
         const outgoing = Ju?.type === "checkNight"
-          ? { ...Ju, previousTargetIds: [...getTrackedNightTargets()].map(String), roleContext: getSocketRoleContext() }
+          ? { ...Ju, selectionKey: String(gam_id) + ":" + Number(gam_data.v_cycle || 0) + ":night", previousTargetIds: [...getTrackedNightTargets()].map(String), roleContext: getSocketRoleContext() }
           : Ju?.type === "checkDay"
-            ? { ...Ju, roleContext: getSocketRoleContext() }
+            ? { ...Ju, selectionKey: String(gam_id) + ":" + Number(gam_data.v_cycle || 0) + ":day", roleContext: getSocketRoleContext() }
             : Ju;
         ig.chappaSocket.send(JSON.stringify(outgoing));
         if (Ju?.type === "checkNight") {
