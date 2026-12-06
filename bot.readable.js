@@ -14768,10 +14768,13 @@ var blackMenu;
     }
     function canStrategicallyRepeatNightTarget(targetId) {
       if ((trackedNightVisitCounts.get(Number(targetId)) || 0) >= 2) return false;
-      const request = lastNightRequestContext;
-      const player = request?.candidates.find((candidate) => String(candidate.uid) === String(targetId));
-      if (!request || !player) return false;
-      const context = request.roleContext || {};
+      const request = lastNightRequestContext?.gameId === String(gam_id) && lastNightRequestContext.cycle === Number(gam_data.v_cycle || 0) && Date.now() - lastNightRequestContext.sentAt < 20000 ? lastNightRequestContext : null;
+      const currentPlayers = renderPlayerRoleIcons() || [];
+      const player = request?.candidates.find((candidate) => String(candidate.uid) === String(targetId)) || currentPlayers.find((candidate) => String(candidate.uid) === String(targetId));
+      if (!player) return false;
+      const context = request?.roleContext || getSocketRoleContext();
+      const actionRole = String(context.actionRole || context.role || "").toLocaleLowerCase("ru");
+      if (actionRole.includes("доктор") || actionRole.includes("комиссар") || actionRole.includes("свидетель") || context.dualSearching) return false;
       const role = String(player.title_role || player.role || "").trim().toLocaleLowerCase("ru");
       if (!role || role === "неизвестно") return false;
       const teamRoles = (context.teamRoleTitles || []).map((value) => String(value).toLocaleLowerCase("ru"));
@@ -16266,8 +16269,9 @@ var blackMenu;
       if (gam_data.v_mode) { console.log("Не могу сходить, сейчас день"); return; }
       const targetId = Number(Ju), nightTargets = getTrackedNightTargets();
       const trackNightTarget = Number.isSafeInteger(targetId) && targetId > 0;
-      if (trackNightTarget && nightTargets.has(targetId) && !canStrategicallyRepeatNightTarget(targetId)) {
-        console.warn("Отклонил повторную ночную цель", { target: targetId, role: iM(), gameId: gam_id, cycle: gam_data.v_cycle });
+      const visitedEarlier = trackNightTarget && Array.isArray(ig.visited) && ig.visited.some((uid) => Number(uid) === targetId);
+      if (trackNightTarget && (nightTargets.has(targetId) || visitedEarlier) && !canStrategicallyRepeatNightTarget(targetId)) {
+        console.warn("Отклонил повторную ночную цель", { target: targetId, role: iM(), gameId: gam_id, cycle: gam_data.v_cycle, visitedEarlier });
         return;
       }
       if (trackNightTarget) nightTargets.add(targetId);
